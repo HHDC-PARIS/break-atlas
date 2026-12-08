@@ -1,0 +1,58 @@
+/* Break Atlas Design Tokens */
+
+:root {
+  --accent: #E84D24;
+  --accent-contrast: #FFFFFF;
+
+  --type-spot: #2563EB;
+  --type-jam: #E11D48;
+  --type-cypher: #D97706;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0E1013;
+  --bg-elevated: #15181D;
+  --surface: #1B1F26;
+  --surface-hover: #222730;
+  --surface-inset: #111418;
+  --text: #F4F2EE;
+  --text-secondary: #A1A7B3;
+  --text-muted: #707784;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --nav-bg: rgba(14, 16, 19, 0.88);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F5F3EE;
+  --bg-elevated: #EFECE6;
+  --surface: #FFFFFF;
+  --surface-hover: #FAF9F6;
+  --surface-inset: #F1EFEA;
+  --text: #16181C;
+  --text-secondary: #4E5460;
+  --text-muted: #767D8A;
+  --border: rgba(22, 24, 28, 0.09);
+  --border-strong: rgba(22, 24, 28, 0.18);
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --shadow-sm: 0 2px 8px rgba(22, 24, 28, 0.06);
+  --shadow-md: 0 10px 26px rgba(22, 24, 28, 0.1);
+  --shadow-lg: 0 24px 54px rgba(22, 24, 28, 0.16);
+}
