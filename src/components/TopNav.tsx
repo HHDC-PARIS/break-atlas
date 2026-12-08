@@ -34,7 +34,7 @@ export function TopNav() {
     badge?: number;
   }[] = [
     { id: 'explore', label: 'Explore', icon: Compass },
-    { id: 'calendar', label: 'Calendar', icon: Calendar, badge: upcomingCount },
+    { id: 'calendar', label: 'Battles', icon: Calendar, badge: upcomingCount },
     { id: 'crews', label: 'Crews', icon: Users },
     { id: 'favorites', label: 'Favorites', icon: Heart, badge: favorites.length },
     { id: 'profile', label: 'Profile', icon: User },

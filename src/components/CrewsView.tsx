@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Check, MapPin, Plus, Search, Users, X } from 'lucide-react';
+import { Award, Check, ExternalLink, MapPin, Plus, Search, Users, X } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
 import { DEFAULT_CREW_IMAGE } from '../data/crews';
 import type { Continent, Crew } from '../types';
+import { EntityLogo, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -14,10 +15,13 @@ const CONTINENTS: ('All' | Continent)[] = [
   'Oceania',
 ];
 
+type StatusFilter = 'All' | 'Legendary' | 'Elite' | 'Active' | 'Joined';
+
 export function CrewsView() {
   const { crews, joinedCrews, toggleJoinCrew, addCrew } = useAtlas();
   const [search, setSearch] = useState('');
   const [region, setRegion] = useState<'All' | Continent>('All');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
   const [createOpen, setCreateOpen] = useState(false);
 
   const [name, setName] = useState('');
@@ -33,15 +37,24 @@ export function CrewsView() {
     const q = search.trim().toLowerCase();
     return crews.filter((c) => {
       if (region !== 'All' && c.continent !== region) return false;
+      if (statusFilter === 'Joined' && !joinedCrews.includes(c.id)) return false;
+      if (
+        statusFilter !== 'All' &&
+        statusFilter !== 'Joined' &&
+        c.status !== statusFilter
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         c.name.toLowerCase().includes(q) ||
         c.city.toLowerCase().includes(q) ||
         c.country.toLowerCase().includes(q) ||
-        c.style.toLowerCase().includes(q)
+        c.style.toLowerCase().includes(q) ||
+        (c.titles && c.titles.some((t) => t.toLowerCase().includes(q)))
       );
     });
-  }, [crews, search, region]);
+  }, [crews, search, region, statusFilter, joinedCrews]);
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
@@ -75,7 +88,7 @@ export function CrewsView() {
         <div>
           <h1>Crews Directory</h1>
           <p className="page-subtitle">
-            Connect with legendary and local crews worldwide ({joinedCrews.length} joined).
+            {crews.length} worldwide crews · {joinedCrews.length} joined.
           </p>
         </div>
 
@@ -92,7 +105,7 @@ export function CrewsView() {
         style={{
           display: 'flex',
           gap: 10,
-          marginBottom: 22,
+          marginBottom: 14,
           flexWrap: 'wrap',
           alignItems: 'center',
         }}
@@ -103,7 +116,7 @@ export function CrewsView() {
             id="crew-search-input"
             type="search"
             className="search-input"
-            placeholder="Search crew name, city, or style..."
+            placeholder="Search crew name, city, style, or championship title..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -124,16 +137,48 @@ export function CrewsView() {
         </select>
       </div>
 
-      <div className="cards-grid">
-        {filtered.map((crew) => (
-          <CrewCard
-            key={crew.id}
-            crew={crew}
-            joined={joinedCrews.includes(crew.id)}
-            onToggleJoin={() => toggleJoinCrew(crew.id)}
-          />
-        ))}
+      <div className="chip-row" style={{ marginBottom: 22 }}>
+        {(['All', 'Legendary', 'Elite', 'Active', 'Joined'] as StatusFilter[]).map(
+          (st) => (
+            <button
+              key={st}
+              className={`chip ${statusFilter === st ? 'active' : ''}`}
+              onClick={() => setStatusFilter(st)}
+            >
+              {st === 'Joined' ? `My Crews (${joinedCrews.length})` : st}
+            </button>
+          )
+        )}
       </div>
+
+      {filtered.length === 0 ? (
+        <div className="empty-state">
+          <Users size={36} />
+          <h3>No crews match your filter</h3>
+          <p>Try resetting your search or register your own crew to appear here.</p>
+          <button
+            className="btn"
+            onClick={() => {
+              setSearch('');
+              setRegion('All');
+              setStatusFilter('All');
+            }}
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <div className="cards-grid">
+          {filtered.map((crew) => (
+            <CrewCard
+              key={crew.id}
+              crew={crew}
+              joined={joinedCrews.includes(crew.id)}
+              onToggleJoin={() => toggleJoinCrew(crew.id)}
+            />
+          ))}
+        </div>
+      )}
 
       {createOpen && (
         <div
@@ -281,11 +326,35 @@ function CrewCard({
   return (
     <article className="crew-card">
       <div className="crew-card-banner">
-        <img src={crew.image} alt={crew.name} loading="lazy" />
+        <SafeImage src={crew.image} alt={crew.name} monogram={crew.logoMonogram} />
+        <div className="spot-card-scrim" aria-hidden="true" />
         <span className="crew-status-pill">{crew.status}</span>
+        <div className="spot-card-logo-anchor">
+          <EntityLogo
+            logoUrl={crew.logoUrl}
+            monogram={crew.logoMonogram}
+            name={crew.name}
+            size="md"
+          />
+        </div>
       </div>
+
       <div className="crew-card-body">
-        <h2 style={{ fontSize: '1.12rem' }}>{crew.name}</h2>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <h2 style={{ fontSize: '1.12rem' }}>{crew.name}</h2>
+          {crew.website && (
+            <a
+              href={crew.website}
+              target="_blank"
+              rel="noreferrer"
+              title={`Visit ${crew.name} website`}
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <ExternalLink size={14} />
+            </a>
+          )}
+        </div>
+
         <div className="spot-meta-line">
           <MapPin size={14} />
           <span>
@@ -299,11 +368,30 @@ function CrewCard({
             {crew.membersCount + (joined ? 1 : 0)} members · {crew.style}
           </span>
         </div>
+
         <p>{crew.bio}</p>
 
+        {crew.titles && crew.titles.length > 0 && (
+          <div className="mini-pill-row" style={{ marginTop: 4 }}>
+            {crew.titles.slice(0, 2).map((t) => (
+              <span key={t} className="title-chip">
+                <Award size={11} /> {t}
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="crew-card-footer">
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-            {crew.homeSpot ? `Home: ${crew.homeSpot}` : crew.instagram || crew.continent}
+          <span
+            style={{
+              fontSize: '0.76rem',
+              color: 'var(--text-muted)',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {crew.instagram || crew.homeSpot || crew.continent}
           </span>
           <button
             className={`btn btn-sm ${joined ? 'btn-primary' : ''}`}

@@ -3,11 +3,13 @@ import {
   Calendar,
   Check,
   Download,
+  ExternalLink,
   Heart,
   MapPin,
   Navigation,
   Share2,
   Star,
+  Trophy,
   X,
 } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
@@ -16,10 +18,11 @@ import {
   getAverageRating,
   getDirectionsUrl,
 } from '../services/storage';
+import { EntityLogo, SafeImage } from './MediaWidgets';
 
 const TYPE_LABEL = {
   spot: 'Training Spot',
-  jam: 'Jam / Battle',
+  jam: 'Battle / Jam',
   cypher: 'Open Cypher',
 } as const;
 
@@ -97,11 +100,23 @@ export function SpotDetailModal() {
           <X size={18} />
         </button>
 
-        <img
-          src={selectedSpot.image}
-          alt={selectedSpot.title}
-          className="modal-hero-img"
-        />
+        <div className="modal-hero-wrap">
+          <SafeImage
+            src={selectedSpot.image}
+            alt={selectedSpot.title}
+            className="modal-hero-img"
+            monogram={selectedSpot.logoMonogram}
+          />
+          <div className="spot-card-scrim" aria-hidden="true" />
+          <div className="spot-card-logo-anchor" style={{ left: 22, bottom: 14 }}>
+            <EntityLogo
+              logoUrl={selectedSpot.logoUrl}
+              monogram={selectedSpot.logoMonogram}
+              name={selectedSpot.title}
+              size="lg"
+            />
+          </div>
+        </div>
 
         <div className="modal-scroll">
           <div
@@ -111,11 +126,19 @@ export function SpotDetailModal() {
               justifyContent: 'space-between',
               gap: 10,
               marginBottom: 8,
+              flexWrap: 'wrap',
             }}
           >
-            <span className={`type-badge ${selectedSpot.type}`}>
-              {TYPE_LABEL[selectedSpot.type]}
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className={`type-badge ${selectedSpot.type}`}>
+                {TYPE_LABEL[selectedSpot.type]}
+              </span>
+              {selectedSpot.tier && (
+                <span className="tier-badge-inline">
+                  <Trophy size={12} /> {selectedSpot.tier}
+                </span>
+              )}
+            </div>
 
             {avgRating > 0 && (
               <span className="rating-pill" style={{ fontSize: '0.86rem' }}>
@@ -171,6 +194,17 @@ export function SpotDetailModal() {
               {isFav ? 'Saved' : 'Save'}
             </button>
 
+            {selectedSpot.website && (
+              <a
+                href={selectedSpot.website}
+                target="_blank"
+                rel="noreferrer"
+                className="btn"
+              >
+                <ExternalLink size={15} /> Official Site
+              </a>
+            )}
+
             <button type="button" className="btn" onClick={handleShare}>
               <Share2 size={15} /> Share
             </button>
@@ -194,11 +228,26 @@ export function SpotDetailModal() {
               color: 'var(--text-secondary)',
               fontSize: '0.94rem',
               lineHeight: 1.6,
-              marginBottom: 18,
+              marginBottom: 16,
             }}
           >
             {selectedSpot.description || 'No description provided yet.'}
           </p>
+
+          {selectedSpot.categories && selectedSpot.categories.length > 0 && (
+            <div style={{ marginBottom: 16 }}>
+              <div className="info-cell-label" style={{ marginBottom: 6 }}>
+                Battle Formats / Categories
+              </div>
+              <div className="mini-pill-row">
+                {selectedSpot.categories.map((cat) => (
+                  <span key={cat} className="mini-pill">
+                    {cat}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="info-grid">
             <div className="info-cell">

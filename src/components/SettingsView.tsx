@@ -73,7 +73,7 @@ export function SettingsView() {
               id="theme-dark-btn"
               className={`btn ${settings.theme === 'dark' ? 'btn-primary' : ''}`}
               style={{ flex: 1 }}
-              onClick={() => updateSettings({ theme: 'dark' })}
+              onClick={() => updateSettings({ theme: 'dark', mapBasemap: 'dark' })}
             >
               <Moon size={16} /> Dark Mode
             </button>
@@ -81,10 +81,35 @@ export function SettingsView() {
               id="theme-light-btn"
               className={`btn ${settings.theme === 'light' ? 'btn-primary' : ''}`}
               style={{ flex: 1 }}
-              onClick={() => updateSettings({ theme: 'light' })}
+              onClick={() => updateSettings({ theme: 'light', mapBasemap: 'street' })}
             >
               <Sun size={16} /> Light Mode
             </button>
+          </div>
+
+          <div style={{ marginTop: 20 }}>
+            <div style={{ fontSize: '0.85rem', fontWeight: 600, marginBottom: 8 }}>
+              Map Basemap Layer
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {(
+                [
+                  ['dark', 'Dark Gray'],
+                  ['street', 'Street Map'],
+                  ['satellite', 'Satellite'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`btn btn-sm ${(settings.mapBasemap || 'dark') === id ? 'btn-primary' : ''}`}
+                  style={{ flex: 1 }}
+                  onClick={() => updateSettings({ mapBasemap: id })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div style={{ marginTop: 22 }}>

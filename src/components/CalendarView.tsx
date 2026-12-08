@@ -3,13 +3,16 @@ import {
   Calendar as CalendarIcon,
   Check,
   Download,
+  ExternalLink,
   MapPin,
   Plus,
+  Trophy,
   Users,
 } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
 import { downloadSpotIcs } from '../services/storage';
 import type { Continent, Spot } from '../types';
+import { EntityLogo, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -20,6 +23,8 @@ const CONTINENTS: ('All' | Continent)[] = [
   'Africa',
   'Oceania',
 ];
+
+type TierFilter = 'all' | 'World Championship' | 'International Major' | 'Regional Jam';
 
 export function CalendarView() {
   const {
@@ -32,17 +37,34 @@ export function CalendarView() {
   } = useAtlas();
 
   const [continent, setContinent] = useState<'All' | Continent>('All');
+  const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [onlyGoing, setOnlyGoing] = useState(false);
+  const [nowMs] = useState(() => Date.now());
+
+  const allDatedEvents = useMemo(
+    () =>
+      spots
+        .filter((s) => Boolean(s.eventDate))
+        .sort(
+          (a, b) =>
+            new Date(a.eventDate!).getTime() - new Date(b.eventDate!).getTime()
+        ),
+    [spots]
+  );
+
+  const spotlightEvent = useMemo(() => {
+    return (
+      allDatedEvents.find((ev) => new Date(ev.eventDate!).getTime() >= nowMs) ||
+      allDatedEvents[0] ||
+      null
+    );
+  }, [allDatedEvents, nowMs]);
 
   const groupedEvents = useMemo(() => {
-    const dated = spots
-      .filter((s) => Boolean(s.eventDate))
+    const dated = allDatedEvents
       .filter((s) => (continent === 'All' ? true : s.continent === continent))
-      .filter((s) => (onlyGoing ? rsvps.includes(s.id) : true))
-      .sort(
-        (a, b) =>
-          new Date(a.eventDate!).getTime() - new Date(b.eventDate!).getTime()
-      );
+      .filter((s) => (tierFilter === 'all' ? true : s.tier === tierFilter))
+      .filter((s) => (onlyGoing ? rsvps.includes(s.id) : true));
 
     const groups = new Map<string, Spot[]>();
     for (const ev of dated) {
@@ -56,19 +78,164 @@ export function CalendarView() {
       groups.set(key, arr);
     }
     return Array.from(groups.entries());
-  }, [spots, continent, onlyGoing, rsvps]);
+  }, [allDatedEvents, continent, tierFilter, onlyGoing, rsvps]);
 
   return (
     <main className="page-shell">
       <div className="page-header">
         <div>
-          <h1>Jam &amp; Cypher Calendar</h1>
+          <h1>Battles &amp; Jam Calendar</h1>
           <p className="page-subtitle">
-            Upcoming international championships, qualifiers, and scheduled cyphers.
+            2026–2027 World Championships, International Majors, and Cypher Jams.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+        <button className="btn btn-primary" onClick={openAddSpot}>
+          <Plus size={16} /> Submit Battle
+        </button>
+      </div>
+
+      {spotlightEvent && (
+        <section
+          className="spotlight-banner"
+          onClick={() => setSelectedSpot(spotlightEvent)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') setSelectedSpot(spotlightEvent);
+          }}
+        >
+          <div className="spotlight-media">
+            <SafeImage
+              src={spotlightEvent.image}
+              alt={spotlightEvent.title}
+              monogram={spotlightEvent.logoMonogram}
+            />
+            <div className="spot-card-scrim" aria-hidden="true" />
+            <div className="spot-card-logo-anchor">
+              <EntityLogo
+                logoUrl={spotlightEvent.logoUrl}
+                monogram={spotlightEvent.logoMonogram}
+                name={spotlightEvent.title}
+                size="lg"
+              />
+            </div>
+          </div>
+
+          <div className="spotlight-body">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className="type-badge jam">Next Up</span>
+              {spotlightEvent.tier && (
+                <span className="tier-badge-inline">
+                  <Trophy size={12} /> {spotlightEvent.tier}
+                </span>
+              )}
+              <span className="countdown-chip">
+                {formatCountdown(spotlightEvent.eventDate!, nowMs)}
+              </span>
+            </div>
+
+            <h2 style={{ fontSize: '1.5rem', marginTop: 6 }}>{spotlightEvent.title}</h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              {spotlightEvent.description}
+            </p>
+
+            <div
+              style={{
+                display: 'flex',
+                gap: 16,
+                flexWrap: 'wrap',
+                fontSize: '0.84rem',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <MapPin size={14} style={{ color: 'var(--accent)' }} />
+                {spotlightEvent.venue ? `${spotlightEvent.venue}, ` : ''}
+                {spotlightEvent.city}, {spotlightEvent.country}
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <CalendarIcon size={14} /> {spotlightEvent.schedule}
+              </span>
+            </div>
+
+            {spotlightEvent.categories && spotlightEvent.categories.length > 0 && (
+              <div className="mini-pill-row">
+                {spotlightEvent.categories.map((cat) => (
+                  <span key={cat} className="mini-pill">
+                    {cat}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div
+              style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className={`btn btn-sm ${rsvps.includes(spotlightEvent.id) ? 'btn-primary' : ''}`}
+                onClick={() => toggleRsvp(spotlightEvent.id)}
+              >
+                {rsvps.includes(spotlightEvent.id) ? <Check size={14} /> : null}
+                {rsvps.includes(spotlightEvent.id)
+                  ? `Going (${spotlightEvent.rsvpCount})`
+                  : `RSVP (${spotlightEvent.rsvpCount})`}
+              </button>
+              <button
+                className="btn btn-sm"
+                onClick={() => {
+                  downloadSpotIcs(spotlightEvent);
+                  pushToast(`Downloaded .ics invite for ${spotlightEvent.title}`, 'success');
+                }}
+              >
+                <Download size={14} /> Add to Calendar (.ics)
+              </button>
+              {spotlightEvent.website && (
+                <a
+                  href={spotlightEvent.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm"
+                >
+                  <ExternalLink size={14} /> Official Site
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          gap: 12,
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          marginBottom: 22,
+        }}
+      >
+        <div className="chip-row">
+          {(
+            [
+              ['all', 'All Events'],
+              ['World Championship', 'World Finals'],
+              ['International Major', 'International Majors'],
+              ['Regional Jam', 'Regional & Cyphers'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              className={`chip ${tierFilter === id ? 'active' : ''}`}
+              onClick={() => setTierFilter(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <select
             id="calendar-continent-filter"
             className="select-control"
@@ -90,10 +257,6 @@ export function CalendarView() {
           >
             My RSVPs ({rsvps.length})
           </button>
-
-          <button className="btn btn-primary" onClick={openAddSpot}>
-            <Plus size={16} /> Submit Event
-          </button>
         </div>
       </div>
 
@@ -101,20 +264,17 @@ export function CalendarView() {
         <div className="empty-state">
           <CalendarIcon size={36} />
           <h3>No upcoming events match</h3>
-          <p>
-            {onlyGoing
-              ? 'You have not RSVP’d to any dated jams yet. Explore the full calendar to join one.'
-              : 'No scheduled jams found for this region yet. Add one to put your city on the map!'}
-          </p>
-          {onlyGoing ? (
-            <button className="btn" onClick={() => setOnlyGoing(false)}>
-              Show all events
-            </button>
-          ) : (
-            <button className="btn btn-primary" onClick={openAddSpot}>
-              <Plus size={16} /> Submit Event
-            </button>
-          )}
+          <p>Try resetting the tier or continent filter, or submit a battle to the calendar.</p>
+          <button
+            className="btn"
+            onClick={() => {
+              setContinent('All');
+              setTierFilter('all');
+              setOnlyGoing(false);
+            }}
+          >
+            Reset Filters
+          </button>
         </div>
       ) : (
         groupedEvents.map(([monthLabel, events]) => (
@@ -139,45 +299,64 @@ export function CalendarView() {
                     <span className="date-tile-year">{dt.getUTCFullYear()}</span>
                   </div>
 
-                  <div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        marginBottom: 4,
-                        flexWrap: 'wrap',
-                      }}
-                    >
-                      <span className={`type-badge ${ev.type}`}>
-                        {ev.type === 'jam' ? 'Jam / Battle' : 'Cypher'}
-                      </span>
-                      <span
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, minWidth: 0 }}>
+                    <EntityLogo
+                      logoUrl={ev.logoUrl}
+                      monogram={ev.logoMonogram}
+                      name={ev.title}
+                      size="md"
+                    />
+                    <div style={{ minWidth: 0 }}>
+                      <div
                         style={{
-                          fontSize: '0.78rem',
-                          color: 'var(--text-muted)',
-                          fontFamily: 'var(--font-mono)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          marginBottom: 4,
+                          flexWrap: 'wrap',
                         }}
                       >
-                        {ev.continent}
-                      </span>
-                    </div>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: 4 }}>{ev.title}</h3>
-                    <div
-                      style={{
-                        display: 'flex',
-                        gap: 14,
-                        flexWrap: 'wrap',
-                        fontSize: '0.84rem',
-                        color: 'var(--text-secondary)',
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        <MapPin size={14} /> {ev.city}, {ev.country}
-                      </span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                        <Users size={14} /> {ev.crew} · {ev.rsvpCount} going
-                      </span>
+                        <span className={`type-badge ${ev.type}`}>
+                          {ev.type === 'jam' ? 'Battle / Jam' : 'Cypher'}
+                        </span>
+                        {ev.tier && (
+                          <span
+                            style={{
+                              fontSize: '0.74rem',
+                              color: 'var(--text-secondary)',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {ev.tier}
+                          </span>
+                        )}
+                      </div>
+                      <h3 style={{ fontSize: '1.1rem', marginBottom: 4 }}>{ev.title}</h3>
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: 14,
+                          flexWrap: 'wrap',
+                          fontSize: '0.84rem',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                          <MapPin size={14} /> {ev.city}, {ev.country}
+                        </span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                          <Users size={14} /> {ev.crew} · {ev.rsvpCount} going
+                        </span>
+                      </div>
+                      {ev.categories && ev.categories.length > 0 && (
+                        <div className="mini-pill-row" style={{ marginTop: 8 }}>
+                          {ev.categories.slice(0, 4).map((cat) => (
+                            <span key={cat} className="mini-pill">
+                              {cat}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -211,4 +390,13 @@ export function CalendarView() {
       )}
     </main>
   );
+}
+
+function formatCountdown(isoDate: string, nowMs: number): string {
+  const diffMs = new Date(isoDate).getTime() - nowMs;
+  const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  if (days < 0) return 'Completed';
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Tomorrow';
+  return `In ${days} days`;
 }

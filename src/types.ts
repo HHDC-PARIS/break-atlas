@@ -1,5 +1,7 @@
 export type SpotType = 'spot' | 'jam' | 'cypher';
 
+export type MapBasemap = 'dark' | 'street' | 'satellite';
+
 export type Continent =
   | 'Europe'
   | 'Asia'
@@ -40,11 +42,16 @@ export interface Spot {
   eventDate?: string; // ISO date string for Calendar view (jams & dated sessions)
   crew: string;
   contact?: string;
+  website?: string;
   floorType?: string;
   entryFee?: string;
+  categories?: string[]; // Battle formats e.g. 1v1, 2v2, Crew vs Crew
+  tier?: 'World Championship' | 'International Major' | 'Regional Jam' | 'Local Session';
   tags: string[];
   description: string;
   image: string;
+  logoUrl?: string;
+  logoMonogram?: string;
   reviews: SpotReview[];
   rsvpCount: number;
   source?: 'curated' | 'community' | 'firestore';
@@ -65,7 +72,11 @@ export interface Crew {
   bio: string;
   homeSpot?: string;
   instagram?: string;
+  website?: string;
+  titles?: string[];
   image: string;
+  logoUrl?: string;
+  logoMonogram?: string;
   isCustom?: boolean;
 }
 
@@ -94,6 +105,7 @@ export interface BreakerProfile {
 export interface AppSettings {
   theme: 'dark' | 'light';
   accentColor: string;
+  mapBasemap: MapBasemap;
 }
 
 export interface ToastItem {

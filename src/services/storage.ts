@@ -14,6 +14,7 @@ const KEYS = {
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   accentColor: '#E84D24',
+  mapBasemap: 'dark',
 };
 
 function readJson<T>(key: string, fallback: T): T {
@@ -59,7 +60,10 @@ export const storage = {
     readJson<BreakerProfile | null>(KEYS.profile, null),
   setProfile: (profile: BreakerProfile | null) => writeJson(KEYS.profile, profile),
 
-  getSettings: (): AppSettings => readJson<AppSettings>(KEYS.settings, DEFAULT_SETTINGS),
+  getSettings: (): AppSettings => ({
+    ...DEFAULT_SETTINGS,
+    ...readJson<Partial<AppSettings>>(KEYS.settings, DEFAULT_SETTINGS),
+  }),
   setSettings: (settings: AppSettings) => writeJson(KEYS.settings, settings),
 
   clearAll: () => {
