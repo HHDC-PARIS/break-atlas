@@ -12,8 +12,11 @@ export type Continent =
 
 export type NavView =
   | 'explore'
+  | 'spots'
+  | 'jams'
   | 'calendar'
   | 'crews'
+  | 'feed'
   | 'favorites'
   | 'profile'
   | 'settings';
@@ -42,6 +45,7 @@ export interface Spot {
   eventDate?: string; // ISO date string for Calendar view (jams & dated sessions)
   crew: string;
   contact?: string;
+  instagram?: string;
   website?: string;
   floorType?: string;
   entryFee?: string;
@@ -71,13 +75,26 @@ export interface Crew {
   style: string;
   bio: string;
   homeSpot?: string;
-  instagram?: string;
+  instagram: string;
   website?: string;
   titles?: string[];
   image: string;
   logoUrl?: string;
   logoMonogram?: string;
   isCustom?: boolean;
+}
+
+export interface FeedArticle {
+  id: string;
+  title: string;
+  summary: string;
+  url: string;
+  source: string;
+  sourceKey: 'wire' | 'wdsf' | 'redbull' | 'stance' | 'undisputed';
+  category: 'Results' | 'Announcement' | 'Video' | 'Culture';
+  publishedAt: string; // ISO timestamp
+  image?: string;
+  instagram?: string;
 }
 
 export interface SocialLinks {

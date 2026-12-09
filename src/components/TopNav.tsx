@@ -2,9 +2,12 @@ import { useState } from 'react';
 import {
   Calendar,
   Compass,
+  Dumbbell,
+  Flame,
   Heart,
   Menu,
   Plus,
+  Rss,
   Settings,
   User,
   Users,
@@ -19,6 +22,7 @@ export function TopNav() {
     setView,
     favorites,
     spots,
+    crews,
     profile,
     openAddSpot,
     openAuthModal,
@@ -26,16 +30,59 @@ export function TopNav() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const upcomingCount = spots.filter((s) => Boolean(s.eventDate)).length;
+  const trainingSpotCount = spots.filter((s) => s.type === 'spot').length;
+  const cypherCount = spots.filter((s) => s.type === 'cypher' || s.type === 'jam').length;
 
-  const navItems: {
+  const primaryNavItems: {
     id: NavView;
     label: string;
+    drawerLabel: string;
     icon: typeof Compass;
+    badge?: number | string;
+  }[] = [
+    { id: 'explore', label: 'Explore', drawerLabel: 'Explore Map', icon: Compass },
+    {
+      id: 'calendar',
+      label: 'Battles',
+      drawerLabel: 'Battles Calendar',
+      icon: Calendar,
+      badge: upcomingCount,
+    },
+    {
+      id: 'spots',
+      label: 'Spots',
+      drawerLabel: 'Training Spots',
+      icon: Dumbbell,
+      badge: trainingSpotCount,
+    },
+    {
+      id: 'jams',
+      label: 'Cyphers',
+      drawerLabel: 'Jams & Cyphers',
+      icon: Flame,
+      badge: cypherCount,
+    },
+    {
+      id: 'crews',
+      label: 'Crews',
+      drawerLabel: 'Crews Directory',
+      icon: Users,
+      badge: crews.length,
+    },
+    {
+      id: 'feed',
+      label: 'Live & RSS',
+      drawerLabel: 'Live Feed & RSS',
+      icon: Rss,
+    },
+  ];
+
+  const utilityDrawerItems: {
+    id: NavView;
+    label: string;
+    icon: typeof Heart;
     badge?: number;
   }[] = [
-    { id: 'explore', label: 'Explore', icon: Compass },
-    { id: 'calendar', label: 'Battles', icon: Calendar, badge: upcomingCount },
-    { id: 'crews', label: 'Crews', icon: Users },
     { id: 'favorites', label: 'Favorites', icon: Heart, badge: favorites.length },
     { id: 'profile', label: 'Profile', icon: User },
     { id: 'settings', label: 'Settings', icon: Settings },
@@ -82,7 +129,7 @@ export function TopNav() {
         </div>
 
         <nav className="nav-links" aria-label="Main navigation">
-          {navItems.map((item) => {
+          {primaryNavItems.map((item) => {
             const Icon = item.icon;
             return (
               <button
@@ -91,9 +138,9 @@ export function TopNav() {
                 className={`nav-tab ${view === item.id ? 'active' : ''}`}
                 onClick={() => handleSelect(item.id)}
               >
-                <Icon size={16} />
+                <Icon size={15} />
                 <span>{item.label}</span>
-                {typeof item.badge === 'number' && item.badge > 0 && (
+                {item.badge !== undefined && item.badge !== 0 && (
                   <span className="nav-badge">{item.badge}</span>
                 )}
               </button>
@@ -103,11 +150,36 @@ export function TopNav() {
 
         <div className="nav-actions">
           <button
+            id="nav-favorites"
+            type="button"
+            className={`nav-icon-action ${view === 'favorites' ? 'active' : ''}`}
+            aria-label={`Favorites (${favorites.length})`}
+            title={`Favorites (${favorites.length})`}
+            onClick={() => handleSelect('favorites')}
+          >
+            <Heart size={16} fill={view === 'favorites' ? 'currentColor' : 'none'} />
+            {favorites.length > 0 && (
+              <span className="nav-icon-count">{favorites.length}</span>
+            )}
+          </button>
+
+          <button
+            id="nav-settings"
+            type="button"
+            className={`nav-icon-action ${view === 'settings' ? 'active' : ''}`}
+            aria-label="Settings"
+            title="Settings"
+            onClick={() => handleSelect('settings')}
+          >
+            <Settings size={16} />
+          </button>
+
+          <button
             id="add-spot-btn"
-            className="btn btn-primary"
+            className="btn btn-primary btn-sm"
             onClick={openAddSpot}
           >
-            <Plus size={16} />
+            <Plus size={15} />
             <span className="add-spot-label">Add Spot</span>
           </button>
 
@@ -132,7 +204,7 @@ export function TopNav() {
           ) : (
             <button
               id="sign-in-btn"
-              className="btn"
+              className="btn btn-sm"
               onClick={openAuthModal}
             >
               Sign In
@@ -161,7 +233,34 @@ export function TopNav() {
               </button>
             </div>
 
-            {navItems.map((item) => {
+            {primaryNavItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  className={`drawer-nav-item ${view === item.id ? 'active' : ''}`}
+                  onClick={() => handleSelect(item.id)}
+                >
+                  <span className="drawer-nav-item-left">
+                    <Icon size={18} />
+                    <span>{item.drawerLabel}</span>
+                  </span>
+                  {item.badge !== undefined && item.badge !== 0 && (
+                    <span className="nav-badge">{item.badge}</span>
+                  )}
+                </button>
+              );
+            })}
+
+            <div
+              style={{
+                height: 1,
+                background: 'var(--border)',
+                margin: '6px 0',
+              }}
+            />
+
+            {utilityDrawerItems.map((item) => {
               const Icon = item.icon;
               return (
                 <button

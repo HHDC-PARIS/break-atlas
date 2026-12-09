@@ -117,6 +117,7 @@ export function subscribeToFirestoreSpots(
             eventDate: d.eventDate ? String(d.eventDate) : undefined,
             crew: String(d.crew || d.creatorName || 'Community'),
             contact: d.contact ? String(d.contact) : undefined,
+            instagram: d.instagram ? String(d.instagram) : undefined,
             floorType: d.floorType ? String(d.floorType) : undefined,
             entryFee: d.entryFee ? String(d.entryFee) : undefined,
             tags: Array.isArray(d.tags) ? d.tags.map(String) : [],
@@ -183,7 +184,7 @@ export function subscribeToFirestoreCrews(
             style: String(d.style || 'All-around'),
             bio: String(d.bio || ''),
             homeSpot: d.homeSpot ? String(d.homeSpot) : undefined,
-            instagram: d.instagram ? String(d.instagram) : undefined,
+            instagram: d.instagram ? String(d.instagram) : '',
             image: d.image || DEFAULT_CREW_IMAGE,
             isCustom: true,
           });

@@ -18,7 +18,7 @@ import {
   getAverageRating,
   getDirectionsUrl,
 } from '../services/storage';
-import { EntityLogo, SafeImage } from './MediaWidgets';
+import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
 
 const TYPE_LABEL = {
   spot: 'Training Spot',
@@ -194,6 +194,10 @@ export function SpotDetailModal() {
               {isFav ? 'Saved' : 'Save'}
             </button>
 
+            {selectedSpot.instagram && (
+              <InstagramPill handle={selectedSpot.instagram} />
+            )}
+
             {selectedSpot.website && (
               <a
                 href={selectedSpot.website}
@@ -265,11 +269,19 @@ export function SpotDetailModal() {
               </div>
             </div>
             <div className="info-cell">
-              <div className="info-cell-label">Entry / Contact</div>
-              <div className="info-cell-value">
-                {[selectedSpot.entryFee, selectedSpot.contact]
-                  .filter(Boolean)
-                  .join(' · ') || 'Open community access'}
+              <div className="info-cell-label">Entry / Instagram</div>
+              <div
+                className="info-cell-value"
+                style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
+              >
+                <span>
+                  {[selectedSpot.entryFee, selectedSpot.contact]
+                    .filter(Boolean)
+                    .join(' · ') || 'Open community access'}
+                </span>
+                {selectedSpot.instagram && (
+                  <InstagramPill handle={selectedSpot.instagram} compact />
+                )}
               </div>
             </div>
           </div>

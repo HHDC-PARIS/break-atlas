@@ -31,6 +31,7 @@ export function AddSpotModal() {
   const [schedule, setSchedule] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [crew, setCrew] = useState('');
+  const [instagram, setInstagram] = useState('');
   const [contact, setContact] = useState('');
   const [floorType, setFloorType] = useState('');
   const [entryFee, setEntryFee] = useState('');
@@ -97,6 +98,7 @@ export function AddSpotModal() {
         schedule: schedule.trim() || 'Open community sessions',
         eventDate: eventDate ? new Date(eventDate).toISOString() : undefined,
         crew: crew.trim() || 'Local Community',
+        instagram: instagram.trim() || undefined,
         contact: contact.trim() || undefined,
         floorType: floorType.trim() || undefined,
         entryFee: entryFee.trim() || undefined,
@@ -113,6 +115,7 @@ export function AddSpotModal() {
       setSchedule('');
       setEventDate('');
       setCrew('');
+      setInstagram('');
       setContact('');
       setFloorType('');
       setEntryFee('');
@@ -328,23 +331,33 @@ export function AddSpotModal() {
 
             <div className="form-row-2">
               <div className="field">
-                <label htmlFor="spot-contact">Contact (IG / Email)</label>
+                <label htmlFor="spot-ig">Instagram Account</label>
+                <input
+                  id="spot-ig"
+                  value={instagram}
+                  onChange={(e) => setInstagram(e.target.value)}
+                  placeholder="@event_or_spot_ig"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="spot-contact">Contact (Email / Phone)</label>
                 <input
                   id="spot-contact"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  placeholder="@crew_handle"
+                  placeholder="info@jam.org"
                 />
               </div>
-              <div className="field">
-                <label htmlFor="spot-tags">Tags (comma-separated)</label>
-                <input
-                  id="spot-tags"
-                  value={tagsRaw}
-                  onChange={(e) => setTagsRaw(e.target.value)}
-                  placeholder="indoor, smooth-floor, all-levels"
-                />
-              </div>
+            </div>
+
+            <div className="field">
+              <label htmlFor="spot-tags">Tags (comma-separated)</label>
+              <input
+                id="spot-tags"
+                value={tagsRaw}
+                onChange={(e) => setTagsRaw(e.target.value)}
+                placeholder="indoor, smooth-floor, all-levels"
+              />
             </div>
 
             <div className="field">

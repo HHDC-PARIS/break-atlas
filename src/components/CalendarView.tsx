@@ -12,7 +12,7 @@ import {
 import { useAtlas } from '../context/atlasContext';
 import { downloadSpotIcs } from '../services/storage';
 import type { Continent, Spot } from '../types';
-import { EntityLogo, SafeImage } from './MediaWidgets';
+import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -191,6 +191,9 @@ export function CalendarView() {
               >
                 <Download size={14} /> Add to Calendar (.ics)
               </button>
+              {spotlightEvent.instagram && (
+                <InstagramPill handle={spotlightEvent.instagram} />
+              )}
               {spotlightEvent.website && (
                 <a
                   href={spotlightEvent.website}
@@ -347,6 +350,9 @@ export function CalendarView() {
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                           <Users size={14} /> {ev.crew} · {ev.rsvpCount} going
                         </span>
+                        {ev.instagram && (
+                          <InstagramPill handle={ev.instagram} compact />
+                        )}
                       </div>
                       {ev.categories && ev.categories.length > 0 && (
                         <div className="mini-pill-row" style={{ marginTop: 8 }}>

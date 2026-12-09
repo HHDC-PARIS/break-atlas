@@ -17,7 +17,7 @@ import { useAtlas } from '../context/atlasContext';
 import { getAverageRating } from '../services/storage';
 import type { Continent, SortMode, Spot, SpotType } from '../types';
 import { MapCanvas } from './MapCanvas';
-import { EntityLogo, SafeImage } from './MediaWidgets';
+import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -86,6 +86,7 @@ export function ExploreView() {
         s.city.toLowerCase().includes(q) ||
         s.country.toLowerCase().includes(q) ||
         s.crew.toLowerCase().includes(q) ||
+        (s.instagram && s.instagram.toLowerCase().includes(q)) ||
         (s.venue && s.venue.toLowerCase().includes(q)) ||
         (s.categories && s.categories.some((c) => c.toLowerCase().includes(q))) ||
         s.tags.some((t) => t.toLowerCase().includes(q))
@@ -594,22 +595,28 @@ export function SpotFeedCard({
         )}
 
         <div className="spot-card-footer">
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            <Users size={13} style={{ flexShrink: 0 }} />
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {spot.crew}
-            </span>
-          </span>
+          <div style={{ minWidth: 0, overflow: 'hidden' }}>
+            {spot.instagram ? (
+              <InstagramPill handle={spot.instagram} compact />
+            ) : (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  minWidth: 0,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Users size={13} style={{ flexShrink: 0 }} />
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {spot.crew}
+                </span>
+              </span>
+            )}
+          </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
             {onFocusMap && (
