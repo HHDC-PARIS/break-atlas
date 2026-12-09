@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BookOpen, Globe, Ticket } from 'lucide-react';
 
 interface SafeImageProps {
   src: string;
@@ -130,6 +131,25 @@ function InstagramGlyph({ size }: { size: number }) {
   );
 }
 
+function YouTubeGlyph({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3z" />
+    </svg>
+  );
+}
+
 export function InstagramPill({
   handle,
   compact = false,
@@ -153,5 +173,111 @@ export function InstagramPill({
       <InstagramGlyph size={compact ? 12 : 13} />
       <span>{formatted}</span>
     </a>
+  );
+}
+
+interface PublicLinksBarProps {
+  website?: string;
+  registrationUrl?: string;
+  youtube?: string;
+  instagram?: string;
+  wikiUrl?: string;
+  compact?: boolean;
+  maxLinks?: number;
+}
+
+/**
+ * Multi-platform public resource pills (Official Website, and8.dance Brackets,
+ * YouTube, Wikipedia/Archive, Instagram) so every entity surfaces all verified sources.
+ */
+export function PublicLinksBar({
+  website,
+  registrationUrl,
+  youtube,
+  instagram,
+  wikiUrl,
+  compact = true,
+  maxLinks,
+}: PublicLinksBarProps) {
+  const iconSize = compact ? 12 : 13;
+  const pills: {
+    key: string;
+    href: string;
+    label: string;
+    title: string;
+    tone: string;
+    icon: React.ReactNode;
+  }[] = [];
+
+  if (registrationUrl) {
+    const isAnd8 = registrationUrl.includes('and8.dance');
+    pills.push({
+      key: 'reg',
+      href: registrationUrl,
+      label: isAnd8 ? 'and8.dance' : 'Register',
+      title: isAnd8 ? 'Open official brackets & registration on and8.dance' : 'Official registration / tickets',
+      tone: 'and8',
+      icon: <Ticket size={iconSize} />,
+    });
+  }
+
+  if (website) {
+    let hostLabel = 'Website';
+    try {
+      hostLabel = new URL(website).hostname.replace(/^www\./, '');
+    } catch {
+      hostLabel = 'Website';
+    }
+    pills.push({
+      key: 'web',
+      href: website,
+      label: compact ? 'Web' : hostLabel,
+      title: `Visit official website (${hostLabel})`,
+      tone: 'web',
+      icon: <Globe size={iconSize} />,
+    });
+  }
+
+  if (youtube) {
+    pills.push({
+      key: 'yt',
+      href: youtube,
+      label: 'YouTube',
+      title: 'Watch official battles & footage on YouTube',
+      tone: 'yt',
+      icon: <YouTubeGlyph size={iconSize} />,
+    });
+  }
+
+  if (wikiUrl) {
+    pills.push({
+      key: 'wiki',
+      href: wikiUrl,
+      label: 'Archive',
+      title: 'Read public breaking history & archive',
+      tone: 'wiki',
+      icon: <BookOpen size={iconSize} />,
+    });
+  }
+
+  const shownPills = maxLinks ? pills.slice(0, maxLinks) : pills;
+
+  return (
+    <div className="public-links-bar" onClick={(e) => e.stopPropagation()}>
+      {shownPills.map((p) => (
+        <a
+          key={p.key}
+          href={p.href}
+          target="_blank"
+          rel="noreferrer"
+          className={`source-pill source-pill-${p.tone} ${compact ? 'compact' : ''}`}
+          title={p.title}
+        >
+          {p.icon}
+          <span>{p.label}</span>
+        </a>
+      ))}
+      {instagram && <InstagramPill handle={instagram} compact={compact} />}
+    </div>
   );
 }

@@ -2511,22 +2511,223 @@ function makeMonogram(name: string): string {
     .toUpperCase();
 }
 
-export const CURATED_CREWS: Crew[] = CREW_SEEDS.map((seed, index) => ({
-  id: `crew-${index + 1}-${seed.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-  name: seed.name,
-  city: seed.city,
-  country: seed.country,
-  continent: seed.continent,
-  founded: seed.founded,
-  membersCount: seed.membersCount,
-  status: seed.status,
-  style: seed.style,
-  bio: seed.bio,
-  homeSpot: seed.homeSpot,
-  instagram: seed.instagram,
-  website: seed.website,
-  titles: seed.titles,
-  image: PHOTOS[seed.photo],
-  logoUrl: seed.logoUrl,
-  logoMonogram: makeMonogram(seed.name),
-}));
+interface CrewPublicProfile {
+  website?: string;
+  youtube?: string;
+  wikiUrl?: string;
+  notableMembers?: string[];
+}
+
+const CREW_PUBLIC_PROFILES: Record<string, CrewPublicProfile> = {
+  'The Ruggeds': {
+    website: 'https://www.theruggeds.com/',
+    youtube: 'https://www.youtube.com/@TheRuggeds',
+    notableMembers: ['Lee', 'Tawfiq', 'Niek', 'Zoopreme', 'Skychief', 'Roy', 'Rico', 'Jessy'],
+  },
+  'Pockemon Crew': {
+    website: 'https://www.pockemon-crew.com/',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Pockemon_Crew',
+    notableMembers: ['Lilou', 'Riyad Fghani', 'Moncef', 'Mabrouk', 'Alex'],
+  },
+  'Vagabonds Crew': {
+    wikiUrl: 'https://fr.wikipedia.org/wiki/Vagabonds_(groupe_de_danse)',
+    youtube: 'https://www.youtube.com/watch?v=38PLexFgJF0',
+    notableMembers: ['Mounir', 'Lamine', 'Khalil', 'Brahim'],
+  },
+  'Aktuel Force': {
+    wikiUrl: 'https://fr.wikipedia.org/wiki/Aktuel_Force',
+    notableMembers: ['Gabin Nuissier', 'Karim Barouche'],
+  },
+  'Wanted Posse': {
+    wikiUrl: 'https://fr.wikipedia.org/wiki/Wanted_Posse',
+    notableMembers: ['Babson', 'Yugson', 'Mamson', 'Dedson'],
+  },
+  'Phase T': {
+    notableMembers: ['Babyson', 'Junior', 'Tim'],
+  },
+  'Hustle Kidz': {
+    website: 'https://www.hustlekidz.com/',
+    notableMembers: ['Menno', 'India', 'Kid Colombia', 'Xisco', 'Lorenzo'],
+  },
+  'Soul Mavericks': {
+    website: 'https://www.soulmavericks.com/',
+    youtube: 'https://www.youtube.com/watch?v=gLb8M7DMnHc',
+    notableMembers: ['Sunni', 'Spin', 'Mouse', 'Roxy', 'Kid Karam'],
+  },
+  'Flying Steps': {
+    website: 'https://flyingsteps.com/',
+    youtube: 'https://www.youtube.com/@FlyingStepsOfficial',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Flying_Steps',
+    notableMembers: ['Vartan Bassil', 'Amigo', 'Lil Ceng', 'KC-1'],
+  },
+  'The Legits': {
+    website: 'https://www.thelegitsblast.com/',
+    youtube: 'https://www.youtube.com/watch?v=EBR6ZNvbxP0',
+    notableMembers: ['MG', 'Miniboj Killa', 'Dex', 'El Prcinho'],
+  },
+  'Bandits Crew': {
+    notableMembers: ['Froz', 'Philgood', 'Alex Kidd', 'Jet Leg'],
+  },
+  'Flow Mo Crew': {
+    notableMembers: ['Focus', 'Hatsolo', 'AT', 'Ramona'],
+  },
+  'Polskee Flavour': {
+    notableMembers: ['Thomaz', 'Kleju', 'Greku', 'Zawisza'],
+  },
+  'Ruffneck Attack': {
+    notableMembers: ['Pluto', 'Raptor', 'Stimul', 'Kuzya'],
+  },
+  'Predatorz Crew': {
+    notableMembers: ['Amir', 'Jamal', 'Bootuz', 'Plastmass', 'Arsex'],
+  },
+  'Top 9 Crew': {
+    notableMembers: ['Robin', 'Komar', 'Flying Buddha', 'Kosto'],
+  },
+  'Momentum Crew': {
+    notableMembers: ['Max', 'Lagaet', 'Bruce Almighty', 'Deeogo'],
+  },
+  'Jinjo Crew': {
+    wikiUrl: 'https://en.wikipedia.org/wiki/Jinjo_Crew',
+    youtube: 'https://www.youtube.com/watch?v=5X2uzjYALpc',
+    notableMembers: ['Skim', 'Wing', 'Vero', 'F.E.', 'Octopus', 'Mold', 'Meadow'],
+  },
+  FlowXL: {
+    notableMembers: ['Hong10', 'Wing', 'Vero', 'Leon', 'Zooty Zoot'],
+  },
+  'Gamblerz Crew': {
+    wikiUrl: 'https://en.wikipedia.org/wiki/Gamblerz',
+    notableMembers: ['Bruce Lee', 'The End', 'Still', 'Kill', 'Noodle'],
+  },
+  'Morning of Owl': {
+    notableMembers: ['Pocket', 'Issue', 'Owl D', 'Cho'],
+  },
+  'Body Carnival': {
+    youtube: 'https://www.youtube.com/watch?v=1xJrNkIZ10c',
+    notableMembers: ['Ayumi', 'Narumi', 'Kazuki Roc', 'Issei', 'Ayu'],
+  },
+  'Found Nation': {
+    notableMembers: ['Wingzero', 'Issei', 'Dragon', 'Ryo-Spin', 'Tsukki'],
+  },
+  'The Floorriorz': {
+    notableMembers: ['Taisuke', 'Katsuya', 'Steez', 'Norito'],
+  },
+  'Good Foot Crew': {
+    notableMembers: ['Ami', 'Ayu', 'Taisuke', 'Gen Roc'],
+  },
+  'KOSÉ 8ROCKS': {
+    website: 'https://home.kose.co.jp/8rocks/',
+    notableMembers: ['Issin', 'Shigekix', 'Shosei', 'Yuika', 'Haruto'],
+  },
+  'Mortal Combat': {
+    notableMembers: ['Kaku', 'JuJu', 'Ryoma', 'Shoya'],
+  },
+  'HRC Bboy': {
+    website: 'https://www.hrc.com.tw/',
+    youtube: 'https://www.youtube.com/watch?v=3BHOC5IAhY4',
+    notableMembers: ['Bojin', 'Sun', 'Quake'],
+  },
+  'Rock Steady Crew': {
+    website: 'https://www.rocksteadycrew.com/',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Rock_Steady_Crew',
+    youtube: 'https://www.youtube.com/watch?v=fbaRZgnDV1s',
+    notableMembers: ['Crazy Legs', 'Ken Swift', 'Frosty Freeze', 'Mr. Wiggles', 'Ynot'],
+  },
+  'New York City Breakers': {
+    wikiUrl: 'https://en.wikipedia.org/wiki/New_York_City_Breakers',
+    notableMembers: ['Action', 'Powerful Pexster', 'Kid Nice', 'Lil Lep'],
+  },
+  'Dynamic Rockers': {
+    notableMembers: ['Kid Glyde', 'Indio', 'Waaak One'],
+  },
+  'Mighty Zulu Kingz': {
+    wikiUrl: 'https://en.wikipedia.org/wiki/Mighty_Zulu_Kingz',
+    notableMembers: ['Alien Ness', 'Poe One', 'Ronnie', 'Hong10'],
+  },
+  'Massive Monkees': {
+    website: 'https://www.thebeaconseattle.com/',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Massive_Monkees',
+    youtube: 'https://www.youtube.com/watch?v=GCdFtJprOmo',
+    notableMembers: ['Jeromeskee', 'Twixx', 'Juse', 'Brysen'],
+  },
+  Squadron: {
+    notableMembers: ['Victor', 'El Nino', 'Thesis', 'Jeffro', 'Morris', 'RoxRite'],
+  },
+  'Skill Methodz': {
+    notableMembers: ['Cloud', 'RoxRite', 'Born', 'Moy', 'Abstrak'],
+  },
+  'Knucklehead Zoo': {
+    notableMembers: ['Thesis', 'Morris', 'Gravity', 'Hijack'],
+  },
+  'Style Elements': {
+    notableMembers: ['Crumbs', 'Remind', 'Ivan', 'Poe One', 'Frankie Flave'],
+  },
+  'Super Crew': {
+    wikiUrl: 'https://en.wikipedia.org/wiki/Super_Cr3w',
+    notableMembers: ['Ronnie', 'Do Knock', 'Ben Stacks', 'Mike Murda'],
+  },
+  'Wizards Crew': {
+    notableMembers: ['Phil Wizard', 'Illz', 'Onel'],
+  },
+  'ILL-Abilities': {
+    website: 'https://www.illabilities.com/',
+    notableMembers: ['Luca Lazylegz', 'Kujo', 'Redo', 'Junior', 'Samuel'],
+  },
+  'Tsunami All Stars': {
+    notableMembers: ['Neguin', 'Pelezinho', 'Bart', 'Leony', 'Luan San'],
+  },
+  'Back Spin Crew': {
+    notableMembers: ['Nelson Triunfo', 'Marcelinho Back Spin', 'Andrezinho'],
+  },
+  'Afrobreak Concepts': {
+    website: 'https://undisputedmasters.com/accra/',
+    notableMembers: ['B-Boy Lyricx (Nana Tuffour Okai)'],
+  },
+  'Breakdance Project Uganda (BPU)': {
+    website: 'https://breakdanceprojectuganda.org/',
+    notableMembers: ['Abramz Tekya', 'Mark Kaweesi'],
+  },
+  'Red Bull BC One All Stars': {
+    website: 'https://www.redbull.com/int-en/event-series/bc-one',
+    youtube: 'https://www.youtube.com/@RedBullBCOne',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Red_Bull_BC_One',
+    notableMembers: [
+      'Hong10',
+      'Menno',
+      'Victor',
+      'Phil Wizard',
+      'Ami',
+      'Shigekix',
+      'Lilou',
+      'RoxRite',
+      'Neguin',
+      'Issin',
+      'Logistx',
+    ],
+  },
+};
+
+export const CURATED_CREWS: Crew[] = CREW_SEEDS.map((seed, index) => {
+  const extra = CREW_PUBLIC_PROFILES[seed.name];
+  return {
+    id: `crew-${index + 1}-${seed.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    name: seed.name,
+    city: seed.city,
+    country: seed.country,
+    continent: seed.continent,
+    founded: seed.founded,
+    membersCount: seed.membersCount,
+    status: seed.status,
+    style: seed.style,
+    bio: seed.bio,
+    homeSpot: seed.homeSpot,
+    notableMembers: extra?.notableMembers,
+    instagram: seed.instagram,
+    website: seed.website || extra?.website,
+    youtube: extra?.youtube,
+    wikiUrl: extra?.wikiUrl,
+    titles: seed.titles,
+    image: PHOTOS[seed.photo],
+    logoUrl: seed.logoUrl,
+    logoMonogram: makeMonogram(seed.name),
+  };
+});

@@ -3,72 +3,234 @@
   <channel>
     <title>Break Atlas — Worldwide Breaking News, Battles &amp; Cyphers</title>
     <link>https://github.com/HHDC-PARIS/break-atlas</link>
-    <description>Up-to-date global Breaking (Breakdance) battle results, upcoming championships, training spots, open cyphers, and crew news.</description>
+    <atom:link href="https://break-atlas.web.app/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Multi-source live breaking news, WDSF federation results, Red Bull BC One, Stance Elements, Undisputed Masters, Dance Mogul Magazine, and and8.dance 2026–2027 battle updates.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 16:00:00 GMT</lastBuildDate>
-    <atom:link href="/rss.xml" rel="self" type="application/rss+xml" />
-
+    <lastBuildDate>Wed, 09 Dec 2026 16:50:28 GMT</lastBuildDate>
     <item>
-      <title>Grand Finale in Paris: Shigekix Defends Breaking World Title at Adidas Arena</title>
-      <link>https://www.worlddancesport.org/News/wdsf-world-championships-paris-2026-finale-rubix-shigekix-recap-3982</link>
-      <guid isPermaLink="false">break-atlas-wdsf-paris-2026</guid>
-      <pubDate>Mon, 07 Dec 2026 18:00:00 GMT</pubDate>
-      <category>Results</category>
-      <description>The 2026 WDSF World Championships Breaking &amp; Hip-Hop Freestyle wrapped up at Paris Adidas Arena (Dec 4–6, 2026) with Shigekix defending world gold alongside Royal and Rubix.</description>
-    </item>
-
-    <item>
-      <title>Official: Red Bull BC One World Final 2027 Heads to South Africa on October 23</title>
-      <link>https://www.redbull.com/us-en/event-series/bc-one</link>
-      <guid isPermaLink="false">break-atlas-bcone-2027-sa</guid>
-      <pubDate>Sat, 05 Dec 2026 15:30:00 GMT</pubDate>
-      <category>Announcement</category>
-      <description>Following a sold-out Toronto 2026 World Final, Red Bull BC One confirmed South Africa as host of the 2027 World Final on October 23, 2027.</description>
-    </item>
-
-    <item>
-      <title>Taipei B-Boy City 2026: The Ruggeds vs Body Carnival Crew Final &amp; Raion Solo Win</title>
-      <link>https://www.youtube.com/watch?v=3BHOC5IAhY4</link>
-      <guid isPermaLink="false">break-atlas-taipei-2026</guid>
-      <pubDate>Sat, 28 Nov 2026 10:00:00 GMT</pubDate>
+      <title>Capjay to 50 Cent. Still hits on replay 🍭 Red Bull Dance Your Style World Final Zurich 🇨🇭</title>
+      <link>https://www.youtube.com/shorts/wAC5dCJXTC0</link>
+      <guid isPermaLink="false">sync-stance-0-dBQzVkQ0pYVEMw</guid>
+      <pubDate>Wed, 09 Dec 2026 16:05:01 GMT</pubDate>
       <category>Video</category>
-      <description>Full footage from Taipei B-Boy City 2026 featuring The Ruggeds vs Body Carnival in the Crew Final and B-Boy Raion taking the solo crown.</description>
+      <source url="https://www.youtube.com/@stanceelements">Stance Elements YouTube</source>
+      <description>Capjay to 50 Cent. Still hits on replay 🍭 Red Bull Dance Your Style World Final Zurich 🇨🇭</description>
     </item>
-
     <item>
-      <title>The Notorious IBE 2027 Confirmed for August 6–8 in Heerlen, Netherlands</title>
-      <link>https://www.thenotoriousibe.com/savethedate/</link>
-      <guid isPermaLink="false">break-atlas-ibe-2027</guid>
-      <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Announcement</category>
-      <description>The Notorious IBE locked in August 6–8, 2027 in Heerlen with city-wide cyphers, conceptual battles, and the Undisputed Masters qualifier.</description>
+      <title>flows they weren&apos;t ready for 🎶 B-Girl Syssy 👑</title>
+      <link>https://www.youtube.com/shorts/jtNz8CxdM_A</link>
+      <guid isPermaLink="false">sync-redbull-0-p0Tno4Q3hkTV9B</guid>
+      <pubDate>Wed, 09 Dec 2026 15:00:19 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.redbull.com/int-en/event-series/bc-one">Red Bull BC One YouTube</source>
+      <description>Replay B-Girly Syssy&apos;s battles at Red Bull BC One World Final Toronto 2026 here: https://win.gs/WorldFinal2026Toronto #shorts #breaking #redbullbcone</description>
     </item>
-
     <item>
-      <title>Outbreak Europe 2027 (The Legits Blast) Set for July 18–25 in Banská Bystrica</title>
-      <link>https://www.thelegitsblast.com/outbreak-europe/qualifiers</link>
-      <guid isPermaLink="false">break-atlas-outbreak-2027</guid>
-      <pubDate>Wed, 18 Nov 2026 14:00:00 GMT</pubDate>
-      <category>Announcement</category>
-      <description>Global qualifiers are underway for Outbreak Europe 2027 in Banská Bystrica, Slovakia.</description>
+      <title>Those glasses earned a replay 😎 Izzy 🇵🇭 at Red Bull Dance Your Style World Final Zurich</title>
+      <link>https://www.youtube.com/shorts/TTiolxBL3Hw</link>
+      <guid isPermaLink="false">sync-stance-1-RUaW9seEJMM0h3</guid>
+      <pubDate>Wed, 09 Dec 2026 13:00:48 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.youtube.com/@stanceelements">Stance Elements YouTube</source>
+      <description>Those glasses earned a replay 😎 Izzy 🇵🇭 at Red Bull Dance Your Style World Final Zurich</description>
     </item>
-
     <item>
-      <title>Check The Style World Final 2027 Announced for May 27–30 in L'Aquila, Italy</title>
-      <link>https://checkthestyle.it</link>
-      <guid isPermaLink="false">break-atlas-cts-2027</guid>
-      <pubDate>Thu, 12 Nov 2026 12:00:00 GMT</pubDate>
-      <category>Announcement</category>
-      <description>Four days of international 1v1, 2v2, Crew, and Kids battles return to L'Aquila, Italy in May 2027.</description>
+      <title>Stala to Justin Timberlake. Too smooth to watch once 😮‍💨 Red Bull Dance Your Style World Final</title>
+      <link>https://www.youtube.com/shorts/i6yxGXMowTg</link>
+      <guid isPermaLink="false">sync-stance-2-k2eXhHWE1vd1Rn</guid>
+      <pubDate>Wed, 09 Dec 2026 07:05:05 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.youtube.com/@stanceelements">Stance Elements YouTube</source>
+      <description>Stala to Justin Timberlake. Too smooth to watch once 😮‍💨 Red Bull Dance Your Style World Final</description>
     </item>
-
     <item>
-      <title>Break The Floor Cannes Returns to Palais des Festivals — January 10, 2027</title>
-      <link>https://www.breakthefloor.fr</link>
-      <guid isPermaLink="false">break-atlas-btf-2027</guid>
-      <pubDate>Tue, 10 Nov 2026 11:00:00 GMT</pubDate>
-      <category>Announcement</category>
-      <description>Elite 4vs4 crews from around the globe gather at the Palais des Festivals in Cannes for Break The Floor 2027.</description>
+      <title>MT Pop popping to Panjabi again because listen to that room 🔁🔊</title>
+      <link>https://www.youtube.com/shorts/3NVO0wzb8UM</link>
+      <guid isPermaLink="false">sync-stance-3-NOVk8wd3piOFVN</guid>
+      <pubDate>Wed, 09 Dec 2026 04:03:57 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.youtube.com/@stanceelements">Stance Elements YouTube</source>
+      <description>MT Pop popping to Panjabi again because listen to that room 🔁🔊</description>
+    </item>
+    <item>
+      <title>Walk It Out? We had to run it back 🔁 Jreamz at Red Bull Dance Your Style USA 🇺🇸</title>
+      <link>https://www.youtube.com/shorts/ZpBdNNu3S-w</link>
+      <guid isPermaLink="false">sync-stance-4-pwQmROTnUzUy13</guid>
+      <pubDate>Wed, 09 Dec 2026 01:06:51 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.youtube.com/@stanceelements">Stance Elements YouTube</source>
+      <description>Walk It Out? We had to run it back 🔁 Jreamz at Red Bull Dance Your Style USA 🇺🇸</description>
+    </item>
+    <item>
+      <title>Hip Hop International at 25: The Numbers Behind the World’s Biggest Dance Crew Championship</title>
+      <link>https://www.dancemogul.com/hip-hop-international-at-25/</link>
+      <guid isPermaLink="false">sync-dancemogul-0-bmFsLWF0LTI1Lw</guid>
+      <pubDate>Tue, 08 Dec 2026 21:04:51 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://www.dancemogul.com/">Dance Mogul Magazine</source>
+      <description>Hip Hop International turned 25 in 2026. The numbers behind the World Hip Hop Dance Championship, what the event is worth to Phoenix, the 2026 champions and 25 newly released Dance Mogul Magazine performance...</description>
+    </item>
+    <item>
+      <title>Dua Lipa on the track, Ringo popping on repeat 🤩🔁 Red Bull Dance Your Style Zurich</title>
+      <link>https://www.youtube.com/shorts/bvpFa2j7YEs</link>
+      <guid isPermaLink="false">sync-stance-5-J2cEZhMmo3WUVz</guid>
+      <pubDate>Tue, 08 Dec 2026 19:02:45 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.youtube.com/@stanceelements">Stance Elements YouTube</source>
+      <description>Dua Lipa on the track, Ringo popping on repeat 🤩🔁 Red Bull Dance Your Style Zurich</description>
+    </item>
+    <item>
+      <title>best finishing move to end it 🚀 B-Boy Jet Leg 🏆</title>
+      <link>https://www.youtube.com/shorts/l_hqxcVmV-k</link>
+      <guid isPermaLink="false">sync-redbull-1-xfaHF4Y1ZtVi1r</guid>
+      <pubDate>Tue, 08 Dec 2026 15:00:14 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.redbull.com/int-en/event-series/bc-one">Red Bull BC One YouTube</source>
+      <description>Rewatch B-Boy Jet Leg&apos;s battle to the top of Red Bull BC One World Final Toronto 2026 here: https://win.gs/WorldFinal2026Toronto #shorts #breaking #redbullbcone</description>
+    </item>
+    <item>
+      <title>Frank Gatson Jr. Brings the Stars Home: Inside the 2022 YWCA Gala in Milwaukee</title>
+      <link>https://www.dancemogul.com/frank-gatson-jr-ywca-gala-milwaukee/</link>
+      <guid isPermaLink="false">sync-dancemogul-1-1taWx3YXVrZWUv</guid>
+      <pubDate>Mon, 07 Dec 2026 22:45:29 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://www.dancemogul.com/">Dance Mogul Magazine</source>
+      <description>Frank Gatson Jr. brought En Vogue, Luke James, MAJOR., June’s Diary and Sean and John Scott home to Milwaukee for the 2022 YWCA Southeast Wisconsin Gala. Watch DMM’s red carpet interviews and browse 99 photo...</description>
+    </item>
+    <item>
+      <title>how many moves in her bag?? 🎒 B-Girl India</title>
+      <link>https://www.youtube.com/shorts/gbCESmA3yio</link>
+      <guid isPermaLink="false">sync-redbull-2-diQ0VTbUEzeWlv</guid>
+      <pubDate>Mon, 07 Dec 2026 15:00:32 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.redbull.com/int-en/event-series/bc-one">Red Bull BC One YouTube</source>
+      <description>More of Red Bull BC One World Final Toronto 2026 here: https://win.gs/WorldFinal2026Toronto #shorts #breaking #redbullbcone</description>
+    </item>
+    <item>
+      <title>Syssy vs India l FINAL l Red Bull BC One World Final 2026</title>
+      <link>https://www.youtube.com/watch?v=E87bJMeKfx8</link>
+      <guid isPermaLink="false">sync-redbull-3-ODdiSk1lS2Z4OA</guid>
+      <pubDate>Mon, 07 Dec 2026 15:00:01 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.redbull.com/int-en/event-series/bc-one">Red Bull BC One YouTube</source>
+      <description>Rewatch Red Bull BC One World Final Toronto 2026 here: https://win.gs/WorldFinal2026Toronto More breaking? Watch BREAKBOX EPISODE 2 here 👉 https://bit.ly/Breakbox2 Watch the LONGEST HEADSLIDE CHALLENGE here...</description>
+    </item>
+    <item>
+      <title>Flex Alexander: The Dancer Who Kept Moving</title>
+      <link>https://www.dancemogul.com/flex-alexander/</link>
+      <guid isPermaLink="false">sync-dancemogul-2-1hbGV4YW5kZXIv</guid>
+      <pubDate>Mon, 07 Dec 2026 00:26:01 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://www.dancemogul.com/">Dance Mogul Magazine</source>
+      <description>Flex Alexander went from New York club dancer and Salt-N-Pepa touring dancer to stand-up comic, One on One star and producer, husband and father. His full story, from 1970 to 2026.</description>
+    </item>
+    <item>
+      <title>Grand Finale in Paris: Shigekix Defends Breaking World Title as Rubix Completes Historic Triple Crown in Hip-Hop Freestyle at the Adidas Arena</title>
+      <link>https://www.worlddancesport.org/News/wdsf-world-championships-paris-2026-finale-rubix-shigekix-recap-3982</link>
+      <guid isPermaLink="false">sync-wdsf-1-1yZWNhcC0zOTgy</guid>
+      <pubDate>Mon, 07 Dec 2026 00:04:00 GMT</pubDate>
+      <category>Results</category>
+      <source url="https://www.worlddancesport.org/News?filter=breaking">WDSF Breaking Newsroom</source>
+      <description>&lt;p class=&quot;MsoNormal&quot; style=&quot;text-align: justify; text-justify: inter-ideograph;&quot;&gt;&lt;span lang=&quot;EN-GB&quot; style=&quot;font-size: 12.0pt; line-height: 107%;&quot;&gt;The &lt;strong&gt;2026 WDSF World Championships Breaking and Hip Ho...</description>
+    </item>
+    <item>
+      <title>still had more in the chamber ⚔️ B-Boy Issin</title>
+      <link>https://www.youtube.com/shorts/nt92z3CsjZo</link>
+      <guid isPermaLink="false">sync-redbull-4-50OTJ6M0Nzalpv</guid>
+      <pubDate>Sun, 06 Dec 2026 14:45:08 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.redbull.com/int-en/event-series/bc-one">Red Bull BC One YouTube</source>
+      <description>Replay Red Bull BC One World Final Toronto 2026 here: https://win.gs/WorldFinal2026Toronto #shorts #breaking #redbullbcone</description>
+    </item>
+    <item>
+      <title>Phil Wizard vs Jet Leg l Red Bull BC One World Final 2026</title>
+      <link>https://www.youtube.com/watch?v=SfiI_28qxJw</link>
+      <guid isPermaLink="false">sync-redbull-5-ZmlJXzI4cXhKdw</guid>
+      <pubDate>Sun, 06 Dec 2026 13:00:01 GMT</pubDate>
+      <category>Video</category>
+      <source url="https://www.redbull.com/int-en/event-series/bc-one">Red Bull BC One YouTube</source>
+      <description>Rewatch Red Bull BC One World Final Toronto 2026 here: https://win.gs/WorldFinal2026Toronto More breaking? Watch BREAKBOX EPISODE 2 here 👉 https://bit.ly/Breakbox2 Watch the LONGEST HEADSLIDE CHALLENGE here...</description>
+    </item>
+    <item>
+      <title>How Many Shows Do the Rockettes Do in a Day? Inside Their Record 230-Show Season</title>
+      <link>https://www.dancemogul.com/rockettes-shows-a-day-230-show-season/</link>
+      <guid isPermaLink="false">sync-dancemogul-3-G93LXNlYXNvbi8</guid>
+      <pubDate>Sun, 06 Dec 2026 04:53:15 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://www.dancemogul.com/">Dance Mogul Magazine</source>
+      <description>How many shows a day do the Rockettes do? Up to five at Radio City Music Hall, with 36 dancers on stage, across a record 230-show season. Plus the 2026 holiday schedule, official tickets and subway directions.</description>
+    </item>
+    <item>
+      <title>Historic Night in Paris: Breaking and Hip Hop Unite to Crown New World Champions at the Adidas Arena</title>
+      <link>https://www.worlddancesport.org/News/wdsf-world-championships-paris-2026-day-2-breaking-hip-hop-recap-3981</link>
+      <guid isPermaLink="false">sync-wdsf-2-cmVjYXAtMzk4MQ</guid>
+      <pubDate>Sun, 06 Dec 2026 01:18:00 GMT</pubDate>
+      <category>Results</category>
+      <source url="https://www.worlddancesport.org/News?filter=breaking">WDSF Breaking Newsroom</source>
+      <description>&lt;p class=&quot;MsoNormal&quot; style=&quot;text-align: justify; text-justify: inter-ideograph;&quot;&gt;&lt;span lang=&quot;EN-GB&quot; style=&quot;font-size: 12.0pt; line-height: 107%;&quot;&gt;Second day of the &lt;strong&gt;WDSF World Championships&lt;/strong&gt; d...</description>
+    </item>
+    <item>
+      <title>IABD: The International Association of Blacks in Dance, Its Five Founders and DMM’s 2015 Cleveland Coverage</title>
+      <link>https://www.dancemogul.com/iabd-international-association-blacks-in-dance/</link>
+      <guid isPermaLink="false">sync-dancemogul-4-y1pbi1kYW5jZS8</guid>
+      <pubDate>Sat, 05 Dec 2026 15:58:48 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://www.dancemogul.com/">Dance Mogul Magazine</source>
+      <description>How five women and five dance companies built IABD, the International Association of Blacks in Dance, and what Dance Mogul Magazine saw at IABD 2015 in Cleveland.</description>
+    </item>
+    <item>
+      <title>Black College Dance Exchange: The HBCU Gathering Inez Howard Built for the Culture</title>
+      <link>https://www.dancemogul.com/black-college-dance-exchange/</link>
+      <guid isPermaLink="false">sync-dancemogul-5-S1leGNoYW5nZS8</guid>
+      <pubDate>Sat, 05 Dec 2026 14:02:58 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://www.dancemogul.com/">Dance Mogul Magazine</source>
+      <description>The Black College Dance Exchange grew from Inez Howard&apos;s Norfolk State high school dance festival into the national HBCU dance gathering. Its founders, founding schools, 45-year timeline and DMM&apos;s 2015 cover...</description>
+    </item>
+    <item>
+      <title>Paris Welcomes the World: 1st Day of the 2026 WDSF World Championships Breaking &amp; Hip-Hop Freestyle</title>
+      <link>https://www.worlddancesport.org/News/day-1-recap-2026-wdsf-world-championships-breaking-hip-hop-paris-3980</link>
+      <guid isPermaLink="false">sync-wdsf-3-cGFyaXMtMzk4MA</guid>
+      <pubDate>Fri, 04 Dec 2026 21:55:00 GMT</pubDate>
+      <category>Results</category>
+      <source url="https://www.worlddancesport.org/News?filter=breaking">WDSF Breaking Newsroom</source>
+      <description>&lt;p class=&quot;MsoNormal&quot; style=&quot;text-align: justify; text-justify: inter-ideograph;&quot;&gt;&lt;span lang=&quot;EN-GB&quot; style=&quot;font-size: 12.0pt; line-height: 107%;&quot;&gt;The wait is finally over. Today, Friday, &lt;strong&gt;4 December 2...</description>
+    </item>
+    <item>
+      <title>Watch Live: 2026 WDSF World Championships Breaking &amp; Hip-Hop Freestyle from Paris</title>
+      <link>https://www.worlddancesport.org/News/watch-live-2026-wdsf-world-championships-breaking-hip-hop-paris-3979</link>
+      <guid isPermaLink="false">sync-wdsf-4-1wYXJpcy0zOTc5</guid>
+      <pubDate>Fri, 04 Dec 2026 08:57:00 GMT</pubDate>
+      <category>Results</category>
+      <source url="https://www.worlddancesport.org/News?filter=breaking">WDSF Breaking Newsroom</source>
+      <description>&lt;p class=&quot;MsoNormal&quot; style=&quot;text-align: justify; text-justify: inter-ideograph;&quot;&gt;&lt;span lang=&quot;EN-GB&quot;&gt;The global DanceSport community turns its eyes to France this weekend as the &lt;strong&gt;Adidas Arena in Paris&lt;...</description>
+    </item>
+    <item>
+      <title>2026 WDSF World Breaking &amp; Hip-Hop Freestyle Championships: Paris Dates</title>
+      <link>https://www.worlddancesport.org/News/2026-wdsf-world-breaking-hip-hop-freestyle-championships-paris-dates-3975</link>
+      <guid isPermaLink="false">sync-wdsf-7-WRhdGVzLTM5NzU</guid>
+      <pubDate>Wed, 25 Nov 2026 16:13:00 GMT</pubDate>
+      <category>Results</category>
+      <source url="https://www.worlddancesport.org/News?filter=breaking">WDSF Breaking Newsroom</source>
+      <description>&lt;p class=&quot;MsoNormal&quot;&gt;&lt;span lang=&quot;EN-US&quot; style=&quot;mso-ansi-language: EN-US;&quot;&gt;The World DanceSport Federation (WDSF) wishes to inform all National Member Bodies, athletes, coaches and other participants of the &lt;...</description>
+    </item>
+    <item>
+      <title>The Continental Cypher in Hong Kong: 2026 WDSF Asian Championships</title>
+      <link>https://www.worlddancesport.org/News/2026-wdsf-asian-championships-breaking-adult-hong-kong-recap-3974</link>
+      <guid isPermaLink="false">sync-wdsf-8-1yZWNhcC0zOTc0</guid>
+      <pubDate>Mon, 23 Nov 2026 19:22:00 GMT</pubDate>
+      <category>Results</category>
+      <source url="https://www.worlddancesport.org/News?filter=breaking">WDSF Breaking Newsroom</source>
+      <description>&lt;h2&gt;&lt;strong&gt;&lt;span lang=&quot;EN-US&quot; style=&quot;font-size: 14.0pt; line-height: 115%; mso-ansi-language: EN-US;&quot;&gt;Dive into the past weekend&amp;rsquo;s 2026 WDSF Asian Championships Breaking Adult in Asia&amp;rsquo;s global h...</description>
+    </item>
+    <item>
+      <title>EN CORPS 2026 : LA DANSE HIP-HOP SOUS TOUTES SES FORMES</title>
+      <link>https://laplace-paris.com/en-corps-2026-la-danse-hip-hop-sous-toutes-ses-formes/</link>
+      <guid isPermaLink="false">sync-laplace-0-2VzLWZvcm1lcy8</guid>
+      <pubDate>Tue, 17 Nov 2026 16:27:34 GMT</pubDate>
+      <category>Culture</category>
+      <source url="https://laplace-paris.com/">La Place Paris — Hip-Hop Center</source>
+      <description>Du 20 novembre au 16 décembre 2026, En Corps revient pour une nouvelle édition qui fait dialoguer les styles, les générations et les territoires. Spectacles, performances, workshops, rencontres et freestyle ...</description>
     </item>
   </channel>
 </rss>

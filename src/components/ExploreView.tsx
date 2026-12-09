@@ -17,7 +17,7 @@ import { useAtlas } from '../context/atlasContext';
 import { getAverageRating } from '../services/storage';
 import type { Continent, SortMode, Spot, SpotType } from '../types';
 import { MapCanvas } from './MapCanvas';
-import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
+import { EntityLogo, PublicLinksBar, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -596,8 +596,15 @@ export function SpotFeedCard({
 
         <div className="spot-card-footer">
           <div style={{ minWidth: 0, overflow: 'hidden' }}>
-            {spot.instagram ? (
-              <InstagramPill handle={spot.instagram} compact />
+            {spot.website || spot.registrationUrl || spot.youtube || spot.instagram ? (
+              <PublicLinksBar
+                website={spot.website}
+                registrationUrl={spot.registrationUrl}
+                youtube={spot.youtube}
+                instagram={spot.instagram}
+                compact
+                maxLinks={2}
+              />
             ) : (
               <span
                 style={{

@@ -1,9 +1,9 @@
-import { useMemo, useState, type FormEvent } from 'react';
-import { Award, Check, ExternalLink, MapPin, Plus, Search, Users, X } from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Award, Check, MapPin, Plus, Search, Users, X } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
 import { DEFAULT_CREW_IMAGE } from '../data/crews';
 import type { Continent, Crew } from '../types';
-import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
+import { EntityLogo, PublicLinksBar, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -26,6 +26,7 @@ export function CrewsView() {
   const [countryFilter, setCountryFilter] = useState<string>('All');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [selectedCrew, setSelectedCrew] = useState<Crew | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
 
   const [name, setName] = useState('');
@@ -35,7 +36,18 @@ export function CrewsView() {
   const [style, setStyle] = useState('All-around');
   const [homeSpot, setHomeSpot] = useState('');
   const [instagram, setInstagram] = useState('');
+  const [website, setWebsite] = useState('');
+  const [youtube, setYoutube] = useState('');
   const [bio, setBio] = useState('');
+
+  useEffect(() => {
+    if (!selectedCrew) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedCrew(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedCrew]);
 
   const availableCountries = useMemo(() => {
     const scoped =
@@ -75,6 +87,8 @@ export function CrewsView() {
         c.style.toLowerCase().includes(q) ||
         c.instagram.toLowerCase().includes(q) ||
         (c.homeSpot && c.homeSpot.toLowerCase().includes(q)) ||
+        (c.notableMembers &&
+          c.notableMembers.some((m) => m.toLowerCase().includes(q))) ||
         (c.titles && c.titles.some((t) => t.toLowerCase().includes(q)))
       );
     });
@@ -102,6 +116,8 @@ export function CrewsView() {
       bio: bio.trim() || 'Community breaking crew registered on Break Atlas.',
       homeSpot: homeSpot.trim() || undefined,
       instagram: instagram.trim() || '@breakatlas',
+      website: website.trim() || undefined,
+      youtube: youtube.trim() || undefined,
       image: DEFAULT_CREW_IMAGE,
     });
     setName('');
@@ -109,6 +125,8 @@ export function CrewsView() {
     setCountry('');
     setHomeSpot('');
     setInstagram('');
+    setWebsite('');
+    setYoutube('');
     setBio('');
     setCreateOpen(false);
   };
@@ -120,7 +138,7 @@ export function CrewsView() {
           <h1>Crews Directory</h1>
           <p className="page-subtitle">
             {crews.length} worldwide crews across {totalCountries} countries ·{' '}
-            {joinedCrews.length} joined · verified Instagram handles.
+            {joinedCrews.length} joined · verified websites, YouTube, archives &amp; Instagram.
           </p>
         </div>
 
@@ -148,7 +166,7 @@ export function CrewsView() {
             id="crew-search-input"
             type="search"
             className="search-input"
-            placeholder="Search crew name, city, country, @instagram, style, or title..."
+            placeholder="Search crew, breaker (e.g. Shigekix, Ami, Lilou), city, country, or title..."
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -258,6 +276,7 @@ export function CrewsView() {
                 key={crew.id}
                 crew={crew}
                 joined={joinedCrews.includes(crew.id)}
+                onSelect={() => setSelectedCrew(crew)}
                 onToggleJoin={() => toggleJoinCrew(crew.id)}
               />
             ))}
@@ -286,6 +305,157 @@ export function CrewsView() {
         </>
       )}
 
+      {/* Crew Detail Modal */}
+      {selectedCrew && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCrew.name}
+          onClick={() => setSelectedCrew(null)}
+        >
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <button
+              id="close-crew-modal"
+              type="button"
+              className="modal-close-btn"
+              aria-label="Close crew details"
+              onClick={() => setSelectedCrew(null)}
+            >
+              <X size={18} />
+            </button>
+
+            <div className="modal-hero-wrap">
+              <SafeImage
+                src={selectedCrew.image}
+                alt={selectedCrew.name}
+                className="modal-hero-img"
+                monogram={selectedCrew.logoMonogram}
+              />
+              <div className="spot-card-scrim" aria-hidden="true" />
+              <div className="spot-card-logo-anchor" style={{ left: 22, bottom: 14 }}>
+                <EntityLogo
+                  logoUrl={selectedCrew.logoUrl}
+                  monogram={selectedCrew.logoMonogram}
+                  name={selectedCrew.name}
+                  size="lg"
+                />
+              </div>
+            </div>
+
+            <div className="modal-scroll">
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  marginBottom: 8,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <span className="tier-badge-inline">{selectedCrew.status} Crew</span>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    joinedCrews.includes(selectedCrew.id) ? 'btn-primary' : ''
+                  }`}
+                  onClick={() => toggleJoinCrew(selectedCrew.id)}
+                >
+                  {joinedCrews.includes(selectedCrew.id) ? <Check size={14} /> : null}
+                  {joinedCrews.includes(selectedCrew.id) ? 'Crew Member' : 'Join Crew'}
+                </button>
+              </div>
+
+              <h2 style={{ fontSize: '1.5rem', marginBottom: 6 }}>{selectedCrew.name}</h2>
+              <div className="spot-meta-line" style={{ fontSize: '0.9rem', marginBottom: 14 }}>
+                <MapPin size={15} style={{ color: 'var(--accent)' }} />
+                <span>
+                  {selectedCrew.city}, {selectedCrew.country} ({selectedCrew.continent})
+                  {selectedCrew.founded ? ` · Founded ${selectedCrew.founded}` : ''}
+                </span>
+              </div>
+
+              <div style={{ marginBottom: 16 }}>
+                <div className="info-cell-label" style={{ marginBottom: 6 }}>
+                  Verified Public Resources &amp; Profiles
+                </div>
+                <PublicLinksBar
+                  website={selectedCrew.website}
+                  youtube={selectedCrew.youtube}
+                  wikiUrl={selectedCrew.wikiUrl}
+                  instagram={selectedCrew.instagram}
+                  compact={false}
+                />
+              </div>
+
+              <p
+                style={{
+                  color: 'var(--text-secondary)',
+                  fontSize: '0.93rem',
+                  lineHeight: 1.6,
+                  marginBottom: 16,
+                }}
+              >
+                {selectedCrew.bio}
+              </p>
+
+              <div className="info-grid">
+                <div className="info-cell">
+                  <div className="info-cell-label">Signature Style</div>
+                  <div className="info-cell-value">{selectedCrew.style}</div>
+                </div>
+                <div className="info-cell">
+                  <div className="info-cell-label">Active Roster Size</div>
+                  <div className="info-cell-value">
+                    {selectedCrew.membersCount +
+                      (joinedCrews.includes(selectedCrew.id) ? 1 : 0)}{' '}
+                    breakers
+                  </div>
+                </div>
+                {selectedCrew.homeSpot && (
+                  <div className="info-cell" style={{ gridColumn: '1 / -1' }}>
+                    <div className="info-cell-label">Home Training Spot / Base</div>
+                    <div className="info-cell-value">{selectedCrew.homeSpot}</div>
+                  </div>
+                )}
+              </div>
+
+              {selectedCrew.notableMembers && selectedCrew.notableMembers.length > 0 && (
+                <div style={{ marginBottom: 16 }}>
+                  <div className="info-cell-label" style={{ marginBottom: 6 }}>
+                    Notable B-Boys &amp; B-Girls
+                  </div>
+                  <div className="mini-pill-row">
+                    {selectedCrew.notableMembers.map((member) => (
+                      <span key={member} className="mini-pill">
+                        {member}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {selectedCrew.titles && selectedCrew.titles.length > 0 && (
+                <div>
+                  <div className="info-cell-label" style={{ marginBottom: 6 }}>
+                    Major Titles &amp; Honors
+                  </div>
+                  <div className="mini-pill-row">
+                    {selectedCrew.titles.map((t) => (
+                      <span key={t} className="title-chip">
+                        <Award size={12} /> {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Create Crew Modal */}
       {createOpen && (
         <div
           className="modal-backdrop"
@@ -390,6 +560,27 @@ export function CrewsView() {
                   </div>
                 </div>
 
+                <div className="form-row-2">
+                  <div className="field">
+                    <label htmlFor="crew-web">Official Website (Optional)</label>
+                    <input
+                      id="crew-web"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      placeholder="https://yourcrew.com"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="crew-yt">YouTube Channel (Optional)</label>
+                    <input
+                      id="crew-yt"
+                      value={youtube}
+                      onChange={(e) => setYoutube(e.target.value)}
+                      placeholder="https://youtube.com/@yourcrew"
+                    />
+                  </div>
+                </div>
+
                 <div className="field">
                   <label htmlFor="crew-bio">About the Crew</label>
                   <textarea
@@ -424,14 +615,20 @@ export function CrewsView() {
 function CrewCard({
   crew,
   joined,
+  onSelect,
   onToggleJoin,
 }: {
   crew: Crew;
   joined: boolean;
+  onSelect: () => void;
   onToggleJoin: () => void;
 }) {
   return (
-    <article className="crew-card">
+    <article
+      className="crew-card"
+      style={{ cursor: 'pointer' }}
+      onClick={onSelect}
+    >
       <div className="crew-card-banner">
         <SafeImage src={crew.image} alt={crew.name} monogram={crew.logoMonogram} />
         <div className="spot-card-scrim" aria-hidden="true" />
@@ -449,17 +646,6 @@ function CrewCard({
       <div className="crew-card-body">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
           <h2 style={{ fontSize: '1.1rem' }}>{crew.name}</h2>
-          {crew.website && (
-            <a
-              href={crew.website}
-              target="_blank"
-              rel="noreferrer"
-              title={`Visit ${crew.name} website`}
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <ExternalLink size={14} />
-            </a>
-          )}
         </div>
 
         <div className="spot-meta-line">
@@ -478,8 +664,18 @@ function CrewCard({
 
         <p>{crew.bio}</p>
 
+        {crew.notableMembers && crew.notableMembers.length > 0 && (
+          <div className="mini-pill-row">
+            {crew.notableMembers.slice(0, 4).map((m) => (
+              <span key={m} className="mini-pill">
+                {m}
+              </span>
+            ))}
+          </div>
+        )}
+
         {crew.titles && crew.titles.length > 0 && (
-          <div className="mini-pill-row" style={{ marginTop: 4 }}>
+          <div className="mini-pill-row" style={{ marginTop: 2 }}>
             {crew.titles.slice(0, 2).map((t) => (
               <span key={t} className="title-chip">
                 <Award size={11} /> {t}
@@ -490,25 +686,25 @@ function CrewCard({
 
         <div className="crew-card-footer">
           <div style={{ minWidth: 0, overflow: 'hidden' }}>
-            {crew.instagram ? (
-              <InstagramPill handle={crew.instagram} compact />
-            ) : (
-              <span
-                style={{
-                  fontSize: '0.76rem',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                {crew.homeSpot || crew.continent}
-              </span>
-            )}
+            <PublicLinksBar
+              website={crew.website}
+              youtube={crew.youtube}
+              wikiUrl={crew.wikiUrl}
+              instagram={crew.instagram}
+              compact
+              maxLinks={2}
+            />
           </div>
           <button
             className={`btn btn-sm ${joined ? 'btn-primary' : ''}`}
-            onClick={onToggleJoin}
+            style={{ flexShrink: 0 }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleJoin();
+            }}
           >
             {joined ? <Check size={14} /> : null}
-            {joined ? 'Member' : 'Join Crew'}
+            {joined ? 'Member' : 'Join'}
           </button>
         </div>
       </div>

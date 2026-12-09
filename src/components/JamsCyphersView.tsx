@@ -14,7 +14,7 @@ import {
 import { useAtlas } from '../context/atlasContext';
 import { getAverageRating } from '../services/storage';
 import type { Continent, Spot } from '../types';
-import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
+import { EntityLogo, PublicLinksBar, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -303,13 +303,14 @@ export function JamsCyphersView() {
 
                   <div className="spot-card-footer">
                     <div style={{ minWidth: 0, overflow: 'hidden' }}>
-                      {spot.instagram ? (
-                        <InstagramPill handle={spot.instagram} compact />
-                      ) : (
-                        <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                          {spot.continent}
-                        </span>
-                      )}
+                      <PublicLinksBar
+                        website={spot.website}
+                        registrationUrl={spot.registrationUrl}
+                        youtube={spot.youtube}
+                        instagram={spot.instagram}
+                        compact
+                        maxLinks={2}
+                      />
                     </div>
 
                     <div

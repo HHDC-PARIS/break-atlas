@@ -3,7 +3,6 @@ import {
   Calendar as CalendarIcon,
   Check,
   Download,
-  ExternalLink,
   MapPin,
   Plus,
   Trophy,
@@ -12,7 +11,7 @@ import {
 import { useAtlas } from '../context/atlasContext';
 import { downloadSpotIcs } from '../services/storage';
 import type { Continent, Spot } from '../types';
-import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
+import { EntityLogo, PublicLinksBar, SafeImage } from './MediaWidgets';
 
 const CONTINENTS: ('All' | Continent)[] = [
   'All',
@@ -191,19 +190,13 @@ export function CalendarView() {
               >
                 <Download size={14} /> Add to Calendar (.ics)
               </button>
-              {spotlightEvent.instagram && (
-                <InstagramPill handle={spotlightEvent.instagram} />
-              )}
-              {spotlightEvent.website && (
-                <a
-                  href={spotlightEvent.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-sm"
-                >
-                  <ExternalLink size={14} /> Official Site
-                </a>
-              )}
+              <PublicLinksBar
+                website={spotlightEvent.website}
+                registrationUrl={spotlightEvent.registrationUrl}
+                youtube={spotlightEvent.youtube}
+                instagram={spotlightEvent.instagram}
+                compact={false}
+              />
             </div>
           </div>
         </section>
@@ -345,14 +338,22 @@ export function CalendarView() {
                         }}
                       >
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                          <MapPin size={14} /> {ev.city}, {ev.country}
+                          <MapPin size={14} />
+                          {ev.venue ? `${ev.venue} · ` : ''}
+                          {ev.city}, {ev.country}
                         </span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                           <Users size={14} /> {ev.crew} · {ev.rsvpCount} going
                         </span>
-                        {ev.instagram && (
-                          <InstagramPill handle={ev.instagram} compact />
-                        )}
+                      </div>
+                      <div style={{ marginTop: 8 }}>
+                        <PublicLinksBar
+                          website={ev.website}
+                          registrationUrl={ev.registrationUrl}
+                          youtube={ev.youtube}
+                          instagram={ev.instagram}
+                          compact
+                        />
                       </div>
                       {ev.categories && ev.categories.length > 0 && (
                         <div className="mini-pill-row" style={{ marginTop: 8 }}>

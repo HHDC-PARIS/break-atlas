@@ -32,6 +32,8 @@ export function AddSpotModal() {
   const [eventDate, setEventDate] = useState('');
   const [crew, setCrew] = useState('');
   const [instagram, setInstagram] = useState('');
+  const [website, setWebsite] = useState('');
+  const [registrationUrl, setRegistrationUrl] = useState('');
   const [contact, setContact] = useState('');
   const [floorType, setFloorType] = useState('');
   const [entryFee, setEntryFee] = useState('');
@@ -99,6 +101,8 @@ export function AddSpotModal() {
         eventDate: eventDate ? new Date(eventDate).toISOString() : undefined,
         crew: crew.trim() || 'Local Community',
         instagram: instagram.trim() || undefined,
+        website: website.trim() || undefined,
+        registrationUrl: registrationUrl.trim() || undefined,
         contact: contact.trim() || undefined,
         floorType: floorType.trim() || undefined,
         entryFee: entryFee.trim() || undefined,
@@ -116,6 +120,8 @@ export function AddSpotModal() {
       setEventDate('');
       setCrew('');
       setInstagram('');
+      setWebsite('');
+      setRegistrationUrl('');
       setContact('');
       setFloorType('');
       setEntryFee('');
@@ -325,6 +331,27 @@ export function AddSpotModal() {
                   value={entryFee}
                   onChange={(e) => setEntryFee(e.target.value)}
                   placeholder="Free / €5"
+                />
+              </div>
+            </div>
+
+            <div className="form-row-2">
+              <div className="field">
+                <label htmlFor="spot-web">Official Website (Optional)</label>
+                <input
+                  id="spot-web"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  placeholder="https://event-or-venue.com"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="spot-reg">Registration / and8.dance URL</label>
+                <input
+                  id="spot-reg"
+                  value={registrationUrl}
+                  onChange={(e) => setRegistrationUrl(e.target.value)}
+                  placeholder="https://and8.dance/en/e/..."
                 />
               </div>
             </div>

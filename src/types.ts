@@ -39,6 +39,7 @@ export interface Spot {
   country: string;
   city: string;
   venue?: string;
+  transit?: string;
   lat: number;
   lng: number;
   schedule: string;
@@ -47,6 +48,9 @@ export interface Spot {
   contact?: string;
   instagram?: string;
   website?: string;
+  youtube?: string;
+  registrationUrl?: string; // Official and8.dance / ticketing / registration portal
+  sourceUrl?: string; // Publicly verified reference source
   floorType?: string;
   entryFee?: string;
   categories?: string[]; // Battle formats e.g. 1v1, 2v2, Crew vs Crew
@@ -75,8 +79,11 @@ export interface Crew {
   style: string;
   bio: string;
   homeSpot?: string;
+  notableMembers?: string[];
   instagram: string;
   website?: string;
+  youtube?: string;
+  wikiUrl?: string;
   titles?: string[];
   image: string;
   logoUrl?: string;
@@ -84,16 +91,38 @@ export interface Crew {
   isCustom?: boolean;
 }
 
+export type FeedSourceKey =
+  | 'wdsf'
+  | 'redbull'
+  | 'stance'
+  | 'dancemogul'
+  | 'undisputed'
+  | 'and8'
+  | 'laplace'
+  | 'wire';
+
+export type FeedSourceType =
+  | 'Federation'
+  | 'Video'
+  | 'Journalism'
+  | 'Event Portal'
+  | 'Battle Series'
+  | 'Cultural Hub';
+
 export interface FeedArticle {
   id: string;
   title: string;
   summary: string;
   url: string;
   source: string;
-  sourceKey: 'wire' | 'wdsf' | 'redbull' | 'stance' | 'undisputed';
-  category: 'Results' | 'Announcement' | 'Video' | 'Culture';
+  sourceKey: FeedSourceKey;
+  sourceType: FeedSourceType;
+  category: 'Results' | 'Announcement' | 'Video' | 'Culture' | 'Calendar';
   publishedAt: string; // ISO timestamp
   image?: string;
+  website?: string;
+  youtube?: string;
+  registrationUrl?: string;
   instagram?: string;
 }
 

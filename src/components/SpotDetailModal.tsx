@@ -18,7 +18,7 @@ import {
   getAverageRating,
   getDirectionsUrl,
 } from '../services/storage';
-import { EntityLogo, InstagramPill, SafeImage } from './MediaWidgets';
+import { EntityLogo, PublicLinksBar, SafeImage } from './MediaWidgets';
 
 const TYPE_LABEL = {
   spot: 'Training Spot',
@@ -194,21 +194,6 @@ export function SpotDetailModal() {
               {isFav ? 'Saved' : 'Save'}
             </button>
 
-            {selectedSpot.instagram && (
-              <InstagramPill handle={selectedSpot.instagram} />
-            )}
-
-            {selectedSpot.website && (
-              <a
-                href={selectedSpot.website}
-                target="_blank"
-                rel="noreferrer"
-                className="btn"
-              >
-                <ExternalLink size={15} /> Official Site
-              </a>
-            )}
-
             <button type="button" className="btn" onClick={handleShare}>
               <Share2 size={15} /> Share
             </button>
@@ -225,6 +210,19 @@ export function SpotDetailModal() {
                 <Download size={15} /> .ics
               </button>
             )}
+          </div>
+
+          <div style={{ marginBottom: 16 }}>
+            <div className="info-cell-label" style={{ marginBottom: 6 }}>
+              Verified Public Resources &amp; Links
+            </div>
+            <PublicLinksBar
+              website={selectedSpot.website}
+              registrationUrl={selectedSpot.registrationUrl}
+              youtube={selectedSpot.youtube}
+              instagram={selectedSpot.instagram}
+              compact={false}
+            />
           </div>
 
           <p
@@ -269,32 +267,52 @@ export function SpotDetailModal() {
               </div>
             </div>
             <div className="info-cell">
-              <div className="info-cell-label">Entry / Instagram</div>
-              <div
-                className="info-cell-value"
-                style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
-              >
-                <span>
-                  {[selectedSpot.entryFee, selectedSpot.contact]
-                    .filter(Boolean)
-                    .join(' · ') || 'Open community access'}
-                </span>
-                {selectedSpot.instagram && (
-                  <InstagramPill handle={selectedSpot.instagram} compact />
-                )}
+              <div className="info-cell-label">Entry / Contact</div>
+              <div className="info-cell-value">
+                {[selectedSpot.entryFee, selectedSpot.contact]
+                  .filter(Boolean)
+                  .join(' · ') || 'Open community access'}
               </div>
             </div>
+            {selectedSpot.transit && (
+              <div className="info-cell" style={{ gridColumn: '1 / -1' }}>
+                <div className="info-cell-label">Public Transit &amp; Access</div>
+                <div className="info-cell-value">{selectedSpot.transit}</div>
+              </div>
+            )}
           </div>
 
           <div
             style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 8,
               fontFamily: 'var(--font-mono)',
               fontSize: '0.76rem',
               color: 'var(--text-muted)',
               marginBottom: 8,
             }}
           >
-            GPS: {selectedSpot.lat.toFixed(4)}, {selectedSpot.lng.toFixed(4)}
+            <span>
+              GPS: {selectedSpot.lat.toFixed(4)}, {selectedSpot.lng.toFixed(4)}
+            </span>
+            {selectedSpot.sourceUrl && (
+              <a
+                href={selectedSpot.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  color: 'var(--accent)',
+                }}
+              >
+                <ExternalLink size={12} /> Verified Public Source
+              </a>
+            )}
           </div>
 
           {selectedSpot.tags.length > 0 && (
