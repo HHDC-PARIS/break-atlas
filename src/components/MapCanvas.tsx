@@ -90,9 +90,11 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
       zoom: 4,
       minZoom: 2,
       maxZoom: 18,
-      zoomControl: true,
+      zoomControl: false,
       worldCopyJump: true,
     });
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     const baseGroup = L.layerGroup().addTo(map);
     const markersGroup = L.layerGroup().addTo(map);

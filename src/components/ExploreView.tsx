@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
   Crosshair,
   Globe,
   Heart,
-  Map as MapIcon,
   MapPin,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
-  SplitSquareVertical,
+  SlidersHorizontal,
   Star,
   Users,
   X,
@@ -29,9 +30,9 @@ const CONTINENTS: ('All' | Continent)[] = [
 ];
 
 const TYPE_LABELS: Record<SpotType, string> = {
-  spot: 'Training Spot',
-  jam: 'Battle / Jam',
-  cypher: 'Open Cypher',
+  spot: 'Training',
+  jam: 'Battle',
+  cypher: 'Cypher',
 };
 
 export function ExploreView() {
@@ -45,12 +46,23 @@ export function ExploreView() {
     isPickingLocation,
   } = useAtlas();
 
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(true);
   const [queryText, setQueryText] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | SpotType>('all');
   const [continentFilter, setContinentFilter] = useState<'All' | Continent>('All');
   const [sortMode, setSortMode] = useState<SortMode>('region');
   const [hoveredSpotId, setHoveredSpotId] = useState<string | null>(null);
-  const [mobileLayout, setMobileLayout] = useState<'split' | 'map'>('split');
+
+  // Close drawer with Escape (when no modal is open)
+  useEffect(() => {
+    if (!drawerOpen || selectedSpot) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen, selectedSpot]);
 
   const counts = useMemo(
     () => ({
@@ -98,183 +110,259 @@ export function ExploreView() {
     });
   }, [spots, queryText, typeFilter, continentFilter, sortMode]);
 
-  const effectiveMobileLayout = isPickingLocation ? 'map' : mobileLayout;
+  const activeFiltersCount =
+    (typeFilter !== 'all' ? 1 : 0) +
+    (continentFilter !== 'All' ? 1 : 0) +
+    (queryText.trim() ? 1 : 0);
+
+  const isDrawerVisible = drawerOpen && !isPickingLocation;
 
   return (
-    <main className="explore-layout" data-mobile-layout={effectiveMobileLayout}>
-      <aside className="explore-sidebar" aria-label="Spot directory">
-        <div className="explore-controls">
-          <div className="explore-headline-row">
-            <h1>Explore Atlas</h1>
-            <span className="spot-counter">
-              {filteredSpots.length} / {spots.length} listings
-            </span>
-          </div>
-
-          <div className="search-box">
-            <Search size={16} />
-            <input
-              id="explore-search-input"
-              type="search"
-              className="search-input"
-              placeholder="Search battle, spot, city, or crew..."
-              value={queryText}
-              onChange={(e) => setQueryText(e.target.value)}
-            />
-            {queryText && (
-              <button
-                type="button"
-                className="search-clear"
-                aria-label="Clear search"
-                onClick={() => setQueryText('')}
-              >
-                <X size={14} />
-              </button>
-            )}
-          </div>
-
-          <div className="chip-row" role="group" aria-label="Filter by spot type">
-            <button
-              id="filter-all"
-              className={`chip ${typeFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setTypeFilter('all')}
-            >
-              All ({counts.all})
-            </button>
-            <button
-              id="filter-jam"
-              className={`chip ${typeFilter === 'jam' ? 'active' : ''}`}
-              onClick={() => setTypeFilter('jam')}
-            >
-              <span className="chip-dot" style={{ background: 'var(--type-jam)' }} />
-              Battles ({counts.jam})
-            </button>
-            <button
-              id="filter-spot"
-              className={`chip ${typeFilter === 'spot' ? 'active' : ''}`}
-              onClick={() => setTypeFilter('spot')}
-            >
-              <span className="chip-dot" style={{ background: 'var(--type-spot)' }} />
-              Spots ({counts.spot})
-            </button>
-            <button
-              id="filter-cypher"
-              className={`chip ${typeFilter === 'cypher' ? 'active' : ''}`}
-              onClick={() => setTypeFilter('cypher')}
-            >
-              <span className="chip-dot" style={{ background: 'var(--type-cypher)' }} />
-              Cyphers ({counts.cypher})
-            </button>
-          </div>
-
-          <div className="filter-select-row">
-            <select
-              id="continent-select"
-              className="select-control"
-              aria-label="Filter by continent"
-              value={continentFilter}
-              onChange={(e) => setContinentFilter(e.target.value as 'All' | Continent)}
-            >
-              {CONTINENTS.map((c) => (
-                <option key={c} value={c}>
-                  {c === 'All' ? 'All Continents' : c}
-                </option>
-              ))}
-            </select>
-
-            <select
-              id="sort-select"
-              className="select-control"
-              aria-label="Sort spots"
-              value={sortMode}
-              onChange={(e) => setSortMode(e.target.value as SortMode)}
-            >
-              <option value="region">Group: Region</option>
-              <option value="upcoming">Sort: Next Event</option>
-              <option value="rating">Sort: Top Rated</option>
-              <option value="name">Sort: Name A–Z</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="explore-feed">
-          {filteredSpots.length === 0 ? (
-            <div className="empty-state">
-              <Globe size={34} />
-              <h3>No listings match your filter</h3>
-              <p>
-                Try clearing your search query or switching to another continent or
-                category.
-              </p>
-              <button
-                className="btn"
-                onClick={() => {
-                  setQueryText('');
-                  setTypeFilter('all');
-                  setContinentFilter('All');
-                }}
-              >
-                Reset filters
-              </button>
-            </div>
-          ) : sortMode === 'region' ? (
-            <GroupedSpotFeed
-              spots={filteredSpots}
-              favorites={favorites}
-              onSelect={(spot) => {
-                setSelectedSpot(spot);
-                focusOnSpot(spot);
-              }}
-              onFocusMap={focusOnSpot}
-              onToggleFavorite={toggleFavorite}
-              onHover={setHoveredSpotId}
-            />
-          ) : (
-            filteredSpots.map((spot) => (
-              <SpotFeedCard
-                key={spot.id}
-                spot={spot}
-                isFav={favorites.includes(spot.id)}
-                onSelect={() => {
-                  setSelectedSpot(spot);
-                  focusOnSpot(spot);
-                }}
-                onFocusMap={() => focusOnSpot(spot)}
-                onToggleFavorite={() => toggleFavorite(spot.id)}
-                onHover={setHoveredSpotId}
-              />
-            ))
-          )}
-        </div>
-      </aside>
-
+    <main className="explore-canvas-layout">
       <MapCanvas
         spots={filteredSpots}
         activeSpotId={hoveredSpotId || selectedSpot?.id || null}
       />
 
-      {!isPickingLocation && (
-        <button
-          id="mobile-pane-toggle"
-          className="mobile-view-toggle"
-          onClick={() => setMobileLayout((m) => (m === 'split' ? 'map' : 'split'))}
-        >
-          {mobileLayout === 'split' ? (
-            <>
-              <MapIcon size={16} /> Full Map
-            </>
-          ) : (
-            <>
-              <SplitSquareVertical size={16} /> Map + List
-            </>
+      {/* Floating on-demand Explore launcher when drawer is hidden */}
+      {!isDrawerVisible && !isPickingLocation && (
+        <div className="map-launcher-bar" role="region" aria-label="Explore controls">
+          <button
+            id="open-explore-drawer-btn"
+            type="button"
+            className="map-launcher-btn"
+            onClick={() => setDrawerOpen(true)}
+          >
+            <PanelLeftOpen size={16} />
+            <span>Explore Atlas</span>
+            <span className="map-launcher-count">
+              {filteredSpots.length}
+            </span>
+          </button>
+
+          <div className="map-quick-search">
+            <Search size={14} />
+            <input
+              id="map-quick-search-input"
+              type="search"
+              placeholder="Search battle, spot, city..."
+              value={queryText}
+              onFocus={() => setDrawerOpen(true)}
+              onChange={(e) => {
+                setQueryText(e.target.value);
+                if (!drawerOpen) setDrawerOpen(true);
+              }}
+            />
+          </div>
+
+          {activeFiltersCount > 0 && (
+            <button
+              type="button"
+              className="map-launcher-clear"
+              title="Reset active filters"
+              onClick={() => {
+                setQueryText('');
+                setTypeFilter('all');
+                setContinentFilter('All');
+              }}
+            >
+              <X size={13} /> Clear
+            </button>
           )}
-        </button>
+        </div>
+      )}
+
+      {/* Collapsible compact Explore Atlas overlay drawer */}
+      {isDrawerVisible && (
+        <aside
+          id="explore-drawer"
+          className="explore-drawer"
+          aria-label="Explore Atlas directory"
+        >
+          <div className="explore-drawer-header">
+            <div className="explore-drawer-title-group">
+              <h1>Explore Atlas</h1>
+              <span className="spot-counter">
+                {filteredSpots.length}/{spots.length}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+              <button
+                id="toggle-filters-btn"
+                type="button"
+                className={`drawer-icon-btn ${filtersOpen ? 'active' : ''}`}
+                title={filtersOpen ? 'Hide filters' : 'Show filters'}
+                aria-label={filtersOpen ? 'Hide filters' : 'Show filters'}
+                onClick={() => setFiltersOpen((v) => !v)}
+              >
+                <SlidersHorizontal size={15} />
+              </button>
+              <button
+                id="close-explore-drawer-btn"
+                type="button"
+                className="drawer-icon-btn"
+                title="Hide Explore Atlas panel"
+                aria-label="Hide Explore Atlas panel"
+                onClick={() => setDrawerOpen(false)}
+              >
+                <PanelLeftClose size={16} />
+              </button>
+            </div>
+          </div>
+
+          <div className="explore-drawer-controls">
+            <div className="search-box compact">
+              <Search size={14} />
+              <input
+                id="explore-search-input"
+                type="search"
+                className="search-input compact"
+                placeholder="Search battle, spot, city, crew..."
+                value={queryText}
+                onChange={(e) => setQueryText(e.target.value)}
+              />
+              {queryText && (
+                <button
+                  type="button"
+                  className="search-clear"
+                  aria-label="Clear search"
+                  onClick={() => setQueryText('')}
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
+            {filtersOpen && (
+              <>
+                <div className="chip-row compact" role="group" aria-label="Filter by spot type">
+                  <button
+                    id="filter-all"
+                    className={`chip compact ${typeFilter === 'all' ? 'active' : ''}`}
+                    onClick={() => setTypeFilter('all')}
+                  >
+                    All ({counts.all})
+                  </button>
+                  <button
+                    id="filter-jam"
+                    className={`chip compact ${typeFilter === 'jam' ? 'active' : ''}`}
+                    onClick={() => setTypeFilter('jam')}
+                  >
+                    <span className="chip-dot" style={{ background: 'var(--type-jam)' }} />
+                    Battles ({counts.jam})
+                  </button>
+                  <button
+                    id="filter-spot"
+                    className={`chip compact ${typeFilter === 'spot' ? 'active' : ''}`}
+                    onClick={() => setTypeFilter('spot')}
+                  >
+                    <span className="chip-dot" style={{ background: 'var(--type-spot)' }} />
+                    Spots ({counts.spot})
+                  </button>
+                  <button
+                    id="filter-cypher"
+                    className={`chip compact ${typeFilter === 'cypher' ? 'active' : ''}`}
+                    onClick={() => setTypeFilter('cypher')}
+                  >
+                    <span className="chip-dot" style={{ background: 'var(--type-cypher)' }} />
+                    Cyphers ({counts.cypher})
+                  </button>
+                </div>
+
+                <div className="filter-select-row">
+                  <select
+                    id="continent-select"
+                    className="select-control compact"
+                    aria-label="Filter by continent"
+                    value={continentFilter}
+                    onChange={(e) => setContinentFilter(e.target.value as 'All' | Continent)}
+                  >
+                    {CONTINENTS.map((c) => (
+                      <option key={c} value={c}>
+                        {c === 'All' ? 'All Regions' : c}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    id="sort-select"
+                    className="select-control compact"
+                    aria-label="Sort spots"
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as SortMode)}
+                  >
+                    <option value="region">By Region</option>
+                    <option value="upcoming">Next Event</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="name">Name A–Z</option>
+                  </select>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="explore-drawer-feed">
+            {filteredSpots.length === 0 ? (
+              <div className="empty-state" style={{ padding: '28px 16px' }}>
+                <Globe size={28} />
+                <h3>No listings found</h3>
+                <p style={{ fontSize: '0.82rem' }}>
+                  Try clearing your search or switching regions.
+                </p>
+                <button
+                  className="btn btn-sm"
+                  onClick={() => {
+                    setQueryText('');
+                    setTypeFilter('all');
+                    setContinentFilter('All');
+                  }}
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : sortMode === 'region' ? (
+              <GroupedCompactFeed
+                spots={filteredSpots}
+                favorites={favorites}
+                onSelect={(spot) => {
+                  setSelectedSpot(spot);
+                  focusOnSpot(spot);
+                }}
+                onFocusMap={(spot) => {
+                  focusOnSpot(spot);
+                  if (window.innerWidth < 760) setDrawerOpen(false);
+                }}
+                onToggleFavorite={toggleFavorite}
+                onHover={setHoveredSpotId}
+              />
+            ) : (
+              filteredSpots.map((spot) => (
+                <CompactSpotRow
+                  key={spot.id}
+                  spot={spot}
+                  isFav={favorites.includes(spot.id)}
+                  onSelect={() => {
+                    setSelectedSpot(spot);
+                    focusOnSpot(spot);
+                  }}
+                  onFocusMap={() => {
+                    focusOnSpot(spot);
+                    if (window.innerWidth < 760) setDrawerOpen(false);
+                  }}
+                  onToggleFavorite={() => toggleFavorite(spot.id)}
+                  onHover={setHoveredSpotId}
+                />
+              ))
+            )}
+          </div>
+        </aside>
       )}
     </main>
   );
 }
 
-function GroupedSpotFeed({
+function GroupedCompactFeed({
   spots,
   favorites,
   onSelect,
@@ -298,44 +386,115 @@ function GroupedSpotFeed({
 
   return (
     <>
-      {Array.from(byContinent.entries()).map(([continent, regionSpots]) => {
-        const byCountry = new Map<string, Spot[]>();
-        for (const s of regionSpots) {
-          const list = byCountry.get(s.country) || [];
-          list.push(s);
-          byCountry.set(s.country, list);
-        }
-
-        return (
-          <div key={continent}>
-            <div className="region-heading">
-              <span className="region-title">{continent}</span>
-              <span className="region-count">{regionSpots.length}</span>
-            </div>
-
-            {Array.from(byCountry.entries()).map(([country, countrySpots]) => (
-              <div key={`${continent}-${country}`}>
-                <div className="country-heading">
-                  <Globe size={13} />
-                  <span>{country}</span>
-                </div>
-                {countrySpots.map((spot) => (
-                  <SpotFeedCard
-                    key={spot.id}
-                    spot={spot}
-                    isFav={favorites.includes(spot.id)}
-                    onSelect={() => onSelect(spot)}
-                    onFocusMap={() => onFocusMap(spot)}
-                    onToggleFavorite={() => onToggleFavorite(spot.id)}
-                    onHover={onHover}
-                  />
-                ))}
-              </div>
-            ))}
+      {Array.from(byContinent.entries()).map(([continent, regionSpots]) => (
+        <div key={continent}>
+          <div className="region-heading compact">
+            <span className="region-title">{continent}</span>
+            <span className="region-count">{regionSpots.length}</span>
           </div>
-        );
-      })}
+
+          {regionSpots.map((spot) => (
+            <CompactSpotRow
+              key={spot.id}
+              spot={spot}
+              isFav={favorites.includes(spot.id)}
+              onSelect={() => onSelect(spot)}
+              onFocusMap={() => onFocusMap(spot)}
+              onToggleFavorite={() => onToggleFavorite(spot.id)}
+              onHover={onHover}
+            />
+          ))}
+        </div>
+      ))}
     </>
+  );
+}
+
+function CompactSpotRow({
+  spot,
+  isFav,
+  onSelect,
+  onFocusMap,
+  onToggleFavorite,
+  onHover,
+}: {
+  spot: Spot;
+  isFav: boolean;
+  onSelect: () => void;
+  onFocusMap: () => void;
+  onToggleFavorite: () => void;
+  onHover?: (id: string | null) => void;
+}) {
+  const avgRating = getAverageRating(spot.reviews);
+
+  return (
+    <article
+      className="compact-spot-row"
+      onClick={onSelect}
+      onMouseEnter={() => onHover?.(spot.id)}
+      onMouseLeave={() => onHover?.(null)}
+    >
+      <div className="compact-spot-thumb">
+        <SafeImage src={spot.image} alt={spot.title} monogram={spot.logoMonogram} />
+        <span className="compact-logo-corner">
+          <EntityLogo
+            logoUrl={spot.logoUrl}
+            monogram={spot.logoMonogram}
+            name={spot.title}
+            size="sm"
+          />
+        </span>
+      </div>
+
+      <div className="compact-spot-info">
+        <div className="compact-spot-top">
+          <span className={`type-badge micro ${spot.type}`}>
+            {TYPE_LABELS[spot.type]}
+          </span>
+          {avgRating > 0 && (
+            <span className="rating-pill" style={{ fontSize: '0.7rem' }}>
+              <Star size={11} fill="currentColor" />
+              {avgRating.toFixed(1)}
+            </span>
+          )}
+          <button
+            type="button"
+            className={`compact-fav-btn ${isFav ? 'active' : ''}`}
+            aria-label={isFav ? `Remove ${spot.title} from favorites` : `Save ${spot.title} to favorites`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleFavorite();
+            }}
+          >
+            <Heart size={13} fill={isFav ? 'currentColor' : 'none'} />
+          </button>
+        </div>
+
+        <h2 className="compact-spot-title">{spot.title}</h2>
+
+        <div className="compact-spot-meta">
+          <MapPin size={12} />
+          <span>
+            {spot.city}, {spot.country}
+          </span>
+        </div>
+
+        <div className="compact-spot-bottom">
+          <span className="compact-spot-schedule">{spot.schedule}</span>
+          <button
+            type="button"
+            className="inline-locate-btn micro"
+            title="Show on map"
+            onClick={(e) => {
+              e.stopPropagation();
+              onFocusMap();
+            }}
+          >
+            <Crosshair size={11} /> Pin
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
 
