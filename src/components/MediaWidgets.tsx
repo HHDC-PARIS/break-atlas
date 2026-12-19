@@ -13,9 +13,10 @@ interface SafeImageProps {
  * if an external host is temporarily unreachable.
  */
 export function SafeImage({ src, alt, className = '', monogram }: SafeImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = !src || failedSrc === src;
 
-  if (!src || failed) {
+  if (failed) {
     const label =
       monogram ||
       alt
@@ -38,7 +39,7 @@ export function SafeImage({ src, alt, className = '', monogram }: SafeImageProps
       className={className}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }
@@ -59,7 +60,8 @@ export function EntityLogo({
   name,
   size = 'md',
 }: EntityLogoProps) {
-  const [imgErr, setImgErr] = useState(false);
+  const [failedLogo, setFailedLogo] = useState<string | null>(null);
+  const showImage = Boolean(logoUrl && failedLogo !== logoUrl);
 
   const initials =
     monogram ||
@@ -78,13 +80,13 @@ export function EntityLogo({
       title={name}
       aria-hidden="true"
     >
-      {logoUrl && !imgErr ? (
+      {showImage ? (
         <img
           src={logoUrl}
           alt=""
           loading="lazy"
           referrerPolicy="no-referrer"
-          onError={() => setImgErr(true)}
+          onError={() => setFailedLogo(logoUrl || null)}
         />
       ) : (
         <span className="entity-logo-mono">{initials}</span>

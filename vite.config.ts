@@ -6,9 +6,33 @@ export default defineConfig({
   plugins: [react()],
   server: {
     allowedHosts: true,
+    proxy: {
+      '/gmaps-tiles': {
+        target: 'https://mt0.google.com',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/gmaps-tiles/, ''),
+      },
+      '/osm-tiles': {
+        target: 'https://tile.openstreetmap.org',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/osm-tiles/, ''),
+      },
+    },
   },
   preview: {
     allowedHosts: true,
+    proxy: {
+      '/gmaps-tiles': {
+        target: 'https://mt0.google.com',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/gmaps-tiles/, ''),
+      },
+      '/osm-tiles': {
+        target: 'https://tile.openstreetmap.org',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/osm-tiles/, ''),
+      },
+    },
   },
   build: {
     rolldownOptions: {

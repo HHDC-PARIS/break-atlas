@@ -26,9 +26,9 @@ const CONTINENTS: ('All' | Continent)[] = [
   'Oceania',
 ];
 
-type JamCategoryFilter = 'all' | 'cypher' | 'regional' | 'major' | 'free';
+type CypherFilter = 'all' | 'free' | 'night' | 'weekend' | 'outdoor';
 
-export function JamsCyphersView() {
+export function CyphersView() {
   const {
     spots,
     favorites,
@@ -43,49 +43,56 @@ export function JamsCyphersView() {
 
   const [search, setSearch] = useState('');
   const [continent, setContinent] = useState<'All' | Continent>('All');
-  const [catFilter, setCatFilter] = useState<JamCategoryFilter>('all');
+  const [cypherFilter, setCypherFilter] = useState<CypherFilter>('all');
 
-  const jamsAndCyphers = useMemo(
-    () => spots.filter((s) => s.type === 'cypher' || s.type === 'jam'),
-    [spots]
-  );
+  const cyphers = useMemo(() => spots.filter((s) => s.type === 'cypher'), [spots]);
 
-  const cypherCount = useMemo(
-    () => jamsAndCyphers.filter((s) => s.type === 'cypher').length,
-    [jamsAndCyphers]
-  );
-
-  const jamCount = useMemo(
-    () => jamsAndCyphers.filter((s) => s.type === 'jam').length,
-    [jamsAndCyphers]
+  const uniqueCountries = useMemo(
+    () => new Set(cyphers.map((s) => s.country)).size,
+    [cyphers]
   );
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return jamsAndCyphers
+    return cyphers
       .filter((s) => {
         if (continent !== 'All' && s.continent !== continent) return false;
-        if (catFilter === 'cypher' && s.type !== 'cypher') return false;
+        const sched = s.schedule.toLowerCase();
+        const fee = (s.entryFee || '').toLowerCase();
+        const tags = s.tags.map((t) => t.toLowerCase());
+
+        if (cypherFilter === 'free' && !fee.includes('free') && !tags.includes('free')) {
+          return false;
+        }
         if (
-          catFilter === 'regional' &&
-          !(s.type === 'jam' && (s.tier === 'Regional Jam' || !s.tier))
+          cypherFilter === 'night' &&
+          !sched.includes('night') &&
+          !sched.includes('20:') &&
+          !sched.includes('21:') &&
+          !sched.includes('22:') &&
+          !sched.includes('evening') &&
+          !tags.includes('night-cypher')
         ) {
           return false;
         }
         if (
-          catFilter === 'major' &&
-          !(
-            s.type === 'jam' &&
-            (s.tier === 'World Championship' || s.tier === 'International Major')
-          )
+          cypherFilter === 'weekend' &&
+          !sched.includes('sat') &&
+          !sched.includes('sun') &&
+          !sched.includes('fri') &&
+          !sched.includes('weekend')
         ) {
           return false;
         }
-        if (catFilter === 'free') {
-          const fee = (s.entryFee || '').toLowerCase();
-          const hasFreeTag = s.tags.some((t) => t.toLowerCase() === 'free');
-          if (!fee.includes('free') && !hasFreeTag) return false;
+        if (
+          cypherFilter === 'outdoor' &&
+          !tags.includes('outdoor') &&
+          !tags.includes('street') &&
+          !tags.includes('plaza')
+        ) {
+          return false;
         }
+
         if (!q) return true;
         return (
           s.title.toLowerCase().includes(q) ||
@@ -94,16 +101,11 @@ export function JamsCyphersView() {
           s.crew.toLowerCase().includes(q) ||
           (s.venue && s.venue.toLowerCase().includes(q)) ||
           (s.instagram && s.instagram.toLowerCase().includes(q)) ||
-          (s.categories && s.categories.some((c) => c.toLowerCase().includes(q))) ||
-          s.tags.some((t) => t.toLowerCase().includes(q))
+          tags.some((t) => t.includes(q))
         );
       })
-      .sort((a, b) => {
-        // Put Open Cyphers & Regional Jams upfront when browsing All so community circles shine
-        if (a.type !== b.type) return a.type === 'cypher' ? -1 : 1;
-        return b.rsvpCount - a.rsvpCount;
-      });
-  }, [jamsAndCyphers, search, continent, catFilter]);
+      .sort((a, b) => b.rsvpCount - a.rsvpCount);
+  }, [cyphers, search, continent, cypherFilter]);
 
   const handleFlyToMap = (spot: Spot) => {
     focusOnSpot(spot);
@@ -114,19 +116,19 @@ export function JamsCyphersView() {
     <main className="page-shell">
       <div className="page-header">
         <div>
-          <h1>Jams &amp; Open Cyphers</h1>
+          <h1>Open Cyphers</h1>
           <p className="page-subtitle">
-            {cypherCount} recurring open cyphers &amp; {jamCount} global jams — pull up,
-            get down in the circle, and connect with local crews.
+            {cyphers.length} recurring open circles across {uniqueCountries} countries —
+            pull up, exchange in the circle, and catch live street &amp; plaza sessions.
           </p>
         </div>
 
         <button
-          id="add-jam-cypher-btn"
+          id="add-cypher-btn"
           className="btn btn-primary"
           onClick={openAddSpot}
         >
-          <Plus size={16} /> Submit Jam / Cypher
+          <Plus size={16} /> Submit Cypher
         </button>
       </div>
 
@@ -142,17 +144,17 @@ export function JamsCyphersView() {
         <div className="search-box" style={{ flex: '1 1 260px' }}>
           <Search size={16} />
           <input
-            id="jam-cypher-search"
+            id="cypher-search"
             type="search"
             className="search-input"
-            placeholder="Search cypher, jam, city, crew, format, or @instagram..."
+            placeholder="Search cypher, city, plaza, crew, schedule, or @instagram..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
         <select
-          id="jam-cypher-continent"
+          id="cypher-continent"
           className="select-control"
           style={{ width: 'auto', minWidth: 160 }}
           value={continent}
@@ -169,17 +171,17 @@ export function JamsCyphersView() {
       <div className="chip-row" style={{ marginBottom: 22 }}>
         {(
           [
-            ['all', `All (${jamsAndCyphers.length})`],
-            ['cypher', `Open Cyphers (${cypherCount})`],
-            ['major', 'International Jams'],
-            ['regional', 'Regional Jams'],
-            ['free', 'Free Entry'],
+            ['all', `All Cyphers (${cyphers.length})`],
+            ['free', 'Free Circles'],
+            ['weekend', 'Fri–Sun Cyphers'],
+            ['night', 'Night Sessions'],
+            ['outdoor', 'Outdoor / Plaza'],
           ] as const
         ).map(([id, label]) => (
           <button
             key={id}
-            className={`chip ${catFilter === id ? 'active' : ''}`}
-            onClick={() => setCatFilter(id)}
+            className={`chip ${cypherFilter === id ? 'active' : ''}`}
+            onClick={() => setCypherFilter(id)}
           >
             {label}
           </button>
@@ -189,14 +191,14 @@ export function JamsCyphersView() {
       {filtered.length === 0 ? (
         <div className="empty-state">
           <Flame size={36} />
-          <h3>No jams or cyphers match your filter</h3>
-          <p>Try resetting your filters or add your city&apos;s weekly cypher or upcoming jam.</p>
+          <h3>No open cyphers match your filter</h3>
+          <p>Try clearing your filters or submit your city&apos;s recurring open cypher.</p>
           <button
             className="btn"
             onClick={() => {
               setSearch('');
               setContinent('All');
-              setCatFilter('all');
+              setCypherFilter('all');
             }}
           >
             Reset Filters
@@ -225,12 +227,8 @@ export function JamsCyphersView() {
 
                   <div className="spot-card-overlay-top">
                     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      <span className={`type-badge ${spot.type}`}>
-                        {spot.type === 'cypher' ? 'Open Cypher' : 'Jam / Battle'}
-                      </span>
-                      {spot.tier && (
-                        <span className="tier-badge">{spot.tier}</span>
-                      )}
+                      <span className="type-badge cypher">Open Cypher</span>
+                      {spot.entryFee && <span className="tier-badge">{spot.entryFee}</span>}
                     </div>
                     <button
                       type="button"
@@ -287,25 +285,14 @@ export function JamsCyphersView() {
                     <Users size={14} />
                     <span>
                       {spot.crew}
-                      {spot.entryFee ? ` · ${spot.entryFee}` : ''}
+                      {spot.floorType ? ` · ${spot.floorType}` : ''}
                     </span>
                   </div>
-
-                  {spot.categories && spot.categories.length > 0 && (
-                    <div className="mini-pill-row">
-                      {spot.categories.slice(0, 3).map((cat) => (
-                        <span key={cat} className="mini-pill">
-                          {cat}
-                        </span>
-                      ))}
-                    </div>
-                  )}
 
                   <div className="spot-card-footer">
                     <div style={{ minWidth: 0, overflow: 'hidden' }}>
                       <PublicLinksBar
                         website={spot.website}
-                        registrationUrl={spot.registrationUrl}
                         youtube={spot.youtube}
                         instagram={spot.instagram}
                         compact
@@ -320,7 +307,7 @@ export function JamsCyphersView() {
                       <button
                         type="button"
                         className="inline-locate-btn"
-                        title="Show on Explore Map"
+                        title="Show on Google Maps"
                         onClick={() => handleFlyToMap(spot)}
                       >
                         <Crosshair size={12} /> Map

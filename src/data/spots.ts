@@ -1,20 +1,52 @@
 import type { Spot } from '../types';
+import { localLogo, resolveCityArms } from './media';
+import { EXPANDED_SPOTS } from './spotsExpanded';
 
 export const DEFAULT_COVER_BY_TYPE: Record<Spot['type'], string> = {
-  spot: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=960&q=80',
-  jam: 'https://i.ytimg.com/vi/jSZ9QB5Myw4/hqdefault.jpg',
-  cypher: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=960&q=80',
+  spot: '/media/photos/spot-studio.jpg',
+  jam: '/media/photos/battle-boty.jpg',
+  cypher: '/media/photos/spot-cypher.jpg',
 };
 
-const fav = (domain: string) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+const LOCAL_LOGO_BY_DOMAIN: Record<string, string> = {
+  'and8.dance': 'and8',
+  'undisputedmasters.com': 'undisputed',
+  'breakthefloor.fr': 'breakthefloor',
+  'worlddancesport.org': 'wdsf',
+  'breakinconvention.com': 'breakinconvention',
+  'battleoftheyear.net': 'boty',
+  'checkthestyle.it': 'checkthestyle',
+  'thelegitsblast.com': 'legitsblast',
+  'thenotoriousibe.com': 'ibe',
+  'unbreakable.be': 'unbreakable',
+  'redbull.com': 'redbull',
+  'freestylesession.com': 'freestylesession',
+  '104.fr': '104',
+  'laplace-paris.com': 'laplace',
+  'juste-debout.com': 'justedebout',
+  'lavillette.com': 'lavillette',
+  'southbankcentre.co.uk': 'southbank',
+  'soulmavericks.com': 'soulmavericks',
+  'flying-steps.academy': 'flyingsteps',
+  'ndsm.nl': 'ndsm',
+  'recyclart.be': 'recyclart',
+  'pmthouseofdance.com': 'pmthouseofdance',
+  'placedesarts.com': 'placedesarts',
+  'centrocultural.sp.gov.br': 'ccsp',
+  'fedsquare.com': 'fedsquare',
+};
+
+const fav = (domain: string): string | undefined => {
+  const slug = LOCAL_LOGO_BY_DOMAIN[domain];
+  return slug ? localLogo(slug) : undefined;
+};
 
 /**
  * Audited 2026–2027 Worldwide Breaking Listings Database (55 listings)
  * Sourced & verified across official websites, and8.dance, WDSF, Red Bull,
  * Undisputed Masters, Breaking-Calendar.com, venue pages, YouTube, and Instagram.
  */
-export const CURATED_SPOTS: Spot[] = [
+const BASE_SPOTS: Spot[] = [
   // =========================================================================
   // MAJOR BATTLES & JAMS (2026–2027 SEASON) — 22 LISTINGS
   // =========================================================================
@@ -44,7 +76,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['france', 'and8', 'national-finals', 'december-2026'],
     description:
       'Flagship French year-end breaking championship at the historic Palais de la Bourse, listed on and8.dance with national B-Boy and B-Girl brackets.',
-    image: 'https://i.ytimg.com/vi/aWudCnn6VeY/hqdefault.jpg',
+    image: '/media/photos/battle-btf.jpg',
     logoUrl: fav('and8.dance'),
     logoMonogram: 'BBF',
     reviews: [
@@ -85,7 +117,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['switzerland', 'and8', 'national-championship', '1v1'],
     description:
       'Official Swiss national breaking championship crowning Switzerland’s 1v1 B-Boy, B-Girl, and Youth champions at Gemeindesaal Baar.',
-    image: 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-zurich.jpg',
     logoUrl: fav('and8.dance'),
     logoMonogram: 'SBC',
     reviews: [
@@ -126,7 +158,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['taipei', 'crew-battle', 'undisputed', 'asia-major'],
     description:
       'Asia’s premier winter breaking championship uniting elite international crews like The Ruggeds, Body Carnival, and Jinjo Crew in downtown Taipei. Full battles filmed by Stance Elements.',
-    image: 'https://i.ytimg.com/vi/3BHOC5IAhY4/hqdefault.jpg',
+    image: '/media/photos/battle-taipei.jpg',
     logoUrl: fav('undisputedmasters.com'),
     logoMonogram: 'TBC',
     reviews: [
@@ -167,7 +199,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['cannes', '4v4', 'palais-des-festivals', 'france'],
     description:
       'Prestigious winter international 4vs4 breaking battle hosted inside the iconic Palais des Festivals on the French Riviera, bringing elite crews from France, Japan, Korea, and the USA.',
-    image: 'https://i.ytimg.com/vi/aWudCnn6VeY/hqdefault.jpg',
+    image: '/media/photos/battle-btf.jpg',
     logoUrl: fav('breakthefloor.fr'),
     logoMonogram: 'BTF',
     reviews: [
@@ -206,7 +238,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['jam', 'monthly', 'all-levels', 'seven-to-smoke'],
     description:
       'Consistent grassroots monthly battle in Moabit featuring Seven-to-Smoke callouts, vinyl funk breaks, and open cypher awards for rookies and Berlin OGs alike.',
-    image: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-berlin.jpg',
     logoMonogram: 'BMJ',
     reviews: [
       {
@@ -247,7 +279,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['wdsf', 'breaking-for-gold', 'paris', 'world-ranking'],
     description:
       'Following the packed Dec 4–6, 2026 WDSF World Championships at Paris Adidas Arena where Shigekix defended the Breaking World Title, Paris anchors the global Breaking for Gold calendar.',
-    image: 'https://i.ytimg.com/vi/O--lb2uPMHc/hqdefault.jpg',
+    image: '/media/photos/battle-wdsf.jpg',
     logoUrl: fav('worlddancesport.org'),
     logoMonogram: 'BFG',
     reviews: [
@@ -288,7 +320,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['croatia', 'zagreb', 'balkans', 'international'],
     description:
       'Two-day international breaking battle at Zagreb’s Tala Ple(j)s connecting Central European and Balkan crews with workshops, qualifiers, and open cyphers.',
-    image: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/spot-cypher.jpg',
     logoUrl: fav('breaking-calendar.com'),
     logoMonogram: 'B2F',
     reviews: [
@@ -330,7 +362,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['undisputed', 'world-final', 'sao-paulo', 'brazil', '1v1', 'crew'],
     description:
       'Official 2026–2027 Season World Final heading to São Paulo in March 2027 (following Tokyo 2026), uniting Solo and 5v5 Crew winners qualified from Kyoto, The Notorious IBE, and Accra.',
-    image: 'https://undisputedmasters.com/wp-content/uploads/2023/02/Hiro10.jpg',
+    image: '/media/photos/battle-undisputed.jpg',
     logoUrl: fav('undisputedmasters.com'),
     logoMonogram: 'UND',
     reviews: [
@@ -370,7 +402,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['2v2', 'international', 'workshops', 'swiss-scene'],
     description:
       'Flagship Swiss international 2vs2 breaking battle in Zurich featuring European judges, daytime workshops, and tight knockout rounds.',
-    image: 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-zurich.jpg',
     logoMonogram: 'DPC',
     reviews: [
       {
@@ -411,7 +443,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['london', 'sadlers-wells', 'hip-hop-theatre', 'cyphers'],
     description:
       'Curated and hosted by Jonzi D at Sadler’s Wells Theatre—a full-scale two-day global hip-hop takeover featuring world-class breaking crews on stage, foyer cyphers, live DJs, and workshops.',
-    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-london.jpg',
     logoUrl: fav('breakinconvention.com'),
     logoMonogram: 'BCV',
     reviews: [
@@ -453,7 +485,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['championship', 'crew-battle', 'showcases', 'historic'],
     description:
       'Historic French breaking championship in Montpellier featuring choreographed crew showcases, national 1v1 qualifiers, B-Girl battles, and packed arena cyphers.',
-    image: 'https://i.ytimg.com/vi/jSZ9QB5Myw4/hqdefault.jpg',
+    image: '/media/photos/battle-boty.jpg',
     logoUrl: fav('battleoftheyear.net'),
     logoMonogram: 'BOTY',
     reviews: [
@@ -495,7 +527,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['wbc', '2v2', 'eindhoven', 'world-final', 'and8'],
     description:
       'Confirmed for May 22–23, 2027 in Eindhoven: the world’s premier 2vs2 breaking championship featuring global qualifier winners, Golden Rounds, live funk bands, and nonstop Dutch cyphers.',
-    image: 'https://i.ytimg.com/vi/x2Ee5Y46p58/hqdefault.jpg',
+    image: '/media/photos/battle-outbreak.jpg',
     logoUrl: fav('and8.dance'),
     logoMonogram: 'WBC',
     reviews: [
@@ -535,7 +567,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['seattle', '3v3', 'footwork', 'pacific-northwest'],
     description:
       'Annual Memorial Day weekend tradition celebrating official Massive Monkees Day in Seattle with stacked 3v3 crew finals, footwork battles, and community workshops.',
-    image: 'https://i.ytimg.com/vi/GCdFtJprOmo/hqdefault.jpg',
+    image: '/media/photos/battle-silverback.jpg',
     logoMonogram: 'MMD',
     reviews: [
       {
@@ -574,7 +606,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['italy', 'world-final', '4-day-festival', 'cyphers'],
     description:
       'Italy’s biggest international breaking festival turning L’Aquila into a four-day celebration of battles, live DJs, workshops, and open-air street cyphers.',
-    image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-rome.jpg',
     logoUrl: fav('checkthestyle.it'),
     logoMonogram: 'CTS',
     reviews: [
@@ -615,7 +647,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['youth', 'kids', 'slovenia', 'world-final', 'and8'],
     description:
       'Official June 4–6, 2027 World Kidz Breaking Championship in Ljubljana uniting national youth qualifier winners from Switzerland, France, Japan, and across Europe.',
-    image: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/spot-studio.jpg',
     logoUrl: fav('and8.dance'),
     logoMonogram: 'WKBC',
     reviews: [
@@ -657,7 +689,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['2v2', '1v1', 'workshops', 'afterparties', 'raw-vibe', 'and8'],
     description:
       'Confirmed July 18–25, 2027 at Europa SC (Na Troskách 25): eight days of international breaking qualifiers, Rep Your Country battles, Youth is the Future Camp, live concerts, and legendary cyphers.',
-    image: 'https://www.thelegitsblast.com/media/outbreak/outbreak-2026-3.jpeg',
+    image: '/media/photos/battle-outbreak.jpg',
     logoUrl: fav('thelegitsblast.com'),
     logoMonogram: 'OBE',
     reviews: [
@@ -698,7 +730,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['germany', 'stuttgart', 'national-finals', 'and8'],
     description:
       'Official German National Breaking Championships staged at Stuttgart Opera House (Staatsoper Stuttgart) as part of Die Finals 2027.',
-    image: 'https://images.unsplash.com/photo-1595867818082-083862f3d630?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-munich.jpg',
     logoUrl: fav('and8.dance'),
     logoMonogram: 'GBC',
     reviews: [
@@ -740,7 +772,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['festival', 'cyphers', 'international', 'undisputed', 'and8'],
     description:
       'Confirmed August 6–8, 2027 in Heerlen: the ultimate international Hip Hop dance festival taking over city plazas with outdoor cyphers, conceptual battles, Undisputed Masters qualifiers, and block parties.',
-    image: 'https://www.thenotoriousibe.com/wp-content/uploads/2026/08/1-Remember-The-Time-VIBE-IBE-2026-Credits-@scottakoz-1000x667.jpg',
+    image: '/media/photos/battle-ibe-2.jpg',
     logoUrl: fav('thenotoriousibe.com'),
     logoMonogram: 'IBE',
     reviews: [
@@ -782,7 +814,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['belgium', 'free-entry', 'crew-battle', 'oostende', 'and8'],
     description:
       'Confirmed September 3–5, 2027 on the Oostende coast (22nd edition): Welcome Jam Friday, 1vs1 Pro Breaking Kids (U17) & Solo Qualifiers Saturday, and stacked Crew vs Crew finals Sunday.',
-    image: 'https://i.ytimg.com/vi/WjkuyyZDSR4/hqdefault.jpg',
+    image: '/media/photos/battle-unbreakable.jpg',
     logoUrl: fav('unbreakable.be'),
     logoMonogram: 'UB22',
     reviews: [
@@ -824,7 +856,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['1v1', 'world-final', 'south-africa', 'cape-town', 'redbull-tv'],
     description:
       'Officially confirmed for October 23, 2027 outdoors at Cape Town’s Grand Parade opposite City Hall—returning to South Africa 20 years after Johannesburg 2007, following Jet Leg & Syssy’s 2026 Toronto victories.',
-    image: 'https://i.ytimg.com/vi/KfYkTusPn_I/hqdefault.jpg',
+    image: '/media/photos/battle-bcone.jpg',
     logoUrl: fav('redbull.com'),
     logoMonogram: 'BC1',
     reviews: [
@@ -866,7 +898,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['world-final', 'crew-battle', 'hannover', 'historic', 'and8'],
     description:
       'Confirmed on and8.dance for November 6, 2027: the world’s most prestigious crew breaking championship (founded 1990) returns home to Hannover, Germany.',
-    image: 'https://i.ytimg.com/vi/jSZ9QB5Myw4/hqdefault.jpg',
+    image: '/media/photos/battle-boty.jpg',
     logoUrl: fav('battleoftheyear.net'),
     logoMonogram: 'BOTY',
     reviews: [
@@ -908,7 +940,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['freestyle-session', '3v3', 'los-angeles', 'legendary', 'and8'],
     description:
       'Founded by Cros1 in 1997—following the packed November 14–15, 2026 World Finals at Chiba JPF Dome (Japan), Freestyle Session marks 30 years of iconic crew breaking battles.',
-    image: 'https://i.ytimg.com/vi/Pa0SARJgYIk/hqdefault.jpg',
+    image: '/media/photos/battle-fss.jpg',
     logoUrl: fav('freestylesession.com'),
     logoMonogram: 'FSS',
     reviews: [
@@ -949,7 +981,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'free', 'daily-practice', 'smooth-floor', 'all-levels'],
     description:
       'Official free spontaneous practice halls (Espaces Libres) inside Paris’s iconic 1874 municipal complex. Breakers, poppers, and house dancers train daily under glass-roofed halls—respect shared zones and security signage.',
-    image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-paris.jpg',
     logoUrl: fav('104.fr'),
     logoMonogram: '104',
     reviews: [
@@ -993,7 +1025,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'free', 'workshops', 'hip-hop-center', 'linoleum'],
     description:
       'Paris’s dedicated Hip-Hop cultural center under the Canopée des Halles—featuring 8 creation studios, weekly free Training Libre sessions, breaking residencies, and battle nights.',
-    image: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-paris-2.jpg',
     logoUrl: fav('laplace-paris.com'),
     logoMonogram: 'LP',
     reviews: [
@@ -1030,7 +1062,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'paris', 'classes', 'hardwood'],
     description:
       'Dedicated Parisian street-dance training academy offering daily breaking, hip-hop, house, locking, and popping sessions year-round leading into Juste Debout Paris (Mar 13–14, 2027).',
-    image: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/spot-studio.jpg',
     logoUrl: fav('juste-debout.com'),
     logoMonogram: 'JDS',
     reviews: [
@@ -1067,7 +1099,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['covered', 'outdoor', 'free', 'evening-sessions', 'cypher-ready'],
     description:
       'Open-air covered pavilion around the Grande Halle with smooth stone and roof cover; home to regular evening breaking sessions and seasonal Freestyle Villette jams.',
-    image: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/spot-studio.jpg',
     logoUrl: fav('lavillette.com'),
     logoMonogram: 'VL',
     reviews: [
@@ -1102,7 +1134,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'free', 'underground', 'night-session', 'powermoves'],
     description:
       'Classic late-evening Parisian underground practice corridor favored by powermovers and footwork specialists. Slippery tiles ideal for spins.',
-    image: 'https://images.unsplash.com/photo-1550950158-d0d960dff51b?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-paris-3.jpg',
     logoMonogram: 'GDL',
     reviews: [
       {
@@ -1138,7 +1170,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['covered', 'free', 'iconic', 'london', 'bring-kneepads'],
     description:
       'Legendary London concrete training spot along the Thames and home to free street-dance community events at The Clore Ballroom (Level 2, Royal Festival Hall). Bring kneepads for outdoor stone.',
-    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-london.jpg',
     logoUrl: fav('southbankcentre.co.uk'),
     logoMonogram: 'SB',
     reviews: [
@@ -1175,7 +1207,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'marley', 'conditioning', 'workshops'],
     description:
       'National training hub supporting UK breakers with pro sprung Marley floors, conditioning drills, and high-intensity battle rounds.',
-    image: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/spot-cypher.jpg',
     logoUrl: fav('soulmavericks.com'),
     logoMonogram: 'BGB',
     reviews: [
@@ -1213,7 +1245,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'berlin', 'hardwood', 'classes', 'all-levels'],
     description:
       'Germany’s largest urban dance school founded by 4x world champions Flying Steps—daily breaking, powermove, footwork, and hip-hop classes in Kreuzberg (plus Reinickendorf & Steglitz locations).',
-    image: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-berlin.jpg',
     logoUrl: fav('flying-steps.academy'),
     logoMonogram: 'FSA',
     reviews: [
@@ -1249,7 +1281,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['outdoor', 'free', 'sunset', 'community', 'linoleum'],
     description:
       'Expansive open-air former airport where Berlin dancers roll out linoleum mats for sunset training sessions and relaxed weekend cyphers.',
-    image: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-berlin.jpg',
     logoMonogram: 'THF',
     reviews: [
       {
@@ -1284,7 +1316,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'outdoor', 'free', 'amsterdam', 'studio'],
     description:
       'Creative former shipyard in Amsterdam-Noord hosting open concrete sessions in summer and indoor studio training with Dutch breaking crews year-round.',
-    image: 'https://images.unsplash.com/photo-1534351590666-13e3e96b5017?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-amsterdam.jpg',
     logoUrl: fav('ndsm.nl'),
     logoMonogram: 'NDSM',
     reviews: [
@@ -1320,7 +1352,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'linoleum', 'belgium', 'open-practice'],
     description:
       'Active Brussels urban arts hub where Belgian crews run weekly breaking labs, conditioning circuits, and friendly pre-Unbreakable battle prep.',
-    image: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/spot-studio.jpg',
     logoUrl: fav('recyclart.be'),
     logoMonogram: 'BRU',
     reviews: [
@@ -1356,7 +1388,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'open-practice', 'all-levels'],
     description:
       'Indoor urban dance studio in Werksviertel hosting open practice nights, weekly footwork drills, and friendly Friday cyphers.',
-    image: 'https://images.unsplash.com/photo-1595867818082-083862f3d630?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-munich.jpg',
     logoMonogram: 'MUF',
     reviews: [
       {
@@ -1390,7 +1422,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'training', 'weekday', 'beginner-friendly', 'studio'],
     description:
       'Welcoming weekday open session in the heart of Łódź with structured warmups, cypher rounds, and crew exchanges.',
-    image: 'https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-brussels.jpg',
     logoMonogram: 'S13',
     reviews: [
       {
@@ -1424,7 +1456,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'linoleum', 'daily-practice', 'bandits', 'weekend-cyphers'],
     description:
       'Community training gym anchored by Milan’s Bandits Crew offering daily open sessions, kids classes, and packed weekend cyphers.',
-    image: 'https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-milan.jpg',
     logoMonogram: 'MBH',
     reviews: [
       {
@@ -1460,7 +1492,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['covered', 'free', 'tokyo', 'historic', 'night-session', 'olympic-heritage'],
     description:
       'Japan’s most legendary late-night breaking training hub—where Paris 2024 Olympic Gold medalist B-Girl Ami and Tokyo’s top crews honed their craft using the station’s wide reflective windows.',
-    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-tokyo.jpg',
     logoMonogram: 'MZK',
     reviews: [
       {
@@ -1495,7 +1527,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['outdoor', 'free', 'sunday-session', 'tokyo', 'historic'],
     description:
       'Iconic Tokyo park plaza near Harajuku Gate where Japanese crews lay down mats every Sunday afternoon alongside street musicians and freestyle dancers.',
-    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-tokyo.jpg',
     logoMonogram: 'YYG',
     reviews: [
       {
@@ -1530,7 +1562,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'marley', 'studio', 'seoul', 'powermoves'],
     description:
       'Home base of Korea’s Grand Slam champions Jinjo Crew, hosting international breaking workshops, open practice blocks, and visiting crew exchanges.',
-    image: 'https://i.ytimg.com/vi/5X2uzjYALpc/hqdefault.jpg',
+    image: '/media/photos/battle-jinjo.jpg',
     logoMonogram: 'JNJ',
     reviews: [
       {
@@ -1566,7 +1598,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'nyc', 'open-practice', 'hardwood'],
     description:
       'Long-running Flatiron/Chelsea dance studio hosting weekly open breaking & street-style sessions, footwork labs, and East Coast cypher callouts.',
-    image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-nyc.jpg',
     logoUrl: fav('pmthouseofdance.com'),
     logoMonogram: 'PMT',
     reviews: [
@@ -1602,7 +1634,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['indoor', 'free', 'montreal', 'smooth-floor', 'community'],
     description:
       'Heart of Montreal’s legendary breaking scene—smooth indoor corridors during winter months and sun-drenched outdoor plazas in summer.',
-    image: 'https://images.unsplash.com/photo-1519178614-68673b201f36?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-montreal.jpg',
     logoUrl: fav('placedesarts.com'),
     logoMonogram: 'MTL',
     reviews: [
@@ -1639,7 +1671,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['covered', 'free', 'brazil', 'iconic', 'daily-practice'],
     description:
       'South America’s most iconic free public cultural center for street dance (44+ years on Rua Vergueiro)—dozens of b-boys and b-girls train daily across its decks and galleries.',
-    image: 'https://images.unsplash.com/photo-1543059080-f9b1272213d5?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-saopaulo.jpg',
     logoUrl: fav('centrocultural.sp.gov.br'),
     logoMonogram: 'CCSP',
     reviews: [
@@ -1682,7 +1714,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'grassroots', 'cypher-king', 'vinyl-dj'],
     description:
       'Grassroots cypher-driven jam uniting Swiss and neighboring European breakers around pure musicality, vinyl DJs, and nonstop open circles.',
-    image: 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-zurich.jpg',
     logoMonogram: 'RST',
     reviews: [
       {
@@ -1717,7 +1749,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'paris', 'sunday', 'open-circle'],
     description:
       'Historic Parisian Sunday afternoon street cypher right beside Les Halles—open circles welcoming local crews, travelers, and freestyle dancers.',
-    image: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-paris-2.jpg',
     logoUrl: fav('laplace-paris.com'),
     logoMonogram: 'CHL',
     reviews: [
@@ -1752,7 +1784,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'underground', 'friday-night', 'concrete', 'raw'],
     description:
       'Underground Friday night session with gritty urban acoustics, concrete floor, and raw head-to-head callouts.',
-    image: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-berlin.jpg',
     logoMonogram: 'HBF',
     reviews: [
       {
@@ -1787,7 +1819,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'london', 'friday', 'all-styles'],
     description:
       'Weekly Friday evening riverside circle bringing London b-boys, b-girls, and popping/hip-hop dancers together with portable PA systems.',
-    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-london.jpg',
     logoUrl: fav('soulmavericks.com'),
     logoMonogram: 'LDN',
     reviews: [
@@ -1822,7 +1854,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'open-air', 'weekend', 'stone-plaza', 'historic'],
     description:
       'Weekly open-air street cyphers near Rome’s cultural plazas with portable boomboxes, visiting international dancers, and sunset circles.',
-    image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-rome.jpg',
     logoMonogram: 'RCR',
     reviews: [
       {
@@ -1857,7 +1889,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'macba', 'sunset', 'summer-specials', 'cypher'],
     description:
       'Golden-hour cyphers outside MACBA and along the Barcelona waterfront—warm Mediterranean nights and international travelers dropping in.',
-    image: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-barcelona.jpg',
     logoMonogram: 'BCN',
     reviews: [
       {
@@ -1892,7 +1924,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'tokyo', 'night-cypher', 'footwork'],
     description:
       'Late-night Shibuya cypher sessions known for ultra-clean Japanese footwork rounds, toprock exchanges, and visiting international breakers.',
-    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-tokyo.jpg',
     logoMonogram: 'SHB',
     reviews: [
       {
@@ -1927,7 +1959,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'night-cypher', 'street-shows', 'seoul', 'high-energy'],
     description:
       'Electric weekend street circles and pre-registered busking showcases along Hongdae’s Red Road R2 (Exit 8)—frequent sets by Fusion MC and Korea’s top b-boy crews.',
-    image: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-seoul.jpg',
     logoMonogram: 'HDG',
     reviews: [
       {
@@ -1962,7 +1994,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'nyc-heritage', 'outdoor', 'cyphers', 'classic'],
     description:
       'Classic NYC open-air cyphers near the Arch and fountain. Deep Bronx & Manhattan breaking heritage with welcoming open circles.',
-    image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-nyc.jpg',
     logoMonogram: 'WSP',
     reviews: [
       {
@@ -1996,7 +2028,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'california', 'beachfront', 'open-circle', 'weekend'],
     description:
       'Sun-soaked West Coast boardwalk circles with live percussion, big crowds, and fearless street rounds.',
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-med.jpg',
     logoMonogram: 'VBC',
     reviews: [
       {
@@ -2031,7 +2063,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'historic', 'brazil', 'sao-paulo', 'pioneers'],
     description:
       'The legendary 1980s birthplace of Brazilian breaking and hip-hop culture—where pioneers like Nelson Triunfo and Back Spin Crew sparked South America’s breaking movement.',
-    image: 'https://images.unsplash.com/photo-1543059080-f9b1272213d5?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-saopaulo.jpg',
     logoMonogram: 'SBT',
     reviews: [
       {
@@ -2066,7 +2098,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'africa', 'open-air', 'community', 'weekend'],
     description:
       'Vibrant South African street cyphers with Table Mountain in the background—host venue of Undisputed Cape Town and heart of the local scene ahead of Red Bull BC One 2027.',
-    image: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-capetown.jpg',
     logoMonogram: 'CPT',
     reviews: [
       {
@@ -2101,7 +2133,7 @@ export const CURATED_SPOTS: Spot[] = [
     tags: ['free', 'oceania', 'melbourne', 'night-session', 'open-circle'],
     description:
       'Melbourne’s central downtown meeting point across from Flinders Street Station for open breaking sessions, crew run-throughs, and friendly interstate callouts.',
-    image: 'https://images.unsplash.com/photo-1514395462725-fb4566210144?auto=format&fit=crop&w=960&q=80',
+    image: '/media/photos/city-melbourne.jpg',
     logoUrl: fav('fedsquare.com'),
     logoMonogram: 'FED',
     reviews: [
@@ -2117,3 +2149,8 @@ export const CURATED_SPOTS: Spot[] = [
     source: 'curated',
   },
 ];
+
+export const CURATED_SPOTS: Spot[] = [...BASE_SPOTS, ...EXPANDED_SPOTS].map((spot) => ({
+  ...spot,
+  logoUrl: spot.logoUrl || resolveCityArms(spot.city, spot.country),
+}));

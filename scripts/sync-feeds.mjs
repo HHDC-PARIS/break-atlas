@@ -19,7 +19,7 @@ const SOURCES = [
     rssUrl: 'https://www.worlddancesport.org/News/Rss',
     website: 'https://www.worlddancesport.org/News?filter=breaking',
     instagram: '@_breakingforgold',
-    defaultImage: 'https://i.ytimg.com/vi/O--lb2uPMHc/hqdefault.jpg',
+    defaultImage: '/media/photos/battle-wdsf.jpg',
     keywordFilter: /\b(breaking|b-boy|b-girl|bboy|bgirl|hip-hop|hip hop|shigekix|phil wizard|breaking for gold|cypher)\b/i,
   },
   {
@@ -31,7 +31,7 @@ const SOURCES = [
     website: 'https://www.redbull.com/int-en/event-series/bc-one',
     youtube: 'https://www.youtube.com/@RedBullBCOne',
     instagram: '@redbullbcone',
-    defaultImage: 'https://i.ytimg.com/vi/KfYkTusPn_I/hqdefault.jpg',
+    defaultImage: '/media/photos/battle-bcone.jpg',
   },
   {
     key: 'stance',
@@ -42,7 +42,7 @@ const SOURCES = [
     website: 'https://www.youtube.com/@stanceelements',
     youtube: 'https://www.youtube.com/@stanceelements',
     instagram: '@stanceelements',
-    defaultImage: 'https://i.ytimg.com/vi/3BHOC5IAhY4/hqdefault.jpg',
+    defaultImage: '/media/photos/battle-taipei.jpg',
   },
   {
     key: 'dancemogul',
@@ -52,7 +52,7 @@ const SOURCES = [
     rssUrl: 'https://www.dancemogul.com/feed/',
     website: 'https://www.dancemogul.com/',
     instagram: '@dancemogulmagazine',
-    defaultImage: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=960&q=80',
+    defaultImage: '/media/photos/spot-cypher.jpg',
   },
   {
     key: 'laplace',
@@ -62,7 +62,7 @@ const SOURCES = [
     rssUrl: 'https://laplace-paris.com/feed/',
     website: 'https://laplace-paris.com/',
     instagram: '@laplacehiphop',
-    defaultImage: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=960&q=80',
+    defaultImage: '/media/photos/city-paris-2.jpg',
   },
   {
     key: 'undisputed',
@@ -73,7 +73,7 @@ const SOURCES = [
     website: 'https://undisputedmasters.com/',
     registrationUrl: 'https://and8.dance/en/events',
     instagram: '@undisputedmasters',
-    defaultImage: 'https://undisputedmasters.com/wp-content/uploads/2023/02/Hiro10.jpg',
+    defaultImage: '/media/photos/battle-undisputed.jpg',
   },
 ];
 
@@ -254,6 +254,40 @@ async function main() {
 
   allLive.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
+  const publicDir = path.resolve(process.cwd(), 'public');
+  const feedMediaDir = path.join(publicDir, 'media', 'feed');
+  const dataDir = path.resolve(process.cwd(), 'src', 'data');
+  await fs.mkdir(feedMediaDir, { recursive: true });
+  await fs.mkdir(dataDir, { recursive: true });
+
+  const defaultBySource = new Map(SOURCES.map((s) => [s.key, s.defaultImage]));
+  for (const item of allLive) {
+    if (!item.image || !item.image.startsWith('http')) continue;
+    const safeName = `${item.id.replace(/[^a-z0-9_-]/gi, '')}.jpg`;
+    const localPath = path.join(feedMediaDir, safeName);
+    const publicPath = `/media/feed/${safeName}`;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const imgRes = await fetch(item.image, {
+        headers: { 'User-Agent': 'BreakAtlas/2.0 (+https://github.com/HHDC-PARIS/break-atlas)' },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (imgRes.ok) {
+        const buf = Buffer.from(await imgRes.arrayBuffer());
+        if (buf.length > 500) {
+          await fs.writeFile(localPath, buf);
+          item.image = publicPath;
+          continue;
+        }
+      }
+      item.image = defaultBySource.get(item.sourceKey) || '/media/photos/battle-bcone.jpg';
+    } catch {
+      item.image = defaultBySource.get(item.sourceKey) || '/media/photos/battle-bcone.jpg';
+    }
+  }
+
   const payload = {
     syncedAt: new Date().toISOString(),
     sourcesChecked: SOURCES.length,
@@ -262,10 +296,6 @@ async function main() {
     items: allLive,
   };
 
-  const publicDir = path.resolve(process.cwd(), 'public');
-  const dataDir = path.resolve(process.cwd(), 'src', 'data');
-  await fs.mkdir(publicDir, { recursive: true });
-  await fs.mkdir(dataDir, { recursive: true });
   const serialized = JSON.stringify(payload, null, 2);
   await fs.writeFile(path.join(publicDir, 'live-feed.json'), serialized, 'utf8');
   await fs.writeFile(path.join(dataDir, 'liveFeedSnapshot.json'), serialized, 'utf8');
@@ -273,7 +303,7 @@ async function main() {
 
   console.log('Break Atlas Live RSS Sync Complete:');
   console.table(sourceStats);
-  console.log(`Saved ${allLive.length} live breaking articles to src/data/liveFeedSnapshot.json, public/live-feed.json & public/rss.xml`);
+  console.log(`Saved ${allLive.length} live breaking articles with local thumbnails to src/data/liveFeedSnapshot.json, public/live-feed.json & public/rss.xml`);
 }
 
 main().catch((err) => {

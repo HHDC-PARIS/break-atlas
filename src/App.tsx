@@ -3,7 +3,8 @@ import { useAtlas } from './context/atlasContext';
 import { TopNav } from './components/TopNav';
 import { ExploreView } from './components/ExploreView';
 import { TrainingSpotsView } from './components/TrainingSpotsView';
-import { JamsCyphersView } from './components/JamsCyphersView';
+import { JamsView } from './components/JamsView';
+import { CyphersView } from './components/CyphersView';
 import { CalendarView } from './components/CalendarView';
 import { CrewsView } from './components/CrewsView';
 import { LiveFeedView } from './components/LiveFeedView';
@@ -24,7 +25,8 @@ function AtlasShell() {
 
       {view === 'explore' && <ExploreView />}
       {view === 'spots' && <TrainingSpotsView />}
-      {view === 'jams' && <JamsCyphersView />}
+      {view === 'jams' && <JamsView />}
+      {view === 'cyphers' && <CyphersView />}
       {view === 'calendar' && <CalendarView />}
       {view === 'crews' && <CrewsView />}
       {view === 'feed' && <LiveFeedView />}

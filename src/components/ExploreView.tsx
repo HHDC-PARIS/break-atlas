@@ -134,7 +134,17 @@ export function ExploreView() {
             className="map-launcher-btn"
             onClick={() => setDrawerOpen(true)}
           >
-            <PanelLeftOpen size={16} />
+            <span className="map-launcher-thumbs" aria-hidden="true">
+              {filteredSpots.slice(0, 3).map((s) => (
+                <img
+                  key={s.id}
+                  src={s.image}
+                  alt=""
+                  className="map-launcher-thumb"
+                />
+              ))}
+            </span>
+            <PanelLeftOpen size={15} />
             <span>Explore Atlas</span>
             <span className="map-launcher-count">
               {filteredSpots.length}

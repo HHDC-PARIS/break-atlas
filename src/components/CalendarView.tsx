@@ -5,6 +5,7 @@ import {
   Download,
   MapPin,
   Plus,
+  Search,
   Trophy,
   Users,
 } from 'lucide-react';
@@ -35,6 +36,7 @@ export function CalendarView() {
     pushToast,
   } = useAtlas();
 
+  const [search, setSearch] = useState('');
   const [continent, setContinent] = useState<'All' | Continent>('All');
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [onlyGoing, setOnlyGoing] = useState(false);
@@ -59,14 +61,29 @@ export function CalendarView() {
     );
   }, [allDatedEvents, nowMs]);
 
-  const groupedEvents = useMemo(() => {
-    const dated = allDatedEvents
+  const filteredEvents = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return allDatedEvents
       .filter((s) => (continent === 'All' ? true : s.continent === continent))
       .filter((s) => (tierFilter === 'all' ? true : s.tier === tierFilter))
-      .filter((s) => (onlyGoing ? rsvps.includes(s.id) : true));
+      .filter((s) => (onlyGoing ? rsvps.includes(s.id) : true))
+      .filter((s) => {
+        if (!q) return true;
+        return (
+          s.title.toLowerCase().includes(q) ||
+          s.city.toLowerCase().includes(q) ||
+          s.country.toLowerCase().includes(q) ||
+          s.crew.toLowerCase().includes(q) ||
+          (s.venue && s.venue.toLowerCase().includes(q)) ||
+          (s.categories && s.categories.some((c) => c.toLowerCase().includes(q))) ||
+          s.tags.some((t) => t.toLowerCase().includes(q))
+        );
+      });
+  }, [allDatedEvents, search, continent, tierFilter, onlyGoing, rsvps]);
 
+  const groupedEvents = useMemo(() => {
     const groups = new Map<string, Spot[]>();
-    for (const ev of dated) {
+    for (const ev of filteredEvents) {
       const dt = new Date(ev.eventDate!);
       const key = dt.toLocaleDateString('en-US', {
         month: 'long',
@@ -77,15 +94,17 @@ export function CalendarView() {
       groups.set(key, arr);
     }
     return Array.from(groups.entries());
-  }, [allDatedEvents, continent, tierFilter, onlyGoing, rsvps]);
+  }, [filteredEvents]);
 
   return (
     <main className="page-shell">
       <div className="page-header">
         <div>
-          <h1>Battles &amp; Jam Calendar</h1>
+          <h1>Battles Calendar</h1>
           <p className="page-subtitle">
-            2026–2027 World Championships, International Majors, and Cypher Jams.
+            {allDatedEvents.length} verified 2026–2027 World Championships, International
+            Majors &amp; Regional Battles sourced from and8.dance, WDSF, Red Bull, Undisputed
+            Masters &amp; Breaking-Calendar.
           </p>
         </div>
 
@@ -205,6 +224,50 @@ export function CalendarView() {
       <div
         style={{
           display: 'flex',
+          gap: 10,
+          marginBottom: 14,
+          flexWrap: 'wrap',
+          alignItems: 'center',
+        }}
+      >
+        <div className="search-box" style={{ flex: '1 1 260px' }}>
+          <Search size={16} />
+          <input
+            id="calendar-search"
+            type="search"
+            className="search-input"
+            placeholder="Search battle, city, country, venue, WDSF, and8, Red Bull..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <select
+          id="calendar-continent-filter"
+          className="select-control"
+          style={{ width: 'auto', minWidth: 155 }}
+          value={continent}
+          onChange={(e) => setContinent(e.target.value as 'All' | Continent)}
+        >
+          {CONTINENTS.map((c) => (
+            <option key={c} value={c}>
+              {c === 'All' ? 'All Regions' : c}
+            </option>
+          ))}
+        </select>
+
+        <button
+          id="calendar-going-toggle"
+          className={`chip ${onlyGoing ? 'active' : ''}`}
+          onClick={() => setOnlyGoing((v) => !v)}
+        >
+          My RSVPs ({rsvps.length})
+        </button>
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
           justifyContent: 'space-between',
           gap: 12,
           flexWrap: 'wrap',
@@ -215,10 +278,10 @@ export function CalendarView() {
         <div className="chip-row">
           {(
             [
-              ['all', 'All Events'],
+              ['all', `All Battles (${allDatedEvents.length})`],
               ['World Championship', 'World Finals'],
               ['International Major', 'International Majors'],
-              ['Regional Jam', 'Regional & Cyphers'],
+              ['Regional Jam', 'Regional & Qualifiers'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -231,39 +294,26 @@ export function CalendarView() {
           ))}
         </div>
 
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <select
-            id="calendar-continent-filter"
-            className="select-control"
-            style={{ width: 'auto' }}
-            value={continent}
-            onChange={(e) => setContinent(e.target.value as 'All' | Continent)}
-          >
-            {CONTINENTS.map((c) => (
-              <option key={c} value={c}>
-                {c === 'All' ? 'All Regions' : c}
-              </option>
-            ))}
-          </select>
-
-          <button
-            id="calendar-going-toggle"
-            className={`chip ${onlyGoing ? 'active' : ''}`}
-            onClick={() => setOnlyGoing((v) => !v)}
-          >
-            My RSVPs ({rsvps.length})
-          </button>
-        </div>
+        <span
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.78rem',
+            color: 'var(--text-muted)',
+          }}
+        >
+          Showing {filteredEvents.length} battles
+        </span>
       </div>
 
       {groupedEvents.length === 0 ? (
         <div className="empty-state">
           <CalendarIcon size={36} />
-          <h3>No upcoming events match</h3>
-          <p>Try resetting the tier or continent filter, or submit a battle to the calendar.</p>
+          <h3>No upcoming battles match</h3>
+          <p>Try resetting your search, tier, or region filter, or submit a battle.</p>
           <button
             className="btn"
             onClick={() => {
+              setSearch('');
               setContinent('All');
               setTierFilter('all');
               setOnlyGoing(false);
@@ -295,76 +345,84 @@ export function CalendarView() {
                     <span className="date-tile-year">{dt.getUTCFullYear()}</span>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, minWidth: 0 }}>
-                    <EntityLogo
-                      logoUrl={ev.logoUrl}
+                  <div className="calendar-row-media">
+                    <SafeImage
+                      src={ev.image}
+                      alt={ev.title}
                       monogram={ev.logoMonogram}
-                      name={ev.title}
-                      size="md"
                     />
-                    <div style={{ minWidth: 0 }}>
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 8,
-                          marginBottom: 4,
-                          flexWrap: 'wrap',
-                        }}
-                      >
-                        <span className={`type-badge ${ev.type}`}>
-                          {ev.type === 'jam' ? 'Battle / Jam' : 'Cypher'}
+                    <span className="calendar-row-logo-badge">
+                      <EntityLogo
+                        logoUrl={ev.logoUrl}
+                        monogram={ev.logoMonogram}
+                        name={ev.title}
+                        size="sm"
+                      />
+                    </span>
+                  </div>
+
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        marginBottom: 4,
+                        flexWrap: 'wrap',
+                      }}
+                    >
+                      <span className={`type-badge ${ev.type}`}>
+                        {ev.type === 'jam' ? 'Battle / Jam' : 'Cypher'}
+                      </span>
+                      {ev.tier && (
+                        <span
+                          style={{
+                            fontSize: '0.74rem',
+                            color: 'var(--text-secondary)',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {ev.tier}
                         </span>
-                        {ev.tier && (
-                          <span
-                            style={{
-                              fontSize: '0.74rem',
-                              color: 'var(--text-secondary)',
-                              fontWeight: 600,
-                            }}
-                          >
-                            {ev.tier}
-                          </span>
-                        )}
-                      </div>
-                      <h3 style={{ fontSize: '1.1rem', marginBottom: 4 }}>{ev.title}</h3>
-                      <div
-                        style={{
-                          display: 'flex',
-                          gap: 14,
-                          flexWrap: 'wrap',
-                          fontSize: '0.84rem',
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                          <MapPin size={14} />
-                          {ev.venue ? `${ev.venue} · ` : ''}
-                          {ev.city}, {ev.country}
-                        </span>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                          <Users size={14} /> {ev.crew} · {ev.rsvpCount} going
-                        </span>
-                      </div>
-                      <div style={{ marginTop: 8 }}>
-                        <PublicLinksBar
-                          website={ev.website}
-                          registrationUrl={ev.registrationUrl}
-                          youtube={ev.youtube}
-                          instagram={ev.instagram}
-                          compact
-                        />
-                      </div>
-                      {ev.categories && ev.categories.length > 0 && (
-                        <div className="mini-pill-row" style={{ marginTop: 8 }}>
-                          {ev.categories.slice(0, 4).map((cat) => (
-                            <span key={cat} className="mini-pill">
-                              {cat}
-                            </span>
-                          ))}
-                        </div>
                       )}
                     </div>
+                    <h3 style={{ fontSize: '1.08rem', marginBottom: 4 }}>{ev.title}</h3>
+                    <div
+                      style={{
+                        display: 'flex',
+                        gap: 14,
+                        flexWrap: 'wrap',
+                        fontSize: '0.84rem',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                        <MapPin size={14} />
+                        {ev.venue ? `${ev.venue} · ` : ''}
+                        {ev.city}, {ev.country}
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                        <Users size={14} /> {ev.crew} · {ev.rsvpCount} going
+                      </span>
+                    </div>
+                    <div style={{ marginTop: 8 }}>
+                      <PublicLinksBar
+                        website={ev.website}
+                        registrationUrl={ev.registrationUrl}
+                        youtube={ev.youtube}
+                        instagram={ev.instagram}
+                        compact
+                      />
+                    </div>
+                    {ev.categories && ev.categories.length > 0 && (
+                      <div className="mini-pill-row" style={{ marginTop: 8 }}>
+                        {ev.categories.slice(0, 4).map((cat) => (
+                          <span key={cat} className="mini-pill">
+                            {cat}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div

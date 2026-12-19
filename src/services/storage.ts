@@ -14,7 +14,7 @@ const KEYS = {
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   accentColor: '#E84D24',
-  mapBasemap: 'dark',
+  mapBasemap: 'street',
 };
 
 function readJson<T>(key: string, fallback: T): T {

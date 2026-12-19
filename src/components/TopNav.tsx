@@ -6,6 +6,7 @@ import {
   Flame,
   Heart,
   Menu,
+  Music,
   Plus,
   Rss,
   Settings,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
 import type { NavView } from '../types';
+import { BreakAtlasLogo } from './BrandLogo';
 
 export function TopNav() {
   const {
@@ -29,9 +31,10 @@ export function TopNav() {
   } = useAtlas();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const upcomingCount = spots.filter((s) => Boolean(s.eventDate)).length;
+  const battlesCount = spots.filter((s) => Boolean(s.eventDate)).length;
+  const jamsCount = spots.filter((s) => s.type === 'jam').length;
+  const cyphersCount = spots.filter((s) => s.type === 'cypher').length;
   const trainingSpotCount = spots.filter((s) => s.type === 'spot').length;
-  const cypherCount = spots.filter((s) => s.type === 'cypher' || s.type === 'jam').length;
 
   const primaryNavItems: {
     id: NavView;
@@ -40,13 +43,27 @@ export function TopNav() {
     icon: typeof Compass;
     badge?: number | string;
   }[] = [
-    { id: 'explore', label: 'Explore', drawerLabel: 'Explore Map', icon: Compass },
+    { id: 'explore', label: 'Explore', drawerLabel: 'Explore Google Map', icon: Compass },
     {
       id: 'calendar',
       label: 'Battles',
       drawerLabel: 'Battles Calendar',
       icon: Calendar,
-      badge: upcomingCount,
+      badge: battlesCount,
+    },
+    {
+      id: 'jams',
+      label: 'Jams',
+      drawerLabel: 'Global Jams',
+      icon: Music,
+      badge: jamsCount,
+    },
+    {
+      id: 'cyphers',
+      label: 'Cyphers',
+      drawerLabel: 'Open Cyphers',
+      icon: Flame,
+      badge: cyphersCount,
     },
     {
       id: 'spots',
@@ -54,13 +71,6 @@ export function TopNav() {
       drawerLabel: 'Training Spots',
       icon: Dumbbell,
       badge: trainingSpotCount,
-    },
-    {
-      id: 'jams',
-      label: 'Cyphers',
-      drawerLabel: 'Jams & Cyphers',
-      icon: Flame,
-      badge: cypherCount,
     },
     {
       id: 'crews',
@@ -103,7 +113,7 @@ export function TopNav() {
   return (
     <>
       <header className="topnav">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="topnav-left">
           <button
             id="mobile-menu-toggle"
             className="mobile-menu-btn"
@@ -117,10 +127,9 @@ export function TopNav() {
             id="brand-home-btn"
             className="brand-btn"
             onClick={() => handleSelect('explore')}
+            title="Break Atlas — Worldwide Breaking Locator"
           >
-            <span className="brand-mark" aria-hidden="true">
-              <Compass size={19} strokeWidth={2.25} />
-            </span>
+            <BreakAtlasLogo size={34} />
             <span className="brand-text">
               <span className="brand-title">Break Atlas</span>
               <span className="brand-subtitle">Worldwide Breaking Locator</span>
@@ -138,7 +147,7 @@ export function TopNav() {
                 className={`nav-tab ${view === item.id ? 'active' : ''}`}
                 onClick={() => handleSelect(item.id)}
               >
-                <Icon size={15} />
+                <Icon size={14} />
                 <span>{item.label}</span>
                 {item.badge !== undefined && item.badge !== 0 && (
                   <span className="nav-badge">{item.badge}</span>
@@ -223,7 +232,10 @@ export function TopNav() {
         >
           <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="drawer-header">
-              <span className="brand-title">Break Atlas</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <BreakAtlasLogo size={28} />
+                <span className="brand-title">Break Atlas</span>
+              </div>
               <button
                 className="btn btn-ghost btn-icon"
                 aria-label="Close navigation menu"

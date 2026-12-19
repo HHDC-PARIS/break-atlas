@@ -1,37 +1,61 @@
 import type { Continent, Crew } from '../types';
+import { localLogo, localPhoto, resolveCityArms } from './media';
 
-export const DEFAULT_CREW_IMAGE =
-  'https://i.ytimg.com/vi/kdCrbnkRSJg/hqdefault.jpg';
+export const DEFAULT_CREW_IMAGE = localPhoto('battle-ruggeds');
 
-const fav = (domain: string) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+const DOMAIN_LOGO_MAP: Record<string, string> = {
+  '104.fr': '104',
+  'laplace-paris.com': 'laplace',
+  'thenotoriousibe.com': 'ibe',
+  'soulmavericks.com': 'soulmavericks',
+  'thelegitsblast.com': 'legitsblast',
+  'freestylesession.com': 'freestylesession',
+  'redbull.com': 'redbull',
+  'flying-steps.academy': 'flyingsteps',
+  'massivemonkees.com': 'massivemonkees',
+  'jbwkz.com': 'jabbawockeez',
+};
+
+const fav = (domain: string) => {
+  const slug = DOMAIN_LOGO_MAP[domain];
+  return slug ? localLogo(slug) : undefined;
+};
+
+const CREW_OFFICIAL_LOGOS: Record<string, string> = {
+  'Flying Steps': localLogo('flyingsteps'),
+  'Soul Mavericks': localLogo('soulmavericks'),
+  'Massive Monkees': localLogo('massivemonkees'),
+  'Jabbawockeez': localLogo('jabbawockeez'),
+  'Red Bull BC One All Stars': localLogo('redbull'),
+  'Hasta La Muerte (HLM)': localLogo('legitsblast'),
+};
 
 const PHOTOS = {
-  ruggeds: 'https://i.ytimg.com/vi/kdCrbnkRSJg/hqdefault.jpg',
-  jinjo: 'https://i.ytimg.com/vi/5X2uzjYALpc/hqdefault.jpg',
-  bcone: 'https://i.ytimg.com/vi/BP37MA4SIjU/hqdefault.jpg',
-  boty: 'https://i.ytimg.com/vi/jSZ9QB5Myw4/hqdefault.jpg',
-  btf: 'https://i.ytimg.com/vi/aWudCnn6VeY/hqdefault.jpg',
-  vagabonds: 'https://i.ytimg.com/vi/38PLexFgJF0/hqdefault.jpg',
-  rocksteady: 'https://i.ytimg.com/vi/fbaRZgnDV1s/hqdefault.jpg',
-  bodycarnival: 'https://i.ytimg.com/vi/1xJrNkIZ10c/hqdefault.jpg',
-  legits: 'https://i.ytimg.com/vi/EBR6ZNvbxP0/hqdefault.jpg',
-  ibe: 'https://i.ytimg.com/vi/PeCz_2koUOU/hqdefault.jpg',
-  monkees: 'https://i.ytimg.com/vi/7nX9cDBrjoA/hqdefault.jpg',
-  fss: 'https://i.ytimg.com/vi/Pa0SARJgYIk/hqdefault.jpg',
-  unbreakable: 'https://i.ytimg.com/vi/WjkuyyZDSR4/hqdefault.jpg',
-  taipei: 'https://i.ytimg.com/vi/3BHOC5IAhY4/hqdefault.jpg',
-  paris: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=960&q=80',
-  london: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=960&q=80',
-  berlin: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=960&q=80',
-  milan: 'https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=960&q=80',
-  tokyo: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=960&q=80',
-  seoul: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=960&q=80',
-  nyc: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=960&q=80',
-  saopaulo: 'https://images.unsplash.com/photo-1543059080-f9b1272213d5?auto=format&fit=crop&w=960&q=80',
-  capetown: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=960&q=80',
-  melbourne: 'https://images.unsplash.com/photo-1514395462725-fb4566210144?auto=format&fit=crop&w=960&q=80',
-  dance: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=960&q=80',
+  ruggeds: localPhoto('battle-ruggeds'),
+  jinjo: localPhoto('battle-jinjo'),
+  bcone: localPhoto('battle-bcone-2'),
+  boty: localPhoto('battle-boty'),
+  btf: localPhoto('battle-btf'),
+  vagabonds: localPhoto('battle-vagabonds'),
+  rocksteady: localPhoto('battle-rocksteady'),
+  bodycarnival: localPhoto('battle-bodycarnival'),
+  legits: localPhoto('battle-legits'),
+  ibe: localPhoto('battle-ibe-2'),
+  monkees: localPhoto('battle-monkees'),
+  fss: localPhoto('battle-fss'),
+  unbreakable: localPhoto('battle-unbreakable'),
+  taipei: localPhoto('battle-taipei'),
+  paris: localPhoto('city-paris'),
+  london: localPhoto('city-london'),
+  berlin: localPhoto('city-berlin'),
+  milan: localPhoto('city-milan'),
+  tokyo: localPhoto('city-tokyo'),
+  seoul: localPhoto('city-seoul'),
+  nyc: localPhoto('city-nyc'),
+  saopaulo: localPhoto('city-saopaulo'),
+  capetown: localPhoto('city-capetown'),
+  melbourne: localPhoto('city-melbourne'),
+  dance: localPhoto('spot-cypher'),
 } as const;
 
 type PhotoKey = keyof typeof PHOTOS;
@@ -2727,7 +2751,10 @@ export const CURATED_CREWS: Crew[] = CREW_SEEDS.map((seed, index) => {
     wikiUrl: extra?.wikiUrl,
     titles: seed.titles,
     image: PHOTOS[seed.photo],
-    logoUrl: seed.logoUrl,
+    logoUrl:
+      seed.logoUrl ||
+      CREW_OFFICIAL_LOGOS[seed.name] ||
+      resolveCityArms(seed.city, seed.country),
     logoMonogram: makeMonogram(seed.name),
   };
 });

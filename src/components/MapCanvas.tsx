@@ -5,25 +5,64 @@ import { Crosshair, Globe, Layers, Maximize2 } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
 import type { MapBasemap, Spot } from '../types';
 
-const ESRI_LAYERS: Record<
-  MapBasemap,
-  { base: string; labels?: string; attribution: string }
-> = {
-  dark: {
-    base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap',
-  },
-  street: {
-    base: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap',
-  },
-  satellite: {
-    base: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    labels:
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics',
-  },
-};
+/**
+ * Determine whether we should serve Google Maps tiles via our same-origin
+ * Vite proxy (/gmaps-tiles -> https://mt0.google.com) so strict preview
+ * iframes and CSP policies never block third-party map tiles.
+ */
+function shouldUseLocalTileProxy(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  if (
+    host.endsWith('.web.app') ||
+    host.endsWith('.firebaseapp.com') ||
+    host.endsWith('.github.io') ||
+    host.endsWith('.vercel.app') ||
+    host.endsWith('.netlify.app')
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function getGoogleTileConfig(basemap: MapBasemap, useProxy: boolean) {
+  const lyrs = basemap === 'satellite' ? 'y' : 'm';
+  const url = useProxy
+    ? `/gmaps-tiles/vt?lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=en`
+    : `https://mt{s}.google.com/vt/lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=en`;
+
+  return {
+    url,
+    subdomains: useProxy ? '' : '0123',
+    attribution:
+      basemap === 'satellite'
+        ? 'Map data &copy; Google Satellite Hybrid'
+        : 'Map data &copy; Google Maps',
+  };
+}
+
+/**
+ * Ultra-lightweight world landmass polygons rendered underneath map tiles
+ * as a zero-network safety net so continents are always visible even while tiles load.
+ */
+const WORLD_LANDMASS_POLYGONS: [number, number][][] = [
+  // North America
+  [[70,-165],[70,-140],[60,-138],[50,-125],[32,-117],[23,-109],[15,-92],[9,-80],[21,-87],[25,-80],[35,-75],[45,-60],[55,-55],[62,-75],[70,-95],[70,-165]],
+  // South America
+  [[10,-75],[10,-62],[0,-50],[-6,-35],[-23,-43],[-35,-55],[-54,-68],[-40,-73],[-18,-71],[-5,-81],[10,-75]],
+  // Europe
+  [[36,-9],[43,-9],[48,-4],[51,2],[55,8],[60,5],[70,20],[70,40],[55,40],[45,35],[41,28],[38,24],[41,16],[44,9],[40,0],[36,-9]],
+  // UK & Ireland
+  [[50,-6],[55,-6],[59,-3],[55,1],[51,1],[50,-6]],
+  // Africa
+  [[36,-6],[37,10],[32,32],[22,37],[12,44],[11,51],[-2,41],[-15,40],[-26,33],[-34,25],[-34,18],[-18,12],[-6,12],[4,9],[5,-8],[15,-17],[28,-13],[36,-6]],
+  // Asia
+  [[41,28],[45,39],[55,40],[70,40],[72,100],[66,170],[54,140],[43,135],[35,129],[31,122],[22,114],[10,106],[1,104],[16,97],[22,89],[8,77],[23,68],[25,57],[13,44],[30,35],[37,27],[41,28]],
+  // Japan
+  [[31,130],[35,137],[39,141],[44,145],[43,140],[37,136],[33,130],[31,130]],
+  // Oceania / Australia
+  [[-12,131],[-12,142],[-20,149],[-28,153],[-38,148],[-38,140],[-34,135],[-32,126],[-34,115],[-22,114],[-15,124],[-12,131]],
+];
 
 const PIN_COLOR: Record<Spot['type'], string> = {
   spot: '#2563EB',
@@ -44,6 +83,12 @@ const REGION_PRESETS: { label: string; center: [number, number]; zoom: number }[
   { label: 'Americas', center: [22, -82], zoom: 3 },
   { label: 'Africa', center: [-10, 20], zoom: 3 },
   { label: 'Oceania', center: [-31, 142], zoom: 4 },
+];
+
+const BASEMAP_OPTIONS: { id: MapBasemap; label: string }[] = [
+  { id: 'street', label: 'Google Road' },
+  { id: 'dark', label: 'Google Dark' },
+  { id: 'satellite', label: 'Satellite' },
 ];
 
 interface MapCanvasProps {
@@ -78,10 +123,9 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     isPickingRef.current = isPickingLocation;
   }, [isPickingLocation]);
 
-  const activeBasemap: MapBasemap =
-    settings.mapBasemap || (settings.theme === 'light' ? 'street' : 'dark');
+  const activeBasemap: MapBasemap = settings.mapBasemap || 'street';
 
-  // Initialize Leaflet map once
+  // Initialize Leaflet map once with vector landmass underlay + Google Maps tile pane
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -89,12 +133,27 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
       center: [48.2, 8.5],
       zoom: 4,
       minZoom: 2,
-      maxZoom: 18,
+      maxZoom: 19,
       zoomControl: false,
       worldCopyJump: true,
     });
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    // Subtle landmass silhouette underlay (rendered under tilePane)
+    const underlayPane = map.createPane('landmassUnderlay');
+    underlayPane.style.zIndex = '150';
+    underlayPane.style.pointerEvents = 'none';
+    WORLD_LANDMASS_POLYGONS.forEach((coords) => {
+      L.polygon(coords, {
+        pane: 'landmassUnderlay',
+        color: 'rgba(148, 163, 184, 0.3)',
+        weight: 1,
+        fillColor: 'rgba(148, 163, 184, 0.16)',
+        fillOpacity: 1,
+        interactive: false,
+      }).addTo(map);
+    });
 
     const baseGroup = L.layerGroup().addTo(map);
     const markersGroup = L.layerGroup().addTo(map);
@@ -109,7 +168,6 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     baseLayerGroupRef.current = baseGroup;
     markersLayerRef.current = markersGroup;
 
-    // Ensure crisp tile sizing right after mount & whenever container resizes
     const invalidate = () => map.invalidateSize({ animate: false });
     const t1 = window.setTimeout(invalidate, 120);
     const t2 = window.setTimeout(invalidate, 450);
@@ -129,24 +187,38 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Swap Esri basemap layers cleanly whenever basemap selection changes
+  // Load Google Maps tile layers (same-origin proxy in preview, direct mt0-3 in production)
   useEffect(() => {
     const group = baseLayerGroupRef.current;
     if (!group) return;
     group.clearLayers();
 
-    const cfg = ESRI_LAYERS[activeBasemap] || ESRI_LAYERS.dark;
-    L.tileLayer(cfg.base, {
-      attribution: cfg.attribution,
-      maxZoom: 18,
-    }).addTo(group);
+    const useProxy = shouldUseLocalTileProxy();
+    const cfg = getGoogleTileConfig(activeBasemap, useProxy);
 
-    if (cfg.labels) {
-      L.tileLayer(cfg.labels, {
-        maxZoom: 18,
-        opacity: 0.9,
-      }).addTo(group);
-    }
+    const primaryLayer = L.tileLayer(cfg.url, {
+      attribution: cfg.attribution,
+      maxZoom: 19,
+      ...(cfg.subdomains ? { subdomains: cfg.subdomains } : {}),
+    });
+
+    let fallbackAttached = false;
+    let errorCount = 0;
+    primaryLayer.on('tileerror', () => {
+      errorCount += 1;
+      if (errorCount >= 4 && !fallbackAttached) {
+        fallbackAttached = true;
+        const osmUrl = useProxy
+          ? '/osm-tiles/{z}/{x}/{y}.png'
+          : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+        L.tileLayer(osmUrl, {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 19,
+        }).addTo(group);
+      }
+    });
+
+    primaryLayer.addTo(group);
   }, [activeBasemap]);
 
   // Update cursor during location pick mode
@@ -156,7 +228,7 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     el.style.cursor = isPickingLocation ? 'crosshair' : '';
   }, [isPickingLocation]);
 
-  // Render interactive markers with rich card popups
+  // Render interactive markers with rich photo + logo/city-arms popups
   useEffect(() => {
     const group = markersLayerRef.current;
     if (!group) return;
@@ -175,27 +247,37 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
       });
 
       const marker = L.marker([spot.lat, spot.lng], { icon });
+      const gmapsLink = `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`;
+      const logoMarkup = spot.logoUrl
+        ? `<span class="map-popup-logo"><img src="${escapeAttr(spot.logoUrl)}" alt="" /></span>`
+        : '';
 
       const popupHtml = `
         <div class="map-popup-card">
           <div class="map-popup-media">
-            <img src="${escapeAttr(spot.image)}" alt="${escapeAttr(spot.title)}" referrerpolicy="no-referrer" />
+            <img src="${escapeAttr(spot.image)}" alt="${escapeAttr(spot.title)}" />
             <span class="map-popup-tag" style="background:${color}">${TYPE_LABEL[spot.type]}</span>
+            ${logoMarkup}
           </div>
           <div class="map-popup-body">
             <div class="map-popup-title">${escapeHtml(spot.title)}</div>
             <div class="map-popup-sub">${escapeHtml(spot.city)}, ${escapeHtml(spot.country)}</div>
             <div class="map-popup-time">${escapeHtml(spot.schedule)}</div>
-            <button type="button" class="map-popup-btn" data-open-spot="${escapeAttr(spot.id)}">
-              Open Details
-            </button>
+            <div class="map-popup-actions">
+              <button type="button" class="map-popup-btn" data-open-spot="${escapeAttr(spot.id)}">
+                Open Details
+              </button>
+              <a class="map-popup-gmaps" href="${escapeAttr(gmapsLink)}" target="_blank" rel="noreferrer" title="Open in Google Maps">
+                Google Maps
+              </a>
+            </div>
           </div>
         </div>
       `;
 
       marker.bindPopup(popupHtml, {
-        maxWidth: 260,
-        minWidth: 230,
+        maxWidth: 270,
+        minWidth: 240,
         autoPanPaddingTopLeft: L.point(20, 72),
         autoPanPaddingBottomRight: L.point(20, 48),
         className: 'ba-leaflet-popup',
@@ -262,25 +344,29 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     );
   };
 
-  const cycleBasemap = () => {
-    const order: MapBasemap[] = ['dark', 'street', 'satellite'];
-    const next = order[(order.indexOf(activeBasemap) + 1) % order.length];
+  const handleSelectBasemap = (next: MapBasemap) => {
     updateSettings({ mapBasemap: next });
     pushToast(
-      `Map view: ${next === 'dark' ? 'Dark Gray' : next === 'street' ? 'Street Map' : 'Satellite'}`,
+      `Google Maps: ${next === 'dark' ? 'Dark Mode' : next === 'street' ? 'Roadmap' : 'Satellite Hybrid'}`,
       'info'
     );
+  };
+
+  const cycleBasemap = () => {
+    const order: MapBasemap[] = ['street', 'dark', 'satellite'];
+    const next = order[(order.indexOf(activeBasemap) + 1) % order.length];
+    handleSelectBasemap(next);
   };
 
   return (
     <section
       className="map-stage"
       data-map-basemap={activeBasemap}
-      aria-label="Interactive world map"
+      aria-label="Interactive Google Maps Breaking Atlas"
     >
       {isPickingLocation && (
         <div className="pick-banner" role="status">
-          <span>Click anywhere on the map to set spot coordinates</span>
+          <span>Click anywhere on Google Maps to set spot coordinates</span>
           <button type="button" onClick={cancelLocationPick}>
             Cancel
           </button>
@@ -305,6 +391,20 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
 
       <div id="atlas-map" ref={containerRef} className="leaflet-host" />
 
+      {/* Explicit Google Maps Layer Switcher */}
+      <div className="map-basemap-switcher" role="group" aria-label="Google Maps style">
+        {BASEMAP_OPTIONS.map((opt) => (
+          <button
+            key={opt.id}
+            type="button"
+            className={`map-style-pill ${activeBasemap === opt.id ? 'active' : ''}`}
+            onClick={() => handleSelectBasemap(opt.id)}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+
       <div className="map-floating-controls">
         <button
           id="map-fit-btn"
@@ -327,8 +427,8 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
         <button
           id="map-basemap-btn"
           className="map-ctrl-btn"
-          title={`Basemap: ${activeBasemap} (click to switch Dark / Street / Satellite)`}
-          aria-label="Switch map basemap style"
+          title={`Google Maps style: ${activeBasemap} (click to cycle Road / Dark / Satellite)`}
+          aria-label="Cycle Google Maps style"
           onClick={cycleBasemap}
         >
           <Layers size={17} />

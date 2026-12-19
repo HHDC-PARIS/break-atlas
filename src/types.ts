@@ -14,6 +14,7 @@ export type NavView =
   | 'explore'
   | 'spots'
   | 'jams'
+  | 'cyphers'
   | 'calendar'
   | 'crews'
   | 'feed'
