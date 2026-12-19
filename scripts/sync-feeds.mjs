@@ -52,7 +52,7 @@ const SOURCES = [
     rssUrl: 'https://www.dancemogul.com/feed/',
     website: 'https://www.dancemogul.com/',
     instagram: '@dancemogulmagazine',
-    defaultImage: '/media/photos/spot-cypher.jpg',
+    defaultImage: '/media/photos/battle-cypher-nyc.jpg',
   },
   {
     key: 'laplace',
@@ -62,7 +62,7 @@ const SOURCES = [
     rssUrl: 'https://laplace-paris.com/feed/',
     website: 'https://laplace-paris.com/',
     instagram: '@laplacehiphop',
-    defaultImage: '/media/photos/city-paris-2.jpg',
+    defaultImage: '/media/photos/venue-chatelet-paris.jpg',
   },
   {
     key: 'undisputed',

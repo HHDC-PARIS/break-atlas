@@ -1,20 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="ba-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E84D24"/>
-      <stop offset="100%" stop-color="#C81E4B"/>
+    <linearGradient id="ba-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="100%" stop-color="#0C0A09"/>
+    </linearGradient>
+    <linearGradient id="ba-acc" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="55%" stop-color="#E84D24"/>
+      <stop offset="100%" stop-color="#E11D48"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#ba-bg)"/>
-  <!-- Cypher circle + world longitude ring -->
-  <circle cx="32" cy="32" r="21" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="4 4"/>
-  <path d="M16 42C22 46.5 42 46.5 48 42" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Stylized dynamic breaking freeze silhouette (handstand / Nike freeze) -->
-  <circle cx="30.5" cy="40.5" r="3.4" fill="#FFFFFF"/>
-  <path d="M29 36.5L32.5 29.5L43 19.5" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32.5 29.5L21 23L17.5 31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M29 36.5L23.5 47.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M32.5 34.5L43.5 36.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-  <!-- Map pin spark -->
-  <circle cx="45.5" cy="17.5" r="2.6" fill="#FDE047"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#ba-bg)" stroke="url(#ba-acc)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="22" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+  <text x="32" y="40.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="26" letter-spacing="-1.5">BA</text>
+  <rect x="17" y="46.5" width="30" height="3.2" rx="1.6" fill="url(#ba-acc)"/>
 </svg>

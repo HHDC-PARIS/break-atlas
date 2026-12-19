@@ -116,7 +116,7 @@ export function CyphersView() {
     <main className="page-shell">
       <div className="page-header">
         <div>
-          <h1>Open Cyphers</h1>
+          <h1>Cyphers</h1>
           <p className="page-subtitle">
             {cyphers.length} recurring open circles across {uniqueCountries} countries —
             pull up, exchange in the circle, and catch live street &amp; plaza sessions.

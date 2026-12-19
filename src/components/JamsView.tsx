@@ -92,7 +92,7 @@ export function JamsView() {
     <main className="page-shell">
       <div className="page-header">
         <div>
-          <h1>Global Jams</h1>
+          <h1>Jams</h1>
           <p className="page-subtitle">
             {jams.length} verified breaking jams, festivals &amp; championships across{' '}
             {uniqueCountries} countries — browse lineups, brackets, and RSVP.

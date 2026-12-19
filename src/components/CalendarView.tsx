@@ -100,7 +100,7 @@ export function CalendarView() {
     <main className="page-shell">
       <div className="page-header">
         <div>
-          <h1>Battles Calendar</h1>
+          <h1>Battles &amp; Jam Calendar</h1>
           <p className="page-subtitle">
             {allDatedEvents.length} verified 2026–2027 World Championships, International
             Majors &amp; Regional Battles sourced from and8.dance, WDSF, Red Bull, Undisputed

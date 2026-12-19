@@ -3,8 +3,8 @@ interface BreakAtlasLogoProps {
 }
 
 /**
- * Custom Break Atlas emblem: cypher ring + dynamic breaking freeze silhouette
- * replacing the generic compass icon.
+ * Clean geometric Break Atlas monogram emblem (bold "BA" wordmark inside a
+ * subtle vinyl/cypher ring — modern, sharp, no clip-art figures).
  */
 export function BreakAtlasLogo({ size = 34 }: BreakAtlasLogoProps) {
   return (
@@ -18,60 +18,35 @@ export function BreakAtlasLogo({ size = 34 }: BreakAtlasLogoProps) {
       className="brand-logo-svg"
     >
       <defs>
-        <linearGradient id="ba-brand-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F97316" />
-          <stop offset="52%" stopColor="#E84D24" />
-          <stop offset="100%" stopColor="#BE123C" />
+        <linearGradient id="ba-emblem-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1C1917" />
+          <stop offset="100%" stopColor="#0C0A09" />
+        </linearGradient>
+        <linearGradient id="ba-emblem-accent" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FB923C" />
+          <stop offset="55%" stopColor="#E84D24" />
+          <stop offset="100%" stopColor="#E11D48" />
         </linearGradient>
       </defs>
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ba-brand-grad)" />
-      {/* Cypher circle & floor arc */}
-      <circle
-        cx="32"
-        cy="32"
-        r="22.5"
-        stroke="#FFFFFF"
-        strokeOpacity="0.28"
-        strokeWidth="2"
-        strokeDasharray="4.5 4"
-      />
-      <path
-        d="M15 44C21.5 49 42.5 49 49 44"
-        stroke="#FFFFFF"
-        strokeOpacity="0.72"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      {/* Dynamic breaking freeze silhouette */}
-      <circle cx="30.5" cy="40.5" r="3.5" fill="#FFFFFF" />
-      <path
-        d="M29 36.5L32.8 29L43.5 18.8"
-        stroke="#FFFFFF"
-        strokeWidth="3.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M32.8 29L20.8 22.5L17 31.2"
-        stroke="#FFFFFF"
-        strokeWidth="3.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M29 36.5L23.5 47.8"
-        stroke="#FFFFFF"
-        strokeWidth="3.7"
-        strokeLinecap="round"
-      />
-      <path
-        d="M32.5 34.5L44 36.6"
-        stroke="#FFFFFF"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-      />
-      {/* Location spark */}
-      <circle cx="46.2" cy="16.8" r="2.8" fill="#FDE047" />
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#ba-emblem-bg)" stroke="url(#ba-emblem-accent)" strokeWidth="2.5" />
+      {/* Subtle vinyl / cypher groove arc */}
+      <circle cx="32" cy="32" r="22" stroke="#FFFFFF" strokeOpacity="0.1" strokeWidth="1.5" />
+      <path d="M14 48L50 16" stroke="url(#ba-emblem-accent)" strokeOpacity="0.22" strokeWidth="2" />
+      {/* Bold geometric B + A monogram */}
+      <text
+        x="32"
+        y="40.5"
+        textAnchor="middle"
+        fill="#FFFFFF"
+        fontFamily="Space Grotesk, Inter, system-ui, sans-serif"
+        fontWeight="800"
+        fontSize="26"
+        letterSpacing="-1.5"
+      >
+        BA
+      </text>
+      {/* Accent bar underline */}
+      <rect x="17" y="46.5" width="30" height="3.2" rx="1.6" fill="url(#ba-emblem-accent)" />
     </svg>
   );
 }

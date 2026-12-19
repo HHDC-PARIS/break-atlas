@@ -37,7 +37,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['wdsf', 'japan', 'world-series', 'january-2027'],
     description:
       'Season-opening 2027 WDSF Breaking for Gold World Series stop in Kyushu, bringing top Japanese and international B-Boys and B-Girls to Kurume City Plaza.',
-    image: localPhoto('battle-wdsf'),
+    image: localPhoto('battle-kurume-wdsf'),
     logoUrl: localLogo('wdsf'),
     logoMonogram: 'BFG',
     reviews: [],
@@ -69,7 +69,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['switzerland', 'concept-battle', 'and8', 'january-2027'],
     description:
       'Creative concept breaking jam in Zofingen spotlighting storytelling, musicality, and original sets across Swiss and Central European crews.',
-    image: localPhoto('city-zurich'),
+    image: localPhoto('battle-swissbreaking'),
     logoUrl: localLogo('and8'),
     logoMonogram: 'TAS',
     reviews: [],
@@ -101,7 +101,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['switzerland', 'youth', 'qualifier', 'january-2027'],
     description:
       'High-energy winter jam inside Trafo Baden combining next-generation Swiss youth qualifiers with open cypher rounds.',
-    image: localPhoto('battle-btf'),
+    image: localPhoto('battle-movementarena'),
     logoUrl: resolveCityArms('Baden', 'Switzerland'),
     logoMonogram: 'TMA',
     reviews: [],
@@ -133,7 +133,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['geneva', 'switzerland', 'antigel', 'february-2027'],
     description:
       'Geneva’s flagship winter battle weekend staged inside the monumental Bâtiment des Forces Motrices during Festival Antigel.',
-    image: localPhoto('battle-vagabonds'),
+    image: localPhoto('battle-swissbreaking'),
     logoUrl: resolveCityArms('Geneva', 'Switzerland'),
     logoMonogram: 'UMA',
     reviews: [],
@@ -166,7 +166,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['france', 'nantes', 'battle-opsession', 'february-2027'],
     description:
       'One of Europe’s most respected hip-hop dance festivals featuring Battle Opsession, legendary 3v3 Breaking, Top Rock, and non-stop jams at Le Lieu Unique.',
-    image: localPhoto('battle-btf'),
+    image: localPhoto('battle-hipopsession'),
     logoUrl: resolveCityArms('Nantes', 'France'),
     logoMonogram: 'HOP',
     reviews: [],
@@ -198,7 +198,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['denmark', 'copenhagen', 'floor-wars', '3v3'],
     description:
       'Scandinavia’s iconic 3v3 international breaking championship inside Copenhagen’s historic VEGA ballroom with global qualifiers.',
-    image: localPhoto('city-copenhagen'),
+    image: localPhoto('battle-floorwars'),
     logoUrl: localLogo('floorwars'),
     logoMonogram: 'FLW',
     reviews: [],
@@ -230,7 +230,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['paris', 'france', 'battle-pro', 'march-2027'],
     description:
       'Iconic French breaking institution famous for its Baby Battle (-12), B-Girl 1v1, and heavyweight international crew battles.',
-    image: localPhoto('city-paris'),
+    image: localPhoto('battle-battlepro'),
     logoUrl: resolveCityArms('Paris', 'France'),
     logoMonogram: 'BPR',
     reviews: [],
@@ -262,7 +262,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['italy', 'trieste', 'and8', 'march-2027'],
     description:
       'Cross-border Adriatic breaking battle in Trieste attracting breakers from Northern Italy, Slovenia, and Croatia with official and8.dance live brackets.',
-    image: localPhoto('city-milan'),
+    image: localPhoto('battle-checkthestyle'),
     logoUrl: resolveCityArms('Trieste', 'Italy'),
     logoMonogram: 'BBB',
     reviews: [],
@@ -294,7 +294,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['paris', 'juste-debout', 'bercy', 'world-final'],
     description:
       'World-famous 2v2 street dance championship filling Accor Arena Paris with 15,000+ fans and week-long breaking & all-styles cyphers across the city.',
-    image: localPhoto('city-paris-2'),
+    image: localPhoto('battle-battlepro'),
     logoUrl: localLogo('justedebout'),
     logoMonogram: 'JDB',
     reviews: [],
@@ -326,7 +326,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['japan', 'kyoto', 'undisputed', 'qualifier'],
     description:
       'Japanese leg of the FUJIFILM instax™ Undisputed Masters series inside Kyoto’s landmark KBS Hall, awarding direct tickets to the São Paulo World Final.',
-    image: localPhoto('battle-bodycarnival'),
+    image: localPhoto('battle-undisputed-kyoto'),
     logoUrl: localLogo('undisputed'),
     logoMonogram: 'UMK',
     reviews: [],
@@ -358,7 +358,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['usa', 'texas', 'austin', 'bboy-city'],
     description:
       'America’s longest-running breaking jam (est. 1994), uniting Texas legends, Mexican crews, and international heavyweights in downtown Austin.',
-    image: localPhoto('battle-fss'),
+    image: localPhoto('battle-bboycity-austin'),
     logoUrl: resolveCityArms('Austin', 'USA'),
     logoMonogram: 'BBC',
     reviews: [],
@@ -390,7 +390,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['houston', 'usa', 'havikoro', 'april-2027'],
     description:
       'Founded by Moy Rivas and Havikoro, Break Free Worldwide brings international battles, youth mentorship, and deep Southern cyphers to Houston.',
-    image: localPhoto('battle-monkees'),
+    image: localPhoto('battle-breakfree'),
     logoUrl: localLogo('breakfree'),
     logoMonogram: 'BFW',
     reviews: [],
@@ -422,7 +422,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['cyprus', 'mediterranean', 'and8', 'may-2027'],
     description:
       '11th anniversary Mediterranean breaking festival in Larnaca combining beachside cyphers, workshops, and international and8.dance knockout brackets.',
-    image: localPhoto('city-med'),
+    image: localPhoto('battle-southbreak'),
     logoUrl: resolveCityArms('Larnaca', 'Cyprus'),
     logoMonogram: 'NSB',
     reviews: [],
@@ -430,34 +430,34 @@ export const EXPANDED_SPOTS: Spot[] = [
     source: 'curated',
   },
   {
-    id: 'nl-eindhoven-world-breaking-classic-2027',
-    title: 'World Breaking Classic 2027',
+    id: 'fr-paris-battle-bad-2027',
+    title: 'Battle Bad International 2027',
     type: 'jam',
     continent: 'Europe',
-    country: 'Netherlands',
-    city: 'Eindhoven',
-    venue: 'Klokgebouw Strijp-S',
-    transit: 'NS Eindhoven Strijp-S (3 min walk)',
-    lat: 51.4487,
-    lng: 5.4567,
-    schedule: 'May 15–16, 2027 · 2v2 World Championship',
+    country: 'France',
+    city: 'Paris / La Courneuve',
+    venue: 'Espace Jean Houdremont',
+    transit: 'RER B · La Courneuve – Aubervilliers',
+    lat: 48.9255,
+    lng: 2.3886,
+    schedule: 'May 15, 2027 · International 1v1 & Crew Breaking Battle',
     eventDate: '2027-05-15T12:00:00Z',
-    crew: 'World Breaking Classic / The Ruggeds',
-    instagram: '@worldbreakingclassic',
-    website: 'https://worldbreakingclassic.com/',
+    crew: 'Bad Trip Crew / Battle Bad',
+    instagram: '@battlebadofficial',
+    website: 'https://and8.dance/en/events',
     youtube: 'https://www.youtube.com/@WorldBreakingClassic',
-    registrationUrl: 'https://worldbreakingclassic.com/',
-    sourceUrl: 'https://worldbreakingclassic.com/',
+    registrationUrl: 'https://and8.dance/en/events',
+    sourceUrl: 'https://and8.dance/en/events',
     floorType: 'Industrial arena center stage Marley',
     entryFee: 'Festival ticket / Open qualifier',
     categories: ['2v2 World Final', '2v2 Open Qualifier', 'Cypher Battles'],
     tier: 'World Championship',
     tags: ['netherlands', 'eindhoven', 'wbc', '2v2'],
     description:
-      'The world’s premier 2v2 breaking championship at Eindhoven’s legendary Klokgebouw, pairing invited dream duos against open-qualifier underdogs.',
-    image: localPhoto('battle-ruggeds'),
-    logoUrl: localLogo('worldbreakingclassic'),
-    logoMonogram: 'WBC',
+      'One of Greater Paris’s premier international breaking battles bringing top B-Boys, B-Girls, and crews from across Europe to La Courneuve.',
+    image: localPhoto('battle-worldbreakingclassic'),
+    logoUrl: resolveCityArms('Paris', 'France'),
+    logoMonogram: 'BBD',
     reviews: [],
     rsvpCount: 118,
     source: 'curated',
@@ -487,7 +487,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['switzerland', 'aarau', 'qualifier', 'may-2027'],
     description:
       'Official spring qualifier inside Alte Reithalle Aarau awarding direct spots into September’s Augusta Raurica Roman Amphitheatre main event.',
-    image: localPhoto('city-zurich'),
+    image: localPhoto('battle-movementarena'),
     logoUrl: resolveCityArms('Aarau', 'Switzerland'),
     logoMonogram: 'MAQ',
     reviews: [],
@@ -519,7 +519,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['germany', 'ruhr-games', 'and8', 'free'],
     description:
       'Massive open-air breaking battles set against the illuminated blast furnaces of Landschaftspark Duisburg-Nord, free for spectators.',
-    image: localPhoto('city-berlin'),
+    image: localPhoto('battle-ruhrgames'),
     logoUrl: localLogo('ruhrgames'),
     logoMonogram: 'RHG',
     reviews: [],
@@ -551,7 +551,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['germany', 'hamburg', 'and8', 'june-2027'],
     description:
       'Three days of battles, workshops, and packed club cyphers at Hamburg’s legendary Große Freiheit 36.',
-    image: localPhoto('city-hamburg'),
+    image: localPhoto('battle-dna-hamburg'),
     logoUrl: resolveCityArms('Hamburg', 'Germany'),
     logoMonogram: 'DNA',
     reviews: [],
@@ -583,7 +583,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['switzerland', 'camp', 'and8', 'june-2027'],
     description:
       'Six-day riverside dance camp and international breaking festival on the historic Attisholz factory grounds along the Aare river.',
-    image: localPhoto('battle-ibe-2'),
+    image: localPhoto('battle-movementarena'),
     logoUrl: resolveCityArms('Solothurn', 'Switzerland'),
     logoMonogram: 'FYF',
     reviews: [],
@@ -615,7 +615,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['greece', 'crete', 'anniversary', 'july-2027'],
     description:
       'Beloved Greek summer jam celebrating 11 years at Chania’s Old Venetian Harbor with sunset cyphers and international guest judges.',
-    image: localPhoto('city-athens'),
+    image: localPhoto('battle-southbreak'),
     logoUrl: resolveCityArms('Chania', 'Greece'),
     logoMonogram: 'SBJ',
     reviews: [],
@@ -647,7 +647,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['hungary', 'budapest', 'silverback', 'udef'],
     description:
       'Major European Pro Breaking Tour stop in central Budapest pairing Silverback’s global prize structure with Cypher Town’s legendary street circles.',
-    image: localPhoto('city-budapest'),
+    image: localPhoto('battle-silverback'),
     logoUrl: localLogo('silverback'),
     logoMonogram: 'SBK',
     reviews: [],
@@ -679,7 +679,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['portugal', 'porto', 'world-battle', 'and8'],
     description:
       'One of the biggest breaking festivals on earth — 70+ nations converging on Porto’s Super Bock Arena for three days of battles, workshops, and Atlantic summer cyphers.',
-    image: localPhoto('battle-legits'),
+    image: localPhoto('battle-outbreak'),
     logoUrl: resolveCityArms('Porto', 'Portugal'),
     logoMonogram: 'TWB',
     reviews: [],
@@ -711,7 +711,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['switzerland', 'basel', 'amphitheatre', 'september-2027'],
     description:
       'One of Europe’s most visually iconic breaking battles — staged inside the 2,000-year-old Roman Amphitheatre of Augusta Raurica outside Basel.',
-    image: localPhoto('battle-outbreak'),
+    image: localPhoto('battle-movementarena'),
     logoUrl: resolveCityArms('Basel', 'Switzerland'),
     logoMonogram: 'ARENA',
     reviews: [],
@@ -743,7 +743,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['korea', 'seoul', 'crew-battle', 'september-2027'],
     description:
       'Premier Korean international breaking weekend gathering Asia’s sharpest powermove and crew-routine squads in Seoul Olympic Park.',
-    image: localPhoto('battle-jinjo'),
+    image: localPhoto('battle-r16-seoul'),
     logoUrl: resolveCityArms('Seoul', 'South Korea'),
     logoMonogram: 'SIB',
     reviews: [],
@@ -776,7 +776,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['red-bull', 'london', 'world-final', 'november-2027'],
     description:
       'Red Bull’s global crowd-voted street dance championship returns to London with a full week of breaking, hip-hop, and all-styles cyphers.',
-    image: localPhoto('battle-bcone'),
+    image: localPhoto('battle-redbull-dys'),
     logoUrl: localLogo('redbull'),
     logoMonogram: 'RBD',
     reviews: [],
@@ -807,7 +807,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'covered', 'outdoor', 'osaka', 'mirrors'],
     description:
       'Japan’s most legendary free breaking practice ground — home to Mortal Combat and generations of Kansai powermovers and footwork specialists.',
-    image: localPhoto('city-osaka'),
+    image: localPhoto('venue-ocat-osaka'),
     logoUrl: resolveCityArms('Osaka', 'Japan'),
     logoMonogram: 'OCAT',
     reviews: [],
@@ -833,7 +833,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'night', 'outdoor', 'covered', 'tokyo'],
     description:
       'Classic Tokyo midnight-to-first-train breaking practice along smooth station walkways with reflective storefront windows and portable speakers.',
-    image: localPhoto('city-tokyo'),
+    image: localPhoto('battle-cypher-tokyo'),
     logoUrl: resolveCityArms('Tokyo', 'Japan'),
     logoMonogram: 'TKY',
     reviews: [],
@@ -859,7 +859,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'linoleum', 'seoul'],
     description:
       'Renowned Seoul practice circuit pairing university breaking club floors with T.I.P. Crew’s historic studio space in Hongdae.',
-    image: localPhoto('city-seoul'),
+    image: localPhoto('crew-gamblerz'),
     logoUrl: resolveCityArms('Seoul', 'South Korea'),
     logoMonogram: 'TIP',
     reviews: [],
@@ -886,7 +886,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'hardwood', 'london'],
     description:
       'Iconic Central London dance institution hosting breaking fundamentals, powermove labs, and visiting international crew sessions since 1979.',
-    image: localPhoto('city-london'),
+    image: localPhoto('crew-soulmavericks'),
     logoUrl: localLogo('pineapple'),
     logoMonogram: 'PDS',
     reviews: [],
@@ -912,7 +912,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'indoor', 'studio', 'uk'],
     description:
       'Welcoming North West England open breaking session welcoming visiting B-Boys and B-Girls with full mirrors and heavy breakbeats.',
-    image: localPhoto('spot-studio'),
+    image: localPhoto('crew-soulmavericks'),
     logoUrl: resolveCityArms('Liverpool', 'United Kingdom'),
     logoMonogram: 'LWD',
     reviews: [],
@@ -938,7 +938,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'indoor', 'linoleum', 'california'],
     description:
       'Legendary Southern California grassroots hip-hop cultural hub offering free weekly breaking sessions, DJ workshops, and cypher mentorship.',
-    image: localPhoto('city-la'),
+    image: localPhoto('crew-squadron'),
     logoUrl: resolveCityArms('Los Angeles', 'USA'),
     logoMonogram: 'HCC',
     reviews: [],
@@ -965,7 +965,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'linoleum', 'houston'],
     description:
       'Purpose-built breaking academy and community training floor founded by B-Boy Moy, hosting daily drills, crew rehearsals, and visiting jams.',
-    image: localPhoto('spot-studio'),
+    image: localPhoto('battle-breakfree'),
     logoUrl: localLogo('breakfree'),
     logoMonogram: 'BFH',
     reviews: [],
@@ -992,7 +992,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'linoleum', 'denver'],
     description:
       'Dedicated Rocky Mountain breaking training center equipped with full mirrors, powermove mats, DJ booth, and all-ages open practice.',
-    image: localPhoto('spot-studio'),
+    image: localPhoto('crew-skillmethodz'),
     logoUrl: localLogo('bboyfactory'),
     logoMonogram: 'BBF',
     reviews: [],
@@ -1019,7 +1019,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'hardwood', 'sandiego'],
     description:
       'Long-standing San Diego hip-hop dance hub welcoming West Coast crews, freestyle footwork drills, and pre-Freestyle Session practice.',
-    image: localPhoto('city-la'),
+    image: localPhoto('crew-supercr3w'),
     logoUrl: localLogo('cultureshock'),
     logoMonogram: 'CSD',
     reviews: [],
@@ -1046,7 +1046,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['indoor', 'studio', 'hardwood', 'toronto'],
     description:
       'Toronto’s beating heart for breaking practice — combining Underground Dance Centre’s pro rooms with historic downtown university sessions.',
-    image: localPhoto('city-toronto'),
+    image: localPhoto('venue-harbourfront-toronto'),
     logoUrl: localLogo('undergrounddance'),
     logoMonogram: 'UDC',
     reviews: [],
@@ -1073,7 +1073,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'covered', 'outdoor', 'vancouver'],
     description:
       'Vancouver’s iconic rain-proof glass-domed downtown practice plaza — home ground of Now or Never Crew and Canadian Olympic gold medalist Phil Wizard.',
-    image: localPhoto('city-vancouver'),
+    image: localPhoto('venue-robsonsquare-vancouver'),
     logoUrl: localLogo('robsonsquare'),
     logoMonogram: 'RBS',
     reviews: [],
@@ -1100,7 +1100,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'covered', 'outdoor', 'vienna'],
     description:
       'Vienna’s cultural courtyard landmark where Austrian crews gather under the arcades for afternoon footwork drills and evening cyphers.',
-    image: localPhoto('city-vienna'),
+    image: localPhoto('venue-mqw-vienna'),
     logoUrl: localLogo('mqw'),
     logoMonogram: 'MQW',
     reviews: [],
@@ -1127,7 +1127,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'indoor', 'studio', 'stockholm'],
     description:
       'Sweden’s legendary youth culture and hip-hop center featuring dedicated breaking studios, skatepark energy, and regular Scandinavian jams.',
-    image: localPhoto('city-stockholm'),
+    image: localPhoto('venue-fryshuset-stockholm'),
     logoUrl: localLogo('fryshuset'),
     logoMonogram: 'FRY',
     reviews: [],
@@ -1154,7 +1154,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'covered', 'outdoor', 'madrid'],
     description:
       'Expansive contemporary arts complex along the Manzanares river where Madrid’s breaking, popping, and all-styles dancers train daily under shaded pavilions.',
-    image: localPhoto('city-madrid'),
+    image: localPhoto('venue-matadero-madrid'),
     logoUrl: resolveCityArms('Madrid', 'Spain'),
     logoMonogram: 'MAT',
     reviews: [],
@@ -1180,7 +1180,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'covered', 'prague'],
     description:
       'Central Prague’s favorite modernist plaza right next to the National Theatre — smooth granite tiles and welcoming Czech breaking sessions.',
-    image: localPhoto('city-prague'),
+    image: localPhoto('venue-narodni-prague'),
     logoUrl: resolveCityArms('Prague', 'Czech Republic'),
     logoMonogram: 'PRG',
     reviews: [],
@@ -1237,7 +1237,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'street', 'paris'],
     description:
       'High-energy open-air Paris cyphers right on the République esplanade alongside skaters, DJs, and visiting international breakers.',
-    image: localPhoto('city-paris-3'),
+    image: localPhoto('venue-republique-paris'),
     logoUrl: resolveCityArms('Paris', 'France'),
     logoMonogram: 'REP',
     reviews: [],
@@ -1263,7 +1263,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'street', 'nyc', 'heritage'],
     description:
       'Pure hip-hop roots cyphers celebrating the birthplace of breaking in the Bronx alongside iconic weekend circles at Union Square.',
-    image: localPhoto('battle-rocksteady'),
+    image: localPhoto('battle-cypher-nyc'),
     logoUrl: resolveCityArms('New York', 'USA'),
     logoMonogram: 'BX',
     reviews: [],
@@ -1289,7 +1289,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'chicago'],
     description:
       'Midwest footwork heritage alive in downtown Chicago — open circles fueled by raw breakbeats, house, and Chicago footwork.',
-    image: localPhoto('city-chicago'),
+    image: localPhoto('venue-millennium-chicago'),
     logoUrl: resolveCityArms('Chicago', 'USA'),
     logoMonogram: 'CHI',
     reviews: [],
@@ -1315,7 +1315,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'toronto'],
     description:
       'Vibrant lakeside weekend cyphers uniting Toronto’s multi-generational breaking crews with live boombox sets.',
-    image: localPhoto('city-toronto'),
+    image: localPhoto('venue-harbourfront-toronto'),
     logoUrl: resolveCityArms('Toronto', 'Canada'),
     logoMonogram: 'YYZ',
     reviews: [],
@@ -1341,7 +1341,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'amsterdam'],
     description:
       'Dutch breaking creativity on full display every sunny weekend at Museumplein with open call-outs and traveling European crews.',
-    image: localPhoto('city-amsterdam'),
+    image: localPhoto('venue-museumplein-amsterdam'),
     logoUrl: resolveCityArms('Amsterdam', 'Netherlands'),
     logoMonogram: 'AMS',
     reviews: [],
@@ -1393,7 +1393,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'argentina'],
     description:
       'Buenos Aires’s beating hip-hop plaza where B-Boys, B-Girls, beatboxers, and freestyle MCs keep the circle burning every weekend.',
-    image: localPhoto('city-buenosaires'),
+    image: localPhoto('venue-recoleta-ba'),
     logoUrl: resolveCityArms('Buenos Aires', 'Argentina'),
     logoMonogram: 'BUE',
     reviews: [],
@@ -1419,7 +1419,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'night-cypher', 'mexico'],
     description:
       'One of Latin America’s biggest street breaking circles — massive smooth stone esplanade beneath the Monumento a la Revolución.',
-    image: localPhoto('city-mexicocity'),
+    image: localPhoto('venue-revolucion-cdmx'),
     logoUrl: resolveCityArms('Mexico City', 'Mexico'),
     logoMonogram: 'CDMX',
     reviews: [],
@@ -1445,7 +1445,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'covered', 'night-cypher', 'taipei'],
     description:
       'Every single evening dozens of Taiwanese crews pack the sheltered corridors of Sun Yat-sen Memorial Hall for nonstop drills and cyphers.',
-    image: localPhoto('battle-taipei'),
+    image: localPhoto('venue-sunyatsen-taipei'),
     logoUrl: resolveCityArms('Taipei', 'Taiwan'),
     logoMonogram: 'TPE',
     reviews: [],
@@ -1471,7 +1471,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'street', 'sydney'],
     description:
       'Harbor-city breaking circles bringing together Sydney’s battle crews, powermovers, and touring Asia-Pacific breakers.',
-    image: localPhoto('city-sydney'),
+    image: localPhoto('venue-sydney-townhall'),
     logoUrl: resolveCityArms('Sydney', 'Australia'),
     logoMonogram: 'SYD',
     reviews: [],
@@ -1497,7 +1497,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'south-africa'],
     description:
       'High-altitude Johannesburg breaking cyphers uniting Gauteng crews with raw funk, kwaito-infused grooves, and fierce 1v1 call-outs.',
-    image: localPhoto('city-capetown'),
+    image: localPhoto('battle-cypher-africa'),
     logoUrl: resolveCityArms('Johannesburg', 'South Africa'),
     logoMonogram: 'JHB',
     reviews: [],
@@ -1524,7 +1524,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'street', 'ghana', 'africa'],
     description:
       'West Africa’s fastest-growing open breaking circle led by Afrobreak Concepts, blending classic breakbeats with Afrobeat percussion.',
-    image: localPhoto('spot-cypher'),
+    image: localPhoto('battle-cypher-africa'),
     logoUrl: resolveCityArms('Accra', 'Ghana'),
     logoMonogram: 'ACC',
     reviews: [],
@@ -1550,7 +1550,7 @@ export const EXPANDED_SPOTS: Spot[] = [
     tags: ['free', 'outdoor', 'plaza', 'poland'],
     description:
       'Polish breaking power on display along the Vistula boulevards and Palace of Culture terrace with intense crew call-outs.',
-    image: localPhoto('battle-unbreakable'),
+    image: localPhoto('venue-palace-warsaw'),
     logoUrl: resolveCityArms('Warsaw', 'Poland'),
     logoMonogram: 'WAW',
     reviews: [],

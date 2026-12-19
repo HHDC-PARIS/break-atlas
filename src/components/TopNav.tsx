@@ -43,25 +43,25 @@ export function TopNav() {
     icon: typeof Compass;
     badge?: number | string;
   }[] = [
-    { id: 'explore', label: 'Explore', drawerLabel: 'Explore Google Map', icon: Compass },
+    { id: 'explore', label: 'Explore', drawerLabel: 'Explore Atlas', icon: Compass },
     {
       id: 'calendar',
       label: 'Battles',
-      drawerLabel: 'Battles Calendar',
+      drawerLabel: 'Battles',
       icon: Calendar,
       badge: battlesCount,
     },
     {
       id: 'jams',
       label: 'Jams',
-      drawerLabel: 'Global Jams',
+      drawerLabel: 'Jams',
       icon: Music,
       badge: jamsCount,
     },
     {
       id: 'cyphers',
       label: 'Cyphers',
-      drawerLabel: 'Open Cyphers',
+      drawerLabel: 'Cyphers',
       icon: Flame,
       badge: cyphersCount,
     },
@@ -75,7 +75,7 @@ export function TopNav() {
     {
       id: 'crews',
       label: 'Crews',
-      drawerLabel: 'Crews Directory',
+      drawerLabel: 'Crews',
       icon: Users,
       badge: crews.length,
     },
