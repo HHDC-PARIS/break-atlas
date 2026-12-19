@@ -2741,56 +2741,52 @@ a {
 }
 
 /* --- RESPONSIVE --- */
-@media (max-width: 1360px) {
-  .brand-subtitle {
-    display: none;
-  }
-}
-
-/* Keep the menu bar ALWAYS visible in split preview panes & tablets (no vanishing nav!) */
-@media (max-width: 1140px) {
-  :root {
-    --header-h: 104px;
-  }
-
+/* Compact single-row bar between 960px and 1260px: keeps Worldwide Breaking Locator + all 7 tabs on ONE line with NO hamburger */
+@media (max-width: 1260px) {
   .topnav {
-    height: auto;
-    min-height: var(--header-h);
-    flex-wrap: wrap;
-    row-gap: 6px;
-    padding: 8px 14px 7px;
+    gap: 8px;
+    padding: 0 12px;
   }
 
-  .topnav-left {
-    order: 1;
+  .brand-title {
+    font-size: 0.98rem;
   }
 
-  .nav-actions {
-    order: 2;
+  .brand-subtitle {
+    font-size: 0.62rem;
   }
 
-  .nav-links {
-    order: 3;
-    width: 100%;
-    display: flex;
-    align-items: center;
+  .nav-tab {
+    padding: 6px 7px;
+    font-size: 0.78rem;
     gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-top: 6px;
-    border-top: 1px solid var(--border);
   }
 
-  .nav-links::-webkit-scrollbar {
+  .nav-tab .nav-badge {
     display: none;
-  }
-
-  .mobile-menu-btn {
-    display: inline-flex;
   }
 }
 
+/* Tighter single-row bar for 680px–959px split preview panes: still ONE row, NO hamburger, Worldwide Breaking Locator visible */
 @media (max-width: 960px) {
+  .topnav {
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .nav-tab svg {
+    display: none;
+  }
+
+  .nav-tab {
+    padding: 5px 6px;
+    font-size: 0.74rem;
+  }
+
+  .add-spot-label {
+    display: none;
+  }
+
   .map-legend {
     display: none;
   }
@@ -2820,6 +2816,17 @@ a {
 
   .calendar-row-actions {
     grid-column: 1 / -1;
+  }
+}
+
+/* Narrow mobile phones (< 680px): collapse nav links into drawer */
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
   }
 }
 

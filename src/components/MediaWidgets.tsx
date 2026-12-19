@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookOpen, Globe, Ticket } from 'lucide-react';
+import { resolveMediaUrl } from '../data/media';
 
 interface SafeImageProps {
   src: string;
@@ -10,11 +11,12 @@ interface SafeImageProps {
 
 /**
  * Displays a real venue/event/crew photo with a clean typographic fallback
- * if an external host is temporarily unreachable.
+ * if an image cannot be loaded.
  */
 export function SafeImage({ src, alt, className = '', monogram }: SafeImageProps) {
+  const resolved = resolveMediaUrl(src);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const failed = !src || failedSrc === src;
+  const failed = !resolved || failedSrc === resolved;
 
   if (failed) {
     const label =
@@ -34,12 +36,11 @@ export function SafeImage({ src, alt, className = '', monogram }: SafeImageProps
 
   return (
     <img
-      src={src}
+      src={resolved}
       alt={alt}
       className={className}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={() => setFailedSrc(src)}
+      decoding="async"
+      onError={() => setFailedSrc(resolved)}
     />
   );
 }
@@ -60,8 +61,9 @@ export function EntityLogo({
   name,
   size = 'md',
 }: EntityLogoProps) {
+  const resolved = resolveMediaUrl(logoUrl);
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
-  const showImage = Boolean(logoUrl && failedLogo !== logoUrl);
+  const showImage = Boolean(resolved && failedLogo !== resolved);
 
   const initials =
     monogram ||
@@ -82,11 +84,10 @@ export function EntityLogo({
     >
       {showImage ? (
         <img
-          src={logoUrl}
+          src={resolved}
           alt=""
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => setFailedLogo(logoUrl || null)}
+          decoding="async"
+          onError={() => setFailedLogo(resolved)}
         />
       ) : (
         <span className="entity-logo-mono">{initials}</span>

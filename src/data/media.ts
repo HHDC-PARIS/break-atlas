@@ -4,16 +4,28 @@
  * event footage, venue/city photography, official logos, and municipal coats of arms.
  */
 
+/**
+ * Normalizes local media paths to relative URLs (e.g. "media/photos/...")
+ * so they resolve reliably both at root "/" and behind subpath preview proxies.
+ */
+export function resolveMediaUrl(url?: string): string {
+  if (!url) return '';
+  if (url.startsWith('/media/')) {
+    return url.slice(1);
+  }
+  return url;
+}
+
 export function localPhoto(slug: string): string {
-  return `/media/photos/${slug}.jpg`;
+  return `media/photos/${slug}.jpg`;
 }
 
 export function localLogo(slug: string): string {
-  return `/media/logos/${slug}.png`;
+  return `media/logos/${slug}.png`;
 }
 
 export function localArms(slug: string): string {
-  return `/media/arms/${slug}.png`;
+  return `media/arms/${slug}.png`;
 }
 
 const CITY_ARMS_MAP: Record<string, string> = {

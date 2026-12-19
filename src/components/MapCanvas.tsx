@@ -3,12 +3,13 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, Globe, Layers, Maximize2 } from 'lucide-react';
 import { useAtlas } from '../context/atlasContext';
+import { resolveMediaUrl } from '../data/media';
 import type { MapBasemap, Spot } from '../types';
 
 /**
- * Determine whether we should serve Google Maps tiles via our same-origin
- * Vite proxy (/gmaps-tiles -> https://mt0.google.com) so strict preview
- * iframes and CSP policies never block third-party map tiles.
+ * Determine whether to load tiles through our relative Vite same-origin proxy
+ * ("gmaps-tiles/..." -> https://mt0.google.com) so strict preview iframes and
+ * subpath proxies never block or 404 map tiles.
  */
 function shouldUseLocalTileProxy(): boolean {
   if (typeof window === 'undefined') return false;
@@ -27,12 +28,14 @@ function shouldUseLocalTileProxy(): boolean {
 
 function getGoogleTileConfig(basemap: MapBasemap, useProxy: boolean) {
   const lyrs = basemap === 'satellite' ? 'y' : 'm';
+  // Relative URL (no leading "/") works at root "/" AND behind any subpath preview proxy
   const url = useProxy
-    ? `/gmaps-tiles/vt?lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=en`
+    ? `gmaps-tiles/vt?lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=en`
     : `https://mt{s}.google.com/vt/lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=en`;
 
   return {
     url,
+    directUrl: `https://mt{s}.google.com/vt/lyrs=${lyrs}&x={x}&y={y}&z={z}&hl=en`,
     subdomains: useProxy ? '' : '0123',
     attribution:
       basemap === 'satellite'
@@ -41,28 +44,34 @@ function getGoogleTileConfig(basemap: MapBasemap, useProxy: boolean) {
   };
 }
 
+function getCartoFallbackConfig(basemap: MapBasemap, useProxy: boolean) {
+  const stylePath =
+    basemap === 'dark' ? 'dark_all' : 'rastertiles/voyager';
+  return {
+    url: useProxy
+      ? `carto-tiles/${stylePath}/{z}/{x}/{y}.png`
+      : `https://{s}.basemaps.cartocdn.com/${stylePath}/{z}/{x}/{y}.png`,
+    subdomains: useProxy ? '' : 'abcd',
+    attribution: '&copy; CARTO',
+  };
+}
+
 /**
  * Ultra-lightweight world landmass polygons rendered underneath map tiles
  * as a zero-network safety net so continents are always visible even while tiles load.
  */
 const WORLD_LANDMASS_POLYGONS: [number, number][][] = [
-  // North America
   [[70,-165],[70,-140],[60,-138],[50,-125],[32,-117],[23,-109],[15,-92],[9,-80],[21,-87],[25,-80],[35,-75],[45,-60],[55,-55],[62,-75],[70,-95],[70,-165]],
-  // South America
   [[10,-75],[10,-62],[0,-50],[-6,-35],[-23,-43],[-35,-55],[-54,-68],[-40,-73],[-18,-71],[-5,-81],[10,-75]],
-  // Europe
   [[36,-9],[43,-9],[48,-4],[51,2],[55,8],[60,5],[70,20],[70,40],[55,40],[45,35],[41,28],[38,24],[41,16],[44,9],[40,0],[36,-9]],
-  // UK & Ireland
   [[50,-6],[55,-6],[59,-3],[55,1],[51,1],[50,-6]],
-  // Africa
   [[36,-6],[37,10],[32,32],[22,37],[12,44],[11,51],[-2,41],[-15,40],[-26,33],[-34,25],[-34,18],[-18,12],[-6,12],[4,9],[5,-8],[15,-17],[28,-13],[36,-6]],
-  // Asia
   [[41,28],[45,39],[55,40],[70,40],[72,100],[66,170],[54,140],[43,135],[35,129],[31,122],[22,114],[10,106],[1,104],[16,97],[22,89],[8,77],[23,68],[25,57],[13,44],[30,35],[37,27],[41,28]],
-  // Japan
   [[31,130],[35,137],[39,141],[44,145],[43,140],[37,136],[33,130],[31,130]],
-  // Oceania / Australia
   [[-12,131],[-12,142],[-20,149],[-28,153],[-38,148],[-38,140],[-34,135],[-32,126],[-34,115],[-22,114],[-15,124],[-12,131]],
 ];
+
+const WORLD_BOUNDS = L.latLngBounds(L.latLng(-85.0511, -180), L.latLng(85.0511, 180));
 
 const PIN_COLOR: Record<Spot['type'], string> = {
   spot: '#2563EB',
@@ -134,13 +143,14 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
       zoom: 4,
       minZoom: 2,
       maxZoom: 19,
+      maxBounds: WORLD_BOUNDS,
+      maxBoundsViscosity: 0.7,
       zoomControl: false,
-      worldCopyJump: true,
+      worldCopyJump: false,
     });
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    // Subtle landmass silhouette underlay (rendered under tilePane)
     const underlayPane = map.createPane('landmassUnderlay');
     underlayPane.style.zIndex = '150';
     underlayPane.style.pointerEvents = 'none';
@@ -187,7 +197,7 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Load Google Maps tile layers (same-origin proxy in preview, direct mt0-3 in production)
+  // Load Google Maps tiles (relative same-origin proxy -> direct Google Maps -> CartoDB; NEVER tile.openstreetmap.org)
   useEffect(() => {
     const group = baseLayerGroupRef.current;
     if (!group) return;
@@ -199,21 +209,53 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
     const primaryLayer = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
       maxZoom: 19,
+      noWrap: true,
+      bounds: WORLD_BOUNDS,
       ...(cfg.subdomains ? { subdomains: cfg.subdomains } : {}),
     });
 
-    let fallbackAttached = false;
+    let fallbackStage = 0;
     let errorCount = 0;
+
     primaryLayer.on('tileerror', () => {
       errorCount += 1;
-      if (errorCount >= 4 && !fallbackAttached) {
-        fallbackAttached = true;
-        const osmUrl = useProxy
-          ? '/osm-tiles/{z}/{x}/{y}.png'
-          : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-        L.tileLayer(osmUrl, {
-          attribution: '&copy; OpenStreetMap contributors',
+      if (errorCount < 4 || fallbackStage > 0) return;
+      fallbackStage = 1;
+      group.clearLayers();
+
+      if (useProxy) {
+        // Fallback 1: Direct Google Maps tiles
+        const directGoogle = L.tileLayer(cfg.directUrl, {
+          attribution: cfg.attribution,
           maxZoom: 19,
+          noWrap: true,
+          bounds: WORLD_BOUNDS,
+          subdomains: '0123',
+        });
+        let directErr = 0;
+        directGoogle.on('tileerror', () => {
+          directErr += 1;
+          if (directErr < 4 || fallbackStage > 1) return;
+          fallbackStage = 2;
+          group.clearLayers();
+          const carto = getCartoFallbackConfig(activeBasemap, true);
+          L.tileLayer(carto.url, {
+            attribution: carto.attribution,
+            maxZoom: 19,
+            noWrap: true,
+            bounds: WORLD_BOUNDS,
+          }).addTo(group);
+        });
+        directGoogle.addTo(group);
+      } else {
+        // Fallback for production: CartoDB
+        const carto = getCartoFallbackConfig(activeBasemap, false);
+        L.tileLayer(carto.url, {
+          attribution: carto.attribution,
+          maxZoom: 19,
+          noWrap: true,
+          bounds: WORLD_BOUNDS,
+          subdomains: carto.subdomains,
         }).addTo(group);
       }
     });
@@ -248,14 +290,16 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
 
       const marker = L.marker([spot.lat, spot.lng], { icon });
       const gmapsLink = `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`;
-      const logoMarkup = spot.logoUrl
-        ? `<span class="map-popup-logo"><img src="${escapeAttr(spot.logoUrl)}" alt="" /></span>`
+      const imgSrc = resolveMediaUrl(spot.image);
+      const logoSrc = resolveMediaUrl(spot.logoUrl);
+      const logoMarkup = logoSrc
+        ? `<span class="map-popup-logo"><img src="${escapeAttr(logoSrc)}" alt="" /></span>`
         : '';
 
       const popupHtml = `
         <div class="map-popup-card">
           <div class="map-popup-media">
-            <img src="${escapeAttr(spot.image)}" alt="${escapeAttr(spot.title)}" />
+            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(spot.title)}" />
             <span class="map-popup-tag" style="background:${color}">${TYPE_LABEL[spot.type]}</span>
             ${logoMarkup}
           </div>
@@ -391,7 +435,6 @@ export function MapCanvas({ spots, activeSpotId }: MapCanvasProps) {
 
       <div id="atlas-map" ref={containerRef} className="leaflet-host" />
 
-      {/* Explicit Google Maps Layer Switcher */}
       <div className="map-basemap-switcher" role="group" aria-label="Google Maps style">
         {BASEMAP_OPTIONS.map((opt) => (
           <button

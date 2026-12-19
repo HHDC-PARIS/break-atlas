@@ -16,6 +16,7 @@ import {
 import { useAtlas } from '../context/atlasContext';
 import { getAverageRating } from '../services/storage';
 import type { Continent, SortMode, Spot, SpotType } from '../types';
+import { resolveMediaUrl } from '../data/media';
 import { MapCanvas } from './MapCanvas';
 import { EntityLogo, PublicLinksBar, SafeImage } from './MediaWidgets';
 
@@ -138,7 +139,7 @@ export function ExploreView() {
               {filteredSpots.slice(0, 3).map((s) => (
                 <img
                   key={s.id}
-                  src={s.image}
+                  src={resolveMediaUrl(s.image)}
                   alt=""
                   className="map-launcher-thumb"
                 />
